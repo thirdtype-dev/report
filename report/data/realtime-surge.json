@@ -1,16 +1,57 @@
 {
-  "generated_at": "2026-12-01T02:00:20.403Z",
+  "generated_at": "2026-12-01T03:00:23.544Z",
   "generated_date": "2026-12-01",
-  "slot_hour": 11,
-  "cycle_label": "KST_1100",
-  "slot_label": "11:00",
+  "slot_hour": 12,
+  "cycle_label": "KST_1200",
+  "slot_label": "12:00",
   "state": "loaded",
   "summary": {
-    "title": "KST 11:00 실시간 급등",
+    "title": "KST 12:00 실시간 급등",
     "subtitle": "공개 텔레그램 채널 기반 급등 후보 7건",
     "basedOn": "public telegram channel mentions with market news backfill"
   },
   "signals": [
+    {
+      "stockName": "삼성중공업",
+      "stockCode": "010140",
+      "summary": "삼성중공업, LNG선·셔틀탱커 5354억원 수주…연간 목표 달성 가시화",
+      "headline": "삼성중공업 주가 장중 6%대 올라, LNG운반선·셔틀탱커 신규 수주 확보",
+      "evidencePoints": [
+        "출처 비즈니스포스트, 뉴스핌 기반 기사 2건",
+        "제목 기준 변동률 단서 +6.0%",
+        "삼성중공업 주가 장중 6%대 올라, LNG운반선·셔틀탱커 신규 수주 확보",
+        "삼성중공업, LNG선·셔틀탱커 5354억원 수주…연간 목표 달성 가시화"
+      ],
+      "mentionScore": 99.9,
+      "sentimentLabel": "positive",
+      "channelCount": 3,
+      "updatedAt": "2026-12-01T03:00:23.544Z",
+      "cycleLabel": "KST_1200",
+      "direction": "up",
+      "changeRate": 6,
+      "latestHeadline": "삼성중공업 주가 장중 6%대 올라, LNG운반선·셔틀탱커 신규 수주 확보",
+      "source": "비즈니스포스트",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5rUEtTNktqMVVSSnF2RXNjUDZVQS1RTGs2bUk2ZkZxRXJwR3BFcjdoZk1zT0tZVG1wbmhRVWtDck1iVkJLaGpVUzJSY2R4Ui13T3NlQWZpYVBSQTBaWVBoYWlmemJYVm9hQzlkSXJVTW1IZlk?oc=5",
+      "publishedAt": "Tue, 01 Dec 2026 01:38:09 GMT",
+      "relatedPosts": [
+        {
+          "label": "관련기사1",
+          "title": "삼성중공업 주가 장중 6%대 올라, LNG운반선·셔틀탱커 신규 수주 확보",
+          "source": "비즈니스포스트",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5rUEtTNktqMVVSSnF2RXNjUDZVQS1RTGs2bUk2ZkZxRXJwR3BFcjdoZk1zT0tZVG1wbmhRVWtDck1iVkJLaGpVUzJSY2R4Ui13T3NlQWZpYVBSQTBaWVBoYWlmemJYVm9hQzlkSXJVTW1IZlk?oc=5"
+        },
+        {
+          "label": "관련기사2",
+          "title": "삼성중공업, LNG선·셔틀탱커 5354억원 수주…연간 목표 달성 가시화",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1HZXIwdjE4UkxfaXoxSnJrVnI5LTZEaUY0TTRnSTJHMGJtenNIOVNIczZYeG9JTjl1NmFFNHFhZDhuWmpUbDZnRlRqQXRYOEFQT1M4emxrYzFLR1oz?oc=5"
+        }
+      ],
+      "hasTelegram": true,
+      "hasNews": true,
+      "polishedHeadline": "LNG선·셔틀탱커 5354억 수주, 연간 목표 달성 청신호",
+      "polishedBody": "삼성중공업이 LNG운반선과 셔틀탱커를 5354억원에 수주하며 신규 실적을 확보했습니다. 이번 수주로 주가는 장중 6% 이상 상승하며 시장의 긍정적 반응을 이끌어냈습니다. 해당 소식은 수주 모멘텀 강화와 연간 목표 달성 가능성을 높여 긍정적 재료로 평가됩니다. 향후 추가 수주 발표와 실적 개선 여부가 주가 향방의 핵심 변수가 될 것입니다."
+    },
     {
       "stockName": "가온전선",
       "stockCode": "000500",
@@ -44,47 +85,6 @@
       "hasNews": true,
       "polishedHeadline": "가온전선 주가 상승",
       "polishedBody": "가온전선의 주가가 상승 중입니다. 이는 전선 수요 증가와 관련된 시장 기대감이 반영된 결과로 보입니다. 긍정적인 가격 흐름은 투자 심리 개선을 시사합니다. 향후 수주 소식과 실적 발표가 추가 모멘텀을 결정할 것입니다."
-    },
-    {
-      "stockName": "삼성중공업",
-      "stockCode": "010140",
-      "summary": "삼성중공업, LNG선·셔틀탱커 5354억원 수주…연간 목표 달성 가시화",
-      "headline": "삼성중공업 주가 상승 중",
-      "evidencePoints": [
-        "출처 아시아뉴스통신, 뉴스핌 기반 기사 2건",
-        "상승/강세 키워드 우세",
-        "삼성중공업 주가 상승 중",
-        "삼성중공업, LNG선·셔틀탱커 5354억원 수주…연간 목표 달성 가시화"
-      ],
-      "mentionScore": 99.9,
-      "sentimentLabel": "positive",
-      "channelCount": 3,
-      "updatedAt": "2026-12-01T01:00:22.928Z",
-      "cycleLabel": "KST_1000",
-      "direction": "up",
-      "changeRate": null,
-      "latestHeadline": "삼성중공업 주가 상승 중",
-      "source": "아시아뉴스통신",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9oN2J0QXQtdHVnd01La3B2MThvTURuV1lyTXROSHIwSWkxcmlHLWZyMWtLQnNOem9BYWZvOWhhcGF3b1NhaERYQnlGNHNzSEhwWlZ2UFhwTndycjg3?oc=5",
-      "publishedAt": "Tue, 01 Dec 2026 00:39:56 GMT",
-      "relatedPosts": [
-        {
-          "label": "관련기사1",
-          "title": "삼성중공업 주가 상승 중",
-          "source": "아시아뉴스통신",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9oN2J0QXQtdHVnd01La3B2MThvTURuV1lyTXROSHIwSWkxcmlHLWZyMWtLQnNOem9BYWZvOWhhcGF3b1NhaERYQnlGNHNzSEhwWlZ2UFhwTndycjg3?oc=5"
-        },
-        {
-          "label": "관련기사2",
-          "title": "삼성중공업, LNG선·셔틀탱커 5354억원 수주…연간 목표 달성 가시화",
-          "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1HZXIwdjE4UkxfaXoxSnJrVnI5LTZEaUY0TTRnSTJHMGJtenNIOVNIczZYeG9JTjl1NmFFNHFhZDhuWmpUbDZnRlRqQXRYOEFQT1M4emxrYzFLR1oz?oc=5"
-        }
-      ],
-      "hasTelegram": true,
-      "hasNews": true,
-      "polishedHeadline": "삼성중공업, 5354억원 수주…연간 목표 달성 가시화",
-      "polishedBody": "삼성중공업이 LNG선과 셔틀탱커를 5354억원에 수주했습니다. 이는 연간 수주 목표 달성에 청신호를 켠 중요한 계약입니다. 대규모 수주는 실적 개선 기대감을 높이며 긍정적 신호로 평가됩니다. 추가 수주 소식과 조선업황 회복 여부가 향후 주가에 영향을 줄 것입니다."
     },
     {
       "stockName": "KH바텍",
@@ -264,6 +264,37 @@
   ],
   "items": [
     {
+      "timestamp": "Tue, 01 Dec 2026 01:38:09 GMT",
+      "symbol": "010140",
+      "name": "삼성중공업",
+      "changeRate": 6,
+      "price": null,
+      "summary": "삼성중공업, LNG선·셔틀탱커 5354억원 수주…연간 목표 달성 가시화",
+      "source": "비즈니스포스트",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5rUEtTNktqMVVSSnF2RXNjUDZVQS1RTGs2bUk2ZkZxRXJwR3BFcjdoZk1zT0tZVG1wbmhRVWtDck1iVkJLaGpVUzJSY2R4Ui13T3NlQWZpYVBSQTBaWVBoYWlmemJYVm9hQzlkSXJVTW1IZlk?oc=5",
+      "mentionScore": 99.9,
+      "evidencePoints": [
+        "출처 비즈니스포스트, 뉴스핌 기반 기사 2건",
+        "제목 기준 변동률 단서 +6.0%",
+        "삼성중공업 주가 장중 6%대 올라, LNG운반선·셔틀탱커 신규 수주 확보",
+        "삼성중공업, LNG선·셔틀탱커 5354억원 수주…연간 목표 달성 가시화"
+      ],
+      "relatedPosts": [
+        {
+          "label": "관련기사1",
+          "title": "삼성중공업 주가 장중 6%대 올라, LNG운반선·셔틀탱커 신규 수주 확보",
+          "source": "비즈니스포스트",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5rUEtTNktqMVVSSnF2RXNjUDZVQS1RTGs2bUk2ZkZxRXJwR3BFcjdoZk1zT0tZVG1wbmhRVWtDck1iVkJLaGpVUzJSY2R4Ui13T3NlQWZpYVBSQTBaWVBoYWlmemJYVm9hQzlkSXJVTW1IZlk?oc=5"
+        },
+        {
+          "label": "관련기사2",
+          "title": "삼성중공업, LNG선·셔틀탱커 5354억원 수주…연간 목표 달성 가시화",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1HZXIwdjE4UkxfaXoxSnJrVnI5LTZEaUY0TTRnSTJHMGJtenNIOVNIczZYeG9JTjl1NmFFNHFhZDhuWmpUbDZnRlRqQXRYOEFQT1M4emxrYzFLR1oz?oc=5"
+        }
+      ]
+    },
+    {
       "timestamp": "Tue, 01 Dec 2026 00:28:38 GMT",
       "symbol": "000500",
       "name": "가온전선",
@@ -284,37 +315,6 @@
           "title": "가온전선 주가 상승 중",
           "source": "아시아뉴스통신",
           "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBUNTNtNE1wTkVxVXdyS2VsQ1RHTHVvWGpWZjFzZ1NLeW1iS2F0LVV1MUFHbDdfWXFFN0x6c2hnLUxka0lCeHdvNVVrNUp6RHIxY1R6SUVjdUx0dGFY?oc=5"
-        }
-      ]
-    },
-    {
-      "timestamp": "Tue, 01 Dec 2026 00:39:56 GMT",
-      "symbol": "010140",
-      "name": "삼성중공업",
-      "changeRate": null,
-      "price": null,
-      "summary": "삼성중공업, LNG선·셔틀탱커 5354억원 수주…연간 목표 달성 가시화",
-      "source": "아시아뉴스통신",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9oN2J0QXQtdHVnd01La3B2MThvTURuV1lyTXROSHIwSWkxcmlHLWZyMWtLQnNOem9BYWZvOWhhcGF3b1NhaERYQnlGNHNzSEhwWlZ2UFhwTndycjg3?oc=5",
-      "mentionScore": 99.9,
-      "evidencePoints": [
-        "출처 아시아뉴스통신, 뉴스핌 기반 기사 2건",
-        "상승/강세 키워드 우세",
-        "삼성중공업 주가 상승 중",
-        "삼성중공업, LNG선·셔틀탱커 5354억원 수주…연간 목표 달성 가시화"
-      ],
-      "relatedPosts": [
-        {
-          "label": "관련기사1",
-          "title": "삼성중공업 주가 상승 중",
-          "source": "아시아뉴스통신",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9oN2J0QXQtdHVnd01La3B2MThvTURuV1lyTXROSHIwSWkxcmlHLWZyMWtLQnNOem9BYWZvOWhhcGF3b1NhaERYQnlGNHNzSEhwWlZ2UFhwTndycjg3?oc=5"
-        },
-        {
-          "label": "관련기사2",
-          "title": "삼성중공업, LNG선·셔틀탱커 5354억원 수주…연간 목표 달성 가시화",
-          "source": "뉴스핌",
-          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1HZXIwdjE4UkxfaXoxSnJrVnI5LTZEaUY0TTRnSTJHMGJtenNIOVNIczZYeG9JTjl1NmFFNHFhZDhuWmpUbDZnRlRqQXRYOEFQT1M4emxrYzFLR1oz?oc=5"
         }
       ]
     },
