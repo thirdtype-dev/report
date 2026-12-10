@@ -1,8 +1,9 @@
 {
-  "generatedAt": "2026-12-10T07:00:47.651Z",
-  "collectedAt": "2026-12-10T07:00:47.651Z",
-  "phase": "post_market",
-  "sessionLabel": "16:00",
+  "generatedAt": "2026-12-10T23:30:42.606Z",
+  "collectedAt": "2026-12-10T23:30:42.606Z",
+  "informationAsOf": "2026-12-11T08:30:00+09:00",
+  "phase": "pre_market",
+  "sessionLabel": "08:30",
   "summary": {
     "signal": "yellow",
     "totalScore": 0,
@@ -17,7 +18,7 @@
       "change": "+1.72%",
       "signal": "blue",
       "status": "delayed",
-      "updatedAt": "2026-12-10T06:32:50.000Z",
+      "updatedAt": "2026-12-10T11:05:40.000Z",
       "reason": "KOSPI 공개 지연 시세입니다.",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EKS11"
     },
@@ -28,51 +29,51 @@
       "change": "+1.26%",
       "signal": "blue",
       "status": "delayed",
-      "updatedAt": "2026-12-10T06:32:40.000Z",
+      "updatedAt": "2026-12-10T11:05:40.000Z",
       "reason": "KOSDAQ 공개 지연 시세입니다.",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EKQ11"
     },
     {
       "key": "usdkrw",
       "title": "USD/KRW",
-      "value": "1,320.11",
-      "change": "+0.17%",
-      "signal": "yellow",
+      "value": "1,328.16",
+      "change": "+0.78%",
+      "signal": "blue",
       "status": "delayed",
-      "updatedAt": "2026-12-10T07:00:26.000Z",
+      "updatedAt": "2026-12-10T23:29:57.000Z",
       "reason": "USD/KRW 공개 지연 시세입니다.",
       "sourceUrl": "https://finance.yahoo.com/quote/KRW%3DX"
     },
     {
       "key": "nasdaq",
       "title": "NASDAQ",
-      "value": "24,063.38",
-      "change": "+0.16%",
-      "signal": "yellow",
+      "value": "23,334.34",
+      "change": "-3.03%",
+      "signal": "red",
       "status": "delayed",
-      "updatedAt": "2026-12-09T22:15:59.000Z",
+      "updatedAt": "2026-12-10T22:15:59.000Z",
       "reason": "NASDAQ 공개 지연 시세입니다.",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EIXIC"
     },
     {
       "key": "sp500",
       "title": "S&P 500",
-      "value": "7,258.07",
-      "change": "+0.01%",
-      "signal": "yellow",
+      "value": "7,046.57",
+      "change": "-2.91%",
+      "signal": "red",
       "status": "delayed",
-      "updatedAt": "2026-12-09T21:52:42.000Z",
+      "updatedAt": "2026-12-10T21:26:47.000Z",
       "reason": "S&P 500 공개 지연 시세입니다.",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EGSPC"
     },
     {
       "key": "nasdaq_futures",
       "title": "Nasdaq Futures",
-      "value": "26,586.75",
-      "change": "-1.11%",
-      "signal": "red",
+      "value": "25,986.00",
+      "change": "-0.11%",
+      "signal": "yellow",
       "status": "delayed",
-      "updatedAt": "2026-12-10T06:50:29.000Z",
+      "updatedAt": "2026-12-10T23:20:29.000Z",
       "reason": "Nasdaq Futures 공개 지연 시세입니다.",
       "sourceUrl": "https://finance.yahoo.com/quote/NQ%3DF"
     },
@@ -83,8 +84,8 @@
       "change": null,
       "signal": "yellow",
       "status": "unavailable",
-      "updatedAt": "2026-12-10T16:00:47.641224+09:00",
-      "reason": "KRX 기반 정형 수급은 수집되지 않았고, investorFlowNewsCandidates 뉴스 후보를 보조 근거로 사용합니다: 코스피 수급의 새로운 큰손 ‘기타법인’…내년도 버팀목 될까 - 뉴스투데이 (뉴스투데이) / 증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려 - 조선일보 (조선일보) / 9일 루닛 기관 29억 순매수…외국인은 27억 순매도 - 비건뉴스 (비건뉴스)",
+      "updatedAt": null,
+      "reason": "KRX 기반 정형 수급은 수집되지 않았고, investorFlowNewsCandidates 뉴스 후보를 보조 근거로 사용합니다: 이오테크닉스, 10일 기관 순매수…외국인은 순매도 - 비건뉴스 (비건뉴스) / 알테오젠 외국인 367억 순매수·기관 426억 순매도 - 비건뉴스 (비건뉴스) / 대한광통신, 기관 순매수·외국인 순매도 코스닥 1위 - 비건뉴스 (비건뉴스)",
       "sourceUrl": "https://data.krx.co.kr/contents/MDC/MAIN/main/index.cmd"
     },
     {
@@ -94,7 +95,7 @@
       "change": null,
       "signal": "yellow",
       "status": "unavailable",
-      "updatedAt": "2026-12-10T07:00:47.651Z",
+      "updatedAt": "2026-12-10T23:30:42.606Z",
       "reason": "공시 전용 뉴스 후보를 수집하지 못했습니다.",
       "sourceUrl": "https://news.google.com/rss"
     }
@@ -108,22 +109,10 @@
       "changePercent": "+1.72%",
       "trend": "up",
       "status": "delayed",
-      "updatedAt": "2026-12-10T06:32:50.000Z",
+      "updatedAt": "2026-12-10T11:05:40.000Z",
       "sourceDate": "2026-12-10",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EKS11",
-      "closeEvidence": {
-        "kind": "yahoo_completed_daily_bar",
-        "symbol": "^KS11",
-        "timeZone": "Asia/Seoul",
-        "sessionStart": 1796860800,
-        "sessionEnd": 1796882400,
-        "quoteTime": 1796884370,
-        "quotePrice": 5351.09,
-        "barTime": 1796860800,
-        "close": 5351.08984375,
-        "previousBarTime": 1796774400,
-        "previousClose": 5260.8798828125
-      }
+      "closeEvidence": null
     },
     {
       "key": "kosdaq",
@@ -133,72 +122,60 @@
       "changePercent": "+1.26%",
       "trend": "up",
       "status": "delayed",
-      "updatedAt": "2026-12-10T06:32:40.000Z",
+      "updatedAt": "2026-12-10T11:05:40.000Z",
       "sourceDate": "2026-12-10",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EKQ11",
-      "closeEvidence": {
-        "kind": "yahoo_completed_daily_bar",
-        "symbol": "^KQ11",
-        "timeZone": "Asia/Seoul",
-        "sessionStart": 1796860800,
-        "sessionEnd": 1796882400,
-        "quoteTime": 1796884360,
-        "quotePrice": 733.78,
-        "barTime": 1796860800,
-        "close": 733.780029296875,
-        "previousBarTime": 1796774400,
-        "previousClose": 724.6300048828125
-      }
+      "closeEvidence": null
     },
     {
       "key": "usdkrw",
       "title": "USD/KRW",
-      "currentPrice": "1,320.11",
-      "change": "+2.23",
-      "changePercent": "+0.17%",
+      "currentPrice": "1,328.16",
+      "change": "+10.28",
+      "changePercent": "+0.78%",
       "trend": "up",
       "status": "delayed",
-      "updatedAt": "2026-12-10T07:00:26.000Z",
-      "sourceDate": "2026-12-10",
+      "updatedAt": "2026-12-10T23:29:57.000Z",
+      "sourceDate": "2026-12-11",
       "sourceUrl": "https://finance.yahoo.com/quote/KRW%3DX",
       "closeEvidence": null
     },
     {
       "key": "nasdaq",
       "title": "NASDAQ",
-      "currentPrice": "24,063.38",
-      "change": "+37.24",
-      "changePercent": "+0.16%",
-      "trend": "up",
+      "currentPrice": "23,334.34",
+      "change": "-729.12",
+      "changePercent": "-3.03%",
+      "trend": "down",
       "status": "delayed",
-      "updatedAt": "2026-12-09T22:15:59.000Z",
-      "sourceDate": "2026-12-10",
+      "updatedAt": "2026-12-10T22:15:59.000Z",
+      "sourceDate": "2026-12-11",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EIXIC",
       "closeEvidence": null
     },
     {
       "key": "sp500",
       "title": "S&P 500",
-      "currentPrice": "7,258.07",
-      "change": "+1.02",
-      "changePercent": "+0.01%",
-      "trend": "up",
+      "currentPrice": "7,046.57",
+      "change": "-211.50",
+      "changePercent": "-2.91%",
+      "trend": "down",
       "status": "delayed",
-      "updatedAt": "2026-12-09T21:52:42.000Z",
-      "sourceDate": "2026-12-10",
+      "updatedAt": "2026-12-10T21:26:47.000Z",
+      "sourceDate": "2026-12-11",
       "sourceUrl": "https://finance.yahoo.com/quote/%5EGSPC",
       "closeEvidence": null
     },
     {
       "key": "nasdaq_futures",
       "title": "Nasdaq Futures",
-      "currentPrice": "26,586.75",
-      "change": "-297.61",
-      "changePercent": "-1.11%",
+      "currentPrice": "25,986.00",
+      "change": "-28.88",
+      "changePercent": "-0.11%",
       "trend": "down",
       "status": "delayed",
-      "updatedAt": "2026-12-10T06:50:29.000Z",
-      "sourceDate": "2026-12-10",
+      "updatedAt": "2026-12-10T23:20:29.000Z",
+      "sourceDate": "2026-12-11",
       "sourceUrl": "https://finance.yahoo.com/quote/NQ%3DF",
       "closeEvidence": null
     }
@@ -209,14 +186,14 @@
       "summary": "코스피 수급의 새로운 큰손 ‘기타법인’…내년도 버팀목 될까&nbsp;&nbsp;뉴스투데이",
       "source": "뉴스투데이",
       "publishedAt": "Thu, 10 Dec 2026 02:59:35 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1SNk5JYUQxNkxyanByQ0RWaW9NUmR5NVNkRG84aVVTTlk5OGE1ZmxRZldNUDh5X0xMREkxWDVaTHNNUG5XaWtSbU1KeWxHbGNOOTFGLWVHSC1CcjdybWc?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9RckY3UkZSRnp1TXdUZVhLSUxTMGFuZ01RTkV3NVVrWGg0X0FMUmlzUXBLNXYxSUdhblRmZlNIYUMzMVlBQkkxVWh5aER1QmJCSjlscTR4cEo?oc=5",
       "query": "한국 증시 외국인 기관 수급"
     },
     {
       "title": "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려 - 조선일보",
       "summary": "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려&nbsp;&nbsp;조선일보",
       "source": "조선일보",
-      "publishedAt": "Wed, 09 Dec 2026 23:32:00 GMT",
+      "publishedAt": "Wed, 09 Dec 2026 23:39:52 GMT",
       "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSV9LSUh3Uk9sRHo5ZDIzeGZRc1FlLUdtR3RmRzJyRmZXS3d0ZEhOSzdTT2F6dWpvbU55QzlqWlE2TW9lYTRpYU5DVFg0MXhWS1YwNmVBX1VMU1lrVGNOX05FZ3JKX0ZEUGU5ZlJvZk5CU2hYU3hNbVRDRXNGcUo4Sg?oc=5",
       "query": "한국 증시 외국인 기관 수급"
     },
@@ -286,6 +263,54 @@
     }
   ],
   "marketEventNewsCandidates": [
+    {
+      "title": "[증시키워드] 美 AI 자금난·긴축 공포…삼전·SK하닉·삼성전기 프리마켓 약세 - 이투데이",
+      "summary": "[증시키워드] 美 AI 자금난·긴축 공포…삼전·SK하닉·삼성전기 프리마켓 약세&nbsp;&nbsp;이투데이",
+      "source": "이투데이",
+      "publishedAt": "Thu, 10 Dec 2026 23:19:00 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBER2htcE5CTGVTT1V6a1FsOFRhUjhXbmpubm0tQko4RGVpVEoyaFRtQ2hsOVlqRGVjQTdxWkI5dTFxN3BDLWZ6X3JZZ21DLWgycVRuQVE5dGhBOVNZQVhGOWY2RThSZ0JsbW0teA?oc=5",
+      "query": "삼성전자 SK하이닉스 프리마켓 하락 급락 약세"
+    },
+    {
+      "title": "美 반도체 급락…프리마켓서 삼성전자 3%·SK하이닉스 5% 하락 - 파이낸셜뉴스",
+      "summary": "美 반도체 급락…프리마켓서 삼성전자 3%·SK하이닉스 5% 하락&nbsp;&nbsp;파이낸셜뉴스",
+      "source": "파이낸셜뉴스",
+      "publishedAt": "Thu, 10 Dec 2026 23:15:42 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE02TTBMTnN0a2c1TE9sUHFubXZFdGZKdlZUNi1oWExqSVFYc0NhQ2ZwQjJCajNQZFJOYXdkdzlIYnNIb3RKeFdWa2ppLWRhT1o3Tk5scjRaZGVTUQ?oc=5",
+      "query": "삼성전자 SK하이닉스 프리마켓 하락 급락 약세"
+    },
+    {
+      "title": "[오늘 증시 전망] 코스피 5,350선 회복했지만 뉴욕증시 급락…11일 외국인 수급·반도체주 시험대 - 업코리아",
+      "summary": "[오늘 증시 전망] 코스피 5,350선 회복했지만 뉴욕증시 급락…11일 외국인 수급·반도체주 시험대&nbsp;&nbsp;업코리아",
+      "source": "업코리아",
+      "publishedAt": "Thu, 10 Dec 2026 22:00:05 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE95R2tNb0xZWnIyN1hDSzNtMVRIN0twVDN6MkkxNWdKN1BQSXptMWxKc1F2dUxsbWNMaTFmZVpmSFl3UGhEMklxdG5xQ2w1a0ZyQUQ3U1BoSFlGX2l5RFNWaFNETzJHTTVkVlFiR3pn?oc=5",
+      "query": "미국 증시 급등 급락 한국 증시 영향"
+    },
+    {
+      "title": "美 반도체지수 4.69% 급락…AI 데이터센터 자금난에 투매 재개 - 뉴스1",
+      "summary": "美 반도체지수 4.69% 급락…AI 데이터센터 자금난에 투매 재개&nbsp;&nbsp;뉴스1",
+      "source": "뉴스1",
+      "publishedAt": "Thu, 10 Dec 2026 21:20:45 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5tajlrUmVVMnotc0xnbmwxQ2l2RGFrUXI1SDVSRlM5NUt3Ry1ZVENzbFdYZnhValRaNVpJajN0YlZyQ3lXa1FPY2NjMjNGei1FTEJsaWVpRTI0dFJmc1VaREc3MjRGNkE?oc=5",
+      "query": "엔비디아 마이크론 필라델피아 반도체지수 SK하이닉스 ADR"
+    },
+    {
+      "title": "중국 HBM 추격전에도…\"의미있는 양산은 2028년 이후 가능\" 관측 - 연합뉴스",
+      "summary": "중국 HBM 추격전에도…\"의미있는 양산은 2028년 이후 가능\" 관측&nbsp;&nbsp;연합뉴스",
+      "source": "연합뉴스",
+      "publishedAt": "Thu, 10 Dec 2026 14:01:17 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE50MGRpdnFOWFhmU3dNU3FmcTJmYTJYLXFvSTRBT1M2alBDRnVqRUdOal9ZM1EzblEtM0ZyRHZzeVZMMmFaeWhMcWhGOHFvdV9xRmpVRDYxSVc5SXJxU1lrZNIBYEFVX3lxTE50MGRpdnFOWFhmU3dNU3FmcTJmYTJYLXFvSTRBT1M2alBDRnVqRUdOal9ZM1EzblEtM0ZyRHZzeVZMMmFaeWhMcWhGOHFvdV9xRmpVRDYxSVc5SXJxU1lrZA?oc=5",
+      "query": "CXMT 창신메모리 DUV 삼성전자 SK하이닉스"
+    },
+    {
+      "title": "삼성전자 SK하이닉스 메모리 '감산 카드' 약해지나 : 중국발 메모리 공급과잉 대비 수익성 전략 고심 - 허프포스트코리아",
+      "summary": "삼성전자 SK하이닉스 메모리 '감산 카드' 약해지나 : 중국발 메모리 공급과잉 대비 수익성 전략 고심&nbsp;&nbsp;허프포스트코리아",
+      "source": "허프포스트코리아",
+      "publishedAt": "Thu, 10 Dec 2026 07:41:00 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9rQjk4aVNNY3dObF9wOWpHOV9DYzZTNGlnMElrWXdDZExaX3BsZ3hnVUZPQ2FwWXFlOXp3alBDOTFCd3NXVUhaeGFoQ2pHVGtuNHZrdkZoUQ?oc=5",
+      "query": "중국 메모리 공급과잉 삼성전자 SK하이닉스 수익성"
+    },
     {
       "title": "[글로벌 마켓뷰] 반등한 뉴욕증시, 바닥 다지는 코스피에 우군될까…MS·시스코 강세에 기술주 온기 - https://www.moneystorm.kr/",
       "summary": "[글로벌 마켓뷰] 반등한 뉴욕증시, 바닥 다지는 코스피에 우군될까…MS·시스코 강세에 기술주 온기&nbsp;&nbsp;https://www.moneystorm.kr/",
@@ -365,25 +390,192 @@
       "publishedAt": "Mon, 07 Dec 2026 21:40:50 GMT",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1tR2ptNzd3MVlLbTZTS05ITjQ1b1dnVi1vdEpVdkd6YllhVkJqVmZHRjdlcUp4UzhnczZyWEpzdWtqdmwyOHFPZlBva29GQW5CSVg5WDBXSUtHZG1FQUwzY1pFOXg2c1BXaHc?oc=5",
       "query": "엔비디아 마이크론 필라델피아 반도체지수 SK하이닉스 ADR"
-    },
-    {
-      "title": "美 AI 약세에도 프리마켓서 삼전닉스 1%대 강세 - 뉴시스",
-      "summary": "美 AI 약세에도 프리마켓서 삼전닉스 1%대 강세&nbsp;&nbsp;뉴시스",
-      "source": "뉴시스",
-      "publishedAt": "Sun, 06 Dec 2026 23:10:24 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ybFRCdjhJYnpEdkhRX3dPcTNqYUVDejh5QlZxVUtnT1c0eTd6TU9DZEFSWmFQSEd1WWFZTTQwaEFTM2w2RVhyUEZSTF9oQVJFbGRDWDFWdDVCVEpjVWgyetIBeEFVX3lxTE9zY1U2cUVQa2N4N1pCX2tJTV9ZQnFRbmsxLTQ4cjJVZlVORzhORXJab1pacEVYQTlkSnRScVlKcngzR2dRTjVzWkZiWmY3MFFhWnBiUlkzWWVWWW1NYUg4N0VHWWY5WjQ4Q2RfVEJ2OVRDc2xOcHBXaA?oc=5",
-      "query": "삼성전자 SK하이닉스 프리마켓 하락 급락 약세"
-    },
-    {
-      "title": "美 AI주 급락에…삼전닉스 프리마켓서 3% 안팎 약세 - 뉴스통",
-      "summary": "美 AI주 급락에…삼전닉스 프리마켓서 3% 안팎 약세&nbsp;&nbsp;뉴스통",
-      "source": "뉴스통",
-      "publishedAt": "Sun, 06 Dec 2026 18:02:44 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQmpNOUtMbmRXekZwbVFhekM4S0d3dE8zY1NqY0staS1OOEJqSWxiMExObXJVZVowemJMRDMyWmJBNnRnNGVoZ0xISno5UGV1TDJtb1BJaXBSREpGSGlMZkJDTkpXd2pJSGg0aTgyT0RubDV0a3Y4OWRGaEZqQ0lKTENpM2d0MGktaEtZanI2Nm9IalRtQW9JcU1Yd1l2ZkZDLXgwTHNydms0aTZKWElud2gwRXo?oc=5",
-      "query": "삼성전자 SK하이닉스 프리마켓 하락 급락 약세"
     }
   ],
   "marketEventSignals": [
+    {
+      "direction": "negative",
+      "direct": true,
+      "targets": [
+        {
+          "key": "semiconductor",
+          "label": "반도체",
+          "scope": "sector"
+        }
+      ],
+      "primaryTarget": {
+        "key": "semiconductor",
+        "label": "반도체",
+        "scope": "sector"
+      },
+      "headline": "美 반도체지수 4.69% 급락…AI 데이터센터 자금난에 투매 재개 - 뉴스1",
+      "directionEvidence": "반도체지수 4.69% 급락",
+      "summary": "美 반도체지수 4.69% 급락…AI 데이터센터 자금난에 투매 재개&nbsp;&nbsp;뉴스1",
+      "source": "뉴스1",
+      "publishedAt": "Thu, 10 Dec 2026 21:20:45 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5tajlrUmVVMnotc0xnbmwxQ2l2RGFrUXI1SDVSRlM5NUt3Ry1ZVENzbFdYZnhValRaNVpJajN0YlZyQ3lXa1FPY2NjMjNGei1FTEJsaWVpRTI0dFJmc1VaREc3MjRGNkE?oc=5",
+      "score": 21,
+      "corroboration": 3,
+      "directionallyAmbiguous": false,
+      "severity": "high",
+      "evidenceConfidence": "high",
+      "evidenceHeadlines": [
+        "美 반도체지수 4.69% 급락…AI 데이터센터 자금난에 투매 재개 - 뉴스1",
+        "美 반도체 급락…프리마켓서 삼성전자 3%·SK하이닉스 5% 하락 - 파이낸셜뉴스",
+        "중국 HBM 추격전에도…\"의미있는 양산은 2028년 이후 가능\" 관측 - 연합뉴스"
+      ]
+    },
+    {
+      "direction": "positive",
+      "direct": true,
+      "targets": [
+        {
+          "key": "rates",
+          "label": "금리·채권",
+          "scope": "factor"
+        }
+      ],
+      "primaryTarget": {
+        "key": "rates",
+        "label": "금리·채권",
+        "scope": "factor"
+      },
+      "headline": "[美특징주]가상자산株, 추가 금리인상 우려·비트코인 급락에 동반 하락 - 이데일리",
+      "directionEvidence": "금리인상 우려·비트코인 급락에 동반 하락",
+      "summary": "[美특징주]가상자산株, 추가 금리인상 우려·비트코인 급락에 동반 하락&nbsp;&nbsp;이데일리",
+      "source": "이데일리",
+      "publishedAt": "Thu, 10 Dec 2026 21:07:34 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNc0tzR01ONm5PUDEwa05jOElxc0k3cDNaTGQ4NlhiTWp4eWtmVmowZmMyY3dTU1pzZF9mckprNnA3YzdadGRjT1VCZkNwRjliODhPQ2dQc1RwNzBSYldUdnBDMVNSZ3BzOWRGajlZN2ZFOVhRQ3Fub0k3ZEVieWMzYQ?oc=5",
+      "score": 16,
+      "corroboration": 1,
+      "directionallyAmbiguous": false,
+      "severity": "high",
+      "evidenceConfidence": "high",
+      "evidenceHeadlines": [
+        "[美특징주]가상자산株, 추가 금리인상 우려·비트코인 급락에 동반 하락 - 이데일리"
+      ]
+    },
+    {
+      "direction": "positive",
+      "direct": true,
+      "targets": [
+        {
+          "key": "domestic_market",
+          "label": "국내 증시",
+          "scope": "market"
+        }
+      ],
+      "primaryTarget": {
+        "key": "domestic_market",
+        "label": "국내 증시",
+        "scope": "market"
+      },
+      "headline": "[증시 브리핑] 코스닥 1%대 반등, 외국인 기관 동반 순매수 - 센머니",
+      "directionEvidence": "코스닥 1%대 반등",
+      "summary": "[증시 브리핑] 코스닥 1%대 반등, 외국인 기관 동반 순매수&nbsp;&nbsp;센머니",
+      "source": "센머니",
+      "publishedAt": "Thu, 10 Dec 2026 06:32:52 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB2T3g0LWtEcDNIYlJCZXJWcXdvMEwxb2tJbFpGOUVWcVdrM0FfVEoxRzJUYjlER1dFdHRwdVhyRVdPZlhMTVVfWnluYTZQQXhFcWM5MkE4dUlnd1gyM0VnNUNyR1lnazFKS0hqWg?oc=5",
+      "score": 16,
+      "corroboration": 2,
+      "directionallyAmbiguous": false,
+      "severity": "high",
+      "evidenceConfidence": "high",
+      "evidenceHeadlines": [
+        "[증시 브리핑] 코스닥 1%대 반등, 외국인 기관 동반 순매수 - 센머니",
+        "[오늘 증시 전망] 코스피 5,350선 회복했지만 뉴욕증시 급락…11일 외국인 수급·반도체주 시험대 - 업코리아"
+      ]
+    },
+    {
+      "direction": "negative",
+      "direct": true,
+      "targets": [
+        {
+          "key": "individual_stock",
+          "label": "개별 종목",
+          "scope": "stock"
+        }
+      ],
+      "primaryTarget": {
+        "key": "individual_stock",
+        "label": "개별 종목",
+        "scope": "stock"
+      },
+      "headline": "[특징주] 엔스케일 쇼크에 'S7' 급락…삼성전기 5%↓ - 뉴스핌",
+      "directionEvidence": null,
+      "summary": "[특징주] 엔스케일 쇼크에 'S7' 급락…삼성전기 5%↓&nbsp;&nbsp;뉴스핌",
+      "source": "뉴스핌",
+      "publishedAt": "Thu, 10 Dec 2026 23:19:00 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9nd0dtb0lfUHg2Z3dmdXI2c0lFM3JGMllEbzIzMmJ6MnZRWEg1UTRBZ29oZ0R3YnNjZFJSS2pkUmJwbzRtd2NJWXNpdGJMYk5sRVJfRnFuX3NEbHhU?oc=5",
+      "score": 16,
+      "corroboration": 1,
+      "directionallyAmbiguous": false,
+      "severity": "high",
+      "evidenceConfidence": "high",
+      "evidenceHeadlines": [
+        "[특징주] 엔스케일 쇼크에 'S7' 급락…삼성전기 5%↓ - 뉴스핌"
+      ]
+    },
+    {
+      "direction": "negative",
+      "direct": true,
+      "targets": [
+        {
+          "key": "individual_stock",
+          "label": "개별 종목",
+          "scope": "stock"
+        }
+      ],
+      "primaryTarget": {
+        "key": "individual_stock",
+        "label": "개별 종목",
+        "scope": "stock"
+      },
+      "headline": "[특징주] 이노스페이스, 로켓 '세빛' 시험비행 조기 종료에 22%대 급락 - 매일경제 마켓",
+      "directionEvidence": null,
+      "summary": "[특징주] 이노스페이스, 로켓 '세빛' 시험비행 조기 종료에 22%대 급락&nbsp;&nbsp;매일경제 마켓",
+      "source": "매일경제 마켓",
+      "publishedAt": "Thu, 10 Dec 2026 16:56:17 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9EbWZ5dUlUYjdxZ1g2ZTFaaGxNUDVuQ3M0a3JEYjNRYTJWOXY2NF9GckVzeHVOTlV6Y2xvVVluSFlONkpYV2dGWDdXUUgwVGlveEE?oc=5",
+      "score": 15,
+      "corroboration": 1,
+      "directionallyAmbiguous": false,
+      "severity": "high",
+      "evidenceConfidence": "high",
+      "evidenceHeadlines": [
+        "[특징주] 이노스페이스, 로켓 '세빛' 시험비행 조기 종료에 22%대 급락 - 매일경제 마켓"
+      ]
+    },
+    {
+      "direction": "negative",
+      "direct": true,
+      "targets": [
+        {
+          "key": "construction",
+          "label": "건설·부동산",
+          "scope": "sector"
+        }
+      ],
+      "primaryTarget": {
+        "key": "construction",
+        "label": "건설·부동산",
+        "scope": "sector"
+      },
+      "headline": "[美특징주]캐터필러, 엔스케일 데이터센터 건설 작업 중단에 급락 - 이데일리",
+      "directionEvidence": "건설 작업 중단에 급락",
+      "summary": "[美특징주]캐터필러, 엔스케일 데이터센터 건설 작업 중단에 급락&nbsp;&nbsp;이데일리",
+      "source": "이데일리",
+      "publishedAt": "Thu, 10 Dec 2026 15:44:44 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTktZN0JmTUkyY0VsdjNCWG1QZlBPaFhvaU5hY1c3OV92YzRrUG4wQWxJbmJpR1phdGZ1Z0lYRi12ZmFjTlJhLVJULVR4b2lwTGJ5UlduMnZoaDNUNExoOG9OSktfMndHMjhYODFvQ2tqN1kwbnN5NXpHNWlKRFZDNg?oc=5",
+      "score": 14,
+      "corroboration": 1,
+      "directionallyAmbiguous": false,
+      "severity": "high",
+      "evidenceConfidence": "high",
+      "evidenceHeadlines": [
+        "[美특징주]캐터필러, 엔스케일 데이터센터 건설 작업 중단에 급락 - 이데일리"
+      ]
+    },
     {
       "direction": "positive",
       "direct": true,
@@ -399,301 +591,19 @@
         "label": "반도체",
         "scope": "sector"
       },
-      "headline": "[특징주] 삼성전기, 美 반도체주 급등에 3%대 강세 - 이투데이",
-      "directionEvidence": null,
-      "summary": "[특징주] 삼성전기, 美 반도체주 급등에 3%대 강세&nbsp;&nbsp;이투데이",
-      "source": "이투데이",
-      "publishedAt": "Thu, 10 Dec 2026 03:59:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA3ZUpVWHpVVkdwMXBCWHhiVzNvNnFWc2E4eUlOTkwyaVh5MUZUUDMyTG1aSWY4M3psUVlydzA3Zy1GelcwNXg5SnJFWVV4UGtpRWpxZQ?oc=5",
-      "score": 21,
-      "corroboration": 3,
-      "directionallyAmbiguous": false,
-      "severity": "high",
-      "evidenceConfidence": "high",
-      "evidenceHeadlines": [
-        "[특징주] 삼성전기, 美 반도체주 급등에 3%대 강세 - 이투데이",
-        "[특징주] 반도체 강세에 기판주 상승…LG이노텍 8.1%↑(종합) - 연합뉴스",
-        "[특징주] 브로드컴 호실적에 반도체 기판株 '강세'…LG이노텍 7%↑ - 뉴스웍스"
-      ]
-    },
-    {
-      "direction": "positive",
-      "direct": true,
-      "targets": [
-        {
-          "key": "foreign_flow",
-          "label": "외국인 수급",
-          "scope": "factor"
-        },
-        {
-          "key": "domestic_market",
-          "label": "국내 증시",
-          "scope": "market"
-        }
-      ],
-      "primaryTarget": {
-        "key": "foreign_flow",
-        "label": "외국인 수급",
-        "scope": "factor"
-      },
-      "headline": "[마감시황] 3% 급등했던 코스피…외국인 '팔자'에 5351.09 마감 - 뉴스핌",
-      "directionEvidence": null,
-      "summary": "[마감시황] 3% 급등했던 코스피…외국인 '팔자'에 5351.09 마감&nbsp;&nbsp;뉴스핌",
-      "source": "뉴스핌",
-      "publishedAt": "Thu, 10 Dec 2026 06:46:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5xREo4MjRIOGEteU8yaFBMQjFkR2dZeF9wWEhfVmlIanZSejh3ZUNtczVVcGtyZFpqS2w4OHo1VlIxTWkzTjBqdHpGMUNFOWxPR1lVWGpnRS1jbkpQ?oc=5",
-      "score": 18,
-      "corroboration": 1,
-      "directionallyAmbiguous": false,
-      "severity": "high",
-      "evidenceConfidence": "high",
-      "evidenceHeadlines": [
-        "[마감시황] 3% 급등했던 코스피…외국인 '팔자'에 5351.09 마감 - 뉴스핌"
-      ]
-    },
-    {
-      "direction": "positive",
-      "direct": true,
-      "targets": [
-        {
-          "key": "individual_stock",
-          "label": "개별 종목",
-          "scope": "stock"
-        }
-      ],
-      "primaryTarget": {
-        "key": "individual_stock",
-        "label": "개별 종목",
-        "scope": "stock"
-      },
-      "headline": "[특징주] 이스트소프트, 자회사 'PQC 체크' 공개·보안주 강세에 17%대 급등 - 와이드경제",
-      "directionEvidence": null,
-      "summary": "[특징주] 이스트소프트, 자회사 'PQC 체크' 공개·보안주 강세에 17%대 급등&nbsp;&nbsp;와이드경제",
-      "source": "와이드경제",
-      "publishedAt": "Thu, 10 Dec 2026 02:23:25 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5KZXI5OEdoLUZkZjdFLVFZaHc1aW9kTC1jb0VSbDdfb0Zsa0tKcHZOQnNiLTN0WTlhRndMMnVHWnczbGthMUNHU3kzZk05cnVhU3doSnVkODVSQVpJbFI5ZHM4RDE4VzJxRWQ0dA?oc=5",
-      "score": 16,
-      "corroboration": 1,
-      "directionallyAmbiguous": false,
-      "severity": "high",
-      "evidenceConfidence": "high",
-      "evidenceHeadlines": [
-        "[특징주] 이스트소프트, 자회사 'PQC 체크' 공개·보안주 강세에 17%대 급등 - 와이드경제"
-      ]
-    },
-    {
-      "direction": "negative",
-      "direct": true,
-      "targets": [
-        {
-          "key": "individual_stock",
-          "label": "개별 종목",
-          "scope": "stock"
-        }
-      ],
-      "primaryTarget": {
-        "key": "individual_stock",
-        "label": "개별 종목",
-        "scope": "stock"
-      },
-      "headline": "[특징주] 디앤디파마텍, 화이자와 비만치료제 계약해지 충격… 이틀째 급락 - 비즈트리뷴",
-      "directionEvidence": null,
-      "summary": "[특징주] 디앤디파마텍, 화이자와 비만치료제 계약해지 충격… 이틀째 급락&nbsp;&nbsp;비즈트리뷴",
-      "source": "비즈트리뷴",
-      "publishedAt": "Thu, 10 Dec 2026 02:31:30 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE92YlhpUGpJZm5jSHlxQWVWMmV0T0FKdGtkbFd3SEtjRDctUWlabl9idVM3OXBXOGpPazQ5M19BZnZOelREZS1hSnlKOWpVeE9FMERLeGlCM2dhQm94M2hzRE1lekpvTFdiVTNxS1hjeVc?oc=5",
-      "score": 14,
-      "corroboration": 1,
-      "directionallyAmbiguous": false,
-      "severity": "high",
-      "evidenceConfidence": "high",
-      "evidenceHeadlines": [
-        "[특징주] 디앤디파마텍, 화이자와 비만치료제 계약해지 충격… 이틀째 급락 - 비즈트리뷴"
-      ]
-    },
-    {
-      "direction": "negative",
-      "direct": true,
-      "targets": [
-        {
-          "key": "individual_stock",
-          "label": "개별 종목",
-          "scope": "stock"
-        }
-      ],
-      "primaryTarget": {
-        "key": "individual_stock",
-        "label": "개별 종목",
-        "scope": "stock"
-      },
-      "headline": "[특징주] 디앤디파마텍, 비만치료제 기술 이전 해지 소식 영향 -12%대 하락 - 전국매일신문",
-      "directionEvidence": null,
-      "summary": "[특징주] 디앤디파마텍, 비만치료제 기술 이전 해지 소식 영향 -12%대 하락&nbsp;&nbsp;전국매일신문",
-      "source": "전국매일신문",
-      "publishedAt": "Thu, 10 Dec 2026 03:05:21 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE50dEVPWDRfTlFFMlNjRWo0RjFfSUpZNUNaTTdLSVQ1b1FuTzhxYjVuMFpsM0xzRXloNnlFS2F2Yi11MDN0QjUtN3FjRFdvc1VUUjMyVHZvT0k0S0R2QUV6dFljNm84N0c4QlhOajBB?oc=5",
+      "headline": "[KDF 시황] 코스피, 미 반도체주 강세에 1.71% 올라 5351.09 마감… 외국인 5일째 순매도 - 한국면세뉴스",
+      "directionEvidence": "반도체주 강세에 1.71% 올라 5351.09 마감",
+      "summary": "[KDF 시황] 코스피, 미 반도체주 강세에 1.71% 올라 5351.09 마감… 외국인 5일째 순매도&nbsp;&nbsp;한국면세뉴스",
+      "source": "한국면세뉴스",
+      "publishedAt": "Thu, 10 Dec 2026 07:47:10 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA3d1FyLWYwZHF5TDA4UkxXT1dfY2tuR3dIZXJpLXJuTGptazdhMzlyT2UzN0lMNEdLZHl6dFljdFRQd0kwT0F3LTQ2c1RoNU5KUDNrQ19SNDNvZTZTS1otY2dJYXU3MFdSQmc?oc=5",
       "score": 12,
       "corroboration": 1,
       "directionallyAmbiguous": false,
       "severity": "high",
       "evidenceConfidence": "high",
       "evidenceHeadlines": [
-        "[특징주] 디앤디파마텍, 비만치료제 기술 이전 해지 소식 영향 -12%대 하락 - 전국매일신문"
-      ]
-    },
-    {
-      "direction": "mixed",
-      "direct": true,
-      "targets": [
-        {
-          "key": "individual_stock",
-          "label": "개별 종목",
-          "scope": "stock"
-        }
-      ],
-      "primaryTarget": {
-        "key": "individual_stock",
-        "label": "개별 종목",
-        "scope": "stock"
-      },
-      "headline": "[특징주] 아이티센글로벌, 금 기반 디지털자산 기대감·전일 약세 딛고 장중 12.53% 반등 - 와이드경제",
-      "directionEvidence": null,
-      "summary": "[특징주] 아이티센글로벌, 금 기반 디지털자산 기대감·전일 약세 딛고 장중 12.53% 반등&nbsp;&nbsp;와이드경제",
-      "source": "와이드경제",
-      "publishedAt": "Thu, 10 Dec 2026 02:24:40 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5JbENsTlVtM2NITFFSZjZYYVpWdDRsWEhiZzJhVXZpaDBOU2ZEZ1lIX25YZXl4cWFMU0ozM3hIS1ZWRUplMTdvRE1DRllJN3BYcEh5WUZwakxXdVhadmV3VHZSemlwV3hOUkhITg?oc=5",
-      "score": 12,
-      "corroboration": 1,
-      "directionallyAmbiguous": false,
-      "severity": "high",
-      "evidenceConfidence": "high",
-      "evidenceHeadlines": [
-        "[특징주] 아이티센글로벌, 금 기반 디지털자산 기대감·전일 약세 딛고 장중 12.53% 반등 - 와이드경제"
-      ]
-    },
-    {
-      "direction": "negative",
-      "direct": true,
-      "targets": [
-        {
-          "key": "construction",
-          "label": "건설·부동산",
-          "scope": "sector"
-        },
-        {
-          "key": "rates",
-          "label": "금리·채권",
-          "scope": "factor"
-        }
-      ],
-      "primaryTarget": {
-        "key": "construction",
-        "label": "건설·부동산",
-        "scope": "sector"
-      },
-      "headline": "[특징주] 美 금리인상에 부동산주 약세 마감…이자부담 우려(종합) - 연합뉴스",
-      "directionEvidence": null,
-      "summary": "[특징주] 美 금리인상에 부동산주 약세 마감…이자부담 우려(종합)&nbsp;&nbsp;연합뉴스",
-      "source": "연합뉴스",
-      "publishedAt": "Thu, 10 Dec 2026 06:51:30 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1rb3ZnNmhUU3dsSks0UVdwakNOSUlhYVVGbEVtNEZnT1FEQjVBX1VfQ1VVaUxabEdpWUdtbjQwbjRHWUxZZlRJWFFLRW94aWxWTDlhaUg5Z1VKSFk?oc=5",
-      "score": 11,
-      "corroboration": 1,
-      "directionallyAmbiguous": false,
-      "severity": "high",
-      "evidenceConfidence": "high",
-      "evidenceHeadlines": [
-        "[특징주] 美 금리인상에 부동산주 약세 마감…이자부담 우려(종합) - 연합뉴스"
-      ]
-    },
-    {
-      "direction": "positive",
-      "direct": true,
-      "targets": [
-        {
-          "key": "individual_stock",
-          "label": "개별 종목",
-          "scope": "stock"
-        }
-      ],
-      "primaryTarget": {
-        "key": "individual_stock",
-        "label": "개별 종목",
-        "scope": "stock"
-      },
-      "headline": "[ET특징주]SK케미칼, 600억 규모 자사주 매입 계획에 상승세 - 전자신문",
-      "directionEvidence": null,
-      "summary": "[ET특징주]SK케미칼, 600억 규모 자사주 매입 계획에 상승세&nbsp;&nbsp;전자신문",
-      "source": "전자신문",
-      "publishedAt": "Thu, 10 Dec 2026 05:32:49 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE40RGVDYklwZXBQRHg3d2VjSW5jNE1WaDUzR2FOakdNNndnRE0zeXoySHN5Sm5abUNGaXFmUWl0U1NpNC1zSDZBM3kxaWtHUQ?oc=5",
-      "score": 10,
-      "corroboration": 1,
-      "directionallyAmbiguous": false,
-      "severity": "medium",
-      "evidenceConfidence": "medium",
-      "evidenceHeadlines": [
-        "[ET특징주]SK케미칼, 600억 규모 자사주 매입 계획에 상승세 - 전자신문"
-      ]
-    },
-    {
-      "direction": "positive",
-      "direct": true,
-      "targets": [
-        {
-          "key": "individual_stock",
-          "label": "개별 종목",
-          "scope": "stock"
-        }
-      ],
-      "primaryTarget": {
-        "key": "individual_stock",
-        "label": "개별 종목",
-        "scope": "stock"
-      },
-      "headline": "[ET특징주]자이언트스텝, 삼성 AI 안경 출시에 상승세 - 전자신문",
-      "directionEvidence": null,
-      "summary": "[ET특징주]자이언트스텝, 삼성 AI 안경 출시에 상승세&nbsp;&nbsp;전자신문",
-      "source": "전자신문",
-      "publishedAt": "Thu, 10 Dec 2026 05:32:30 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFA1RGhvRGRRRkZoZ0dWSzdYNDRBR3ltSUFLNUxYMGt0THBzbU10RjlGYzV5S3V0Z0FQQk5IMV9WZlBxVkxERVZmM1hKc2lNUQ?oc=5",
-      "score": 10,
-      "corroboration": 1,
-      "directionallyAmbiguous": false,
-      "severity": "medium",
-      "evidenceConfidence": "medium",
-      "evidenceHeadlines": [
-        "[ET특징주]자이언트스텝, 삼성 AI 안경 출시에 상승세 - 전자신문"
-      ]
-    },
-    {
-      "direction": "positive",
-      "direct": true,
-      "targets": [
-        {
-          "key": "individual_stock",
-          "label": "개별 종목",
-          "scope": "stock"
-        }
-      ],
-      "primaryTarget": {
-        "key": "individual_stock",
-        "label": "개별 종목",
-        "scope": "stock"
-      },
-      "headline": "[특징주] 해성에어로보틱스, 고정밀 사이클로이드 감속기 기술력 부각되며 강세 - 와이드경제",
-      "directionEvidence": null,
-      "summary": "[특징주] 해성에어로보틱스, 고정밀 사이클로이드 감속기 기술력 부각되며 강세&nbsp;&nbsp;와이드경제",
-      "source": "와이드경제",
-      "publishedAt": "Thu, 10 Dec 2026 04:28:43 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ZOFBaMlJKakpJZmk1RmdCdmdPZ0ZKN2ZXU0NqWTVOaFZrVFNTVXV0QThvVC1MdXRCcTRiZ245RmZqWWZLLTFJbUNqcjhCSUcyNGw3Wk1lMG9RVVRxWEZnVVBfMlhsOUJ1S3YtZQ?oc=5",
-      "score": 10,
-      "corroboration": 1,
-      "directionallyAmbiguous": false,
-      "severity": "medium",
-      "evidenceConfidence": "medium",
-      "evidenceHeadlines": [
-        "[특징주] 해성에어로보틱스, 고정밀 사이클로이드 감속기 기술력 부각되며 강세 - 와이드경제"
+        "[KDF 시황] 코스피, 미 반도체주 강세에 1.71% 올라 5351.09 마감… 외국인 5일째 순매도 - 한국면세뉴스"
       ]
     },
     {
@@ -701,19 +611,70 @@
       "direct": false,
       "targets": [
         {
+          "key": "rates",
+          "label": "금리·채권",
+          "scope": "factor"
+        }
+      ],
+      "primaryTarget": {
+        "key": "rates",
+        "label": "금리·채권",
+        "scope": "factor"
+      },
+      "headline": "[美증시 특징주] 엔스케일·금리 우려 데이터센터 테마 강타…네비우스 폭락 - 미디어펜",
+      "directionEvidence": "금리 우려 데이터센터 테마 강타",
+      "summary": "[美증시 특징주] 엔스케일·금리 우려 데이터센터 테마 강타…네비우스 폭락&nbsp;&nbsp;미디어펜",
+      "source": "미디어펜",
+      "publishedAt": "Thu, 10 Dec 2026 20:10:18 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1UMGFrc0t5RURRMFE5cGx4dGlmSVhCNDdIbUhQZ1gtNEJ0UHFNMWNCSjZ4RG93cE5UOEhkRzhrMTRHOGdzWlMxeDFuSXFNV1h3czJnYjdrR3fSAVhBVV95cUxNVDBha3NLeUVEUTBROXBseHRpZklYQjQ3SG1IUGdYLTRCdFBxTTFjQko2eERvd3BOVDhIZEc4azE0Rzhnc1pTMXgxbklxTVdYd3MyZ2I3a0d3?oc=5",
+      "score": 11,
+      "corroboration": 2,
+      "directionallyAmbiguous": true,
+      "severity": "medium",
+      "evidenceConfidence": "medium",
+      "evidenceHeadlines": [
+        "[美증시 특징주] 엔스케일·금리 우려 데이터센터 테마 강타…네비우스 폭락 - 미디어펜",
+        "뉴욕증시 프리뷰, 주가지수 선물 하락…연준 긴축·AI 데이터센터 자금난 우려 - 뉴스핌"
+      ]
+    },
+    {
+      "direction": "negative",
+      "direct": false,
+      "targets": [
+        {
+          "key": "global_market",
+          "label": "해외 증시",
+          "scope": "factor"
+        }
+      ],
+      "primaryTarget": {
+        "key": "global_market",
+        "label": "해외 증시",
+        "scope": "factor"
+      },
+      "headline": "[오늘 증시 전망] 코스피 5,350선 회복했지만 뉴욕증시 급락…11일 외국인 수급·반도체주 시험대 - 업코리아",
+      "directionEvidence": "뉴욕증시 급락",
+      "summary": "[오늘 증시 전망] 코스피 5,350선 회복했지만 뉴욕증시 급락…11일 외국인 수급·반도체주 시험대&nbsp;&nbsp;업코리아",
+      "source": "업코리아",
+      "publishedAt": "Thu, 10 Dec 2026 22:00:05 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE95R2tNb0xZWnIyN1hDSzNtMVRIN0twVDN6MkkxNWdKN1BQSXptMWxKc1F2dUxsbWNMaTFmZVpmSFl3UGhEMklxdG5xQ2w1a0ZyQUQ3U1BoSFlGX2l5RFNWaFNETzJHTTVkVlFiR3pn?oc=5",
+      "score": 10,
+      "corroboration": 1,
+      "directionallyAmbiguous": true,
+      "severity": "medium",
+      "evidenceConfidence": "medium",
+      "evidenceHeadlines": [
+        "[오늘 증시 전망] 코스피 5,350선 회복했지만 뉴욕증시 급락…11일 외국인 수급·반도체주 시험대 - 업코리아"
+      ]
+    },
+    {
+      "direction": "mixed",
+      "direct": true,
+      "targets": [
+        {
           "key": "semiconductor",
           "label": "반도체",
           "scope": "sector"
-        },
-        {
-          "key": "shipbuilding",
-          "label": "조선",
-          "scope": "sector"
-        },
-        {
-          "key": "foreign_flow",
-          "label": "외국인 수급",
-          "scope": "factor"
         }
       ],
       "primaryTarget": {
@@ -721,84 +682,59 @@
         "label": "반도체",
         "scope": "sector"
       },
-      "headline": "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려 - 조선일보",
-      "directionEvidence": null,
-      "summary": "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려&nbsp;&nbsp;조선일보",
-      "source": "조선일보",
-      "publishedAt": "Wed, 09 Dec 2026 23:32:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSV9LSUh3Uk9sRHo5ZDIzeGZRc1FlLUdtR3RmRzJyRmZXS3d0ZEhOSzdTT2F6dWpvbU55QzlqWlE2TW9lYTRpYU5DVFg0MXhWS1YwNmVBX1VMU1lrVGNOX05FZ3JKX0ZEUGU5ZlJvZk5CU2hYU3hNbVRDRXNGcUo4Sg?oc=5",
-      "score": 9,
+      "headline": "코스피, 반도체 강세에도 5400선 안착 실패…외인 매도에 상승폭 축소 - 직썰",
+      "directionEvidence": "반도체 강세에도 5400선 안착 실패",
+      "summary": "코스피, 반도체 강세에도 5400선 안착 실패…외인 매도에 상승폭 축소&nbsp;&nbsp;직썰",
+      "source": "직썰",
+      "publishedAt": "Thu, 10 Dec 2026 07:05:11 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1tT3h5a1lDSjRJTWxQUVV1QzBqY0pZcmltNzNiNjRReEM2RGJLRW5QcWlDUV9nbDRCbE81aHI5ZDhSUTVKQnV6UlltQV9ZemwyNllBVld1aEpyNFYtUE9UTnRwbW9Sdkpj0gFsQVVfeXFMTnFGQVNiMXNDb09hWHBYTjliRUstNDNOOEl4ZVhYRVBkT2FuLTZfOElqVGR2elkxY19rdzRMM1F4SFBwMEtqcmdyUkFWd3VEdW5GS3UtWkpXVXN2bnlxN1FjSjZseVQ5ek1GbVRB?oc=5",
+      "score": 10,
       "corroboration": 1,
       "directionallyAmbiguous": false,
       "severity": "medium",
       "evidenceConfidence": "medium",
       "evidenceHeadlines": [
-        "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려 - 조선일보"
-      ]
-    }
-  ],
-  "marketEventConclusions": [
-    {
-      "direction": "positive",
-      "direct": true,
-      "targets": [
-        {
-          "key": "semiconductor",
-          "label": "반도체",
-          "scope": "sector"
-        },
-        {
-          "key": "shipbuilding",
-          "label": "조선",
-          "scope": "sector"
-        },
-        {
-          "key": "foreign_flow",
-          "label": "외국인 수급",
-          "scope": "factor"
-        }
-      ],
-      "primaryTarget": {
-        "key": "semiconductor",
-        "label": "반도체",
-        "scope": "sector"
-      },
-      "headline": "[특징주] 삼성전기, 美 반도체주 급등에 3%대 강세 - 이투데이",
-      "directionEvidence": null,
-      "summary": "[특징주] 삼성전기, 美 반도체주 급등에 3%대 강세&nbsp;&nbsp;이투데이",
-      "source": "이투데이",
-      "publishedAt": "Thu, 10 Dec 2026 03:59:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA3ZUpVWHpVVkdwMXBCWHhiVzNvNnFWc2E4eUlOTkwyaVh5MUZUUDMyTG1aSWY4M3psUVlydzA3Zy1GelcwNXg5SnJFWVV4UGtpRWpxZQ?oc=5",
-      "score": 21,
-      "corroboration": 3,
-      "directionallyAmbiguous": false,
-      "severity": "high",
-      "evidenceConfidence": "high",
-      "evidenceHeadlines": [
-        "[특징주] 삼성전기, 美 반도체주 급등에 3%대 강세 - 이투데이",
-        "[특징주] 반도체 강세에 기판주 상승…LG이노텍 8.1%↑(종합) - 연합뉴스",
-        "[특징주] 브로드컴 호실적에 반도체 기판株 '강세'…LG이노텍 7%↑ - 뉴스웍스"
-      ],
-      "confidence": "high",
-      "dominanceMargin": 15,
-      "resolutionReason": "dominant_direct_price",
-      "counterEvidence": [
-        "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려 - 조선일보"
+        "코스피, 반도체 강세에도 5400선 안착 실패…외인 매도에 상승폭 축소 - 직썰"
       ]
     },
     {
-      "direction": "positive",
-      "direct": true,
+      "direction": "negative",
+      "direct": false,
+      "targets": [
+        {
+          "key": "finance",
+          "label": "금융",
+          "scope": "sector"
+        }
+      ],
+      "primaryTarget": {
+        "key": "finance",
+        "label": "금융",
+        "scope": "sector"
+      },
+      "headline": "삼성전자 SK하이닉스 메모리 '감산 카드' 약해지나 : 중국발 메모리 공급과잉 대비 수익성 전략 고심 - 허프포스트코리아",
+      "directionEvidence": "카드' 약해지나 : 중국발 메모리 공급과잉 대비 수익성 전략 고심",
+      "summary": "삼성전자 SK하이닉스 메모리 '감산 카드' 약해지나 : 중국발 메모리 공급과잉 대비 수익성 전략 고심&nbsp;&nbsp;허프포스트코리아",
+      "source": "허프포스트코리아",
+      "publishedAt": "Thu, 10 Dec 2026 07:41:00 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9rQjk4aVNNY3dObF9wOWpHOV9DYzZTNGlnMElrWXdDZExaX3BsZ3hnVUZPQ2FwWXFlOXp3alBDOTFCd3NXVUhaeGFoQ2pHVGtuNHZrdkZoUQ?oc=5",
+      "score": 7,
+      "corroboration": 1,
+      "directionallyAmbiguous": false,
+      "severity": "medium",
+      "evidenceConfidence": "medium",
+      "evidenceHeadlines": [
+        "삼성전자 SK하이닉스 메모리 '감산 카드' 약해지나 : 중국발 메모리 공급과잉 대비 수익성 전략 고심 - 허프포스트코리아"
+      ]
+    },
+    {
+      "direction": "negative",
+      "direct": false,
       "targets": [
         {
           "key": "foreign_flow",
           "label": "외국인 수급",
           "scope": "factor"
-        },
-        {
-          "key": "domestic_market",
-          "label": "국내 증시",
-          "scope": "market"
         }
       ],
       "primaryTarget": {
@@ -806,19 +742,127 @@
         "label": "외국인 수급",
         "scope": "factor"
       },
-      "headline": "[마감시황] 3% 급등했던 코스피…외국인 '팔자'에 5351.09 마감 - 뉴스핌",
-      "directionEvidence": null,
-      "summary": "[마감시황] 3% 급등했던 코스피…외국인 '팔자'에 5351.09 마감&nbsp;&nbsp;뉴스핌",
-      "source": "뉴스핌",
-      "publishedAt": "Thu, 10 Dec 2026 06:46:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5xREo4MjRIOGEteU8yaFBMQjFkR2dZeF9wWEhfVmlIanZSejh3ZUNtczVVcGtyZFpqS2w4OHo1VlIxTWkzTjBqdHpGMUNFOWxPR1lVWGpnRS1jbkpQ?oc=5",
-      "score": 18,
+      "headline": "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려 - 조선일보",
+      "directionEvidence": "외국인·개인 매도 속 수급 공백 우려",
+      "summary": "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려&nbsp;&nbsp;조선일보",
+      "source": "조선일보",
+      "publishedAt": "Wed, 09 Dec 2026 23:39:52 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSV9LSUh3Uk9sRHo5ZDIzeGZRc1FlLUdtR3RmRzJyRmZXS3d0ZEhOSzdTT2F6dWpvbU55QzlqWlE2TW9lYTRpYU5DVFg0MXhWS1YwNmVBX1VMU1lrVGNOX05FZ3JKX0ZEUGU5ZlJvZk5CU2hYU3hNbVRDRXNGcUo4Sg?oc=5",
+      "score": 6,
+      "corroboration": 1,
+      "directionallyAmbiguous": true,
+      "severity": "low",
+      "evidenceConfidence": "low",
+      "evidenceHeadlines": [
+        "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려 - 조선일보"
+      ]
+    }
+  ],
+  "marketEventConclusions": [
+    {
+      "direction": "negative",
+      "direct": true,
+      "targets": [
+        {
+          "key": "semiconductor",
+          "label": "반도체",
+          "scope": "sector"
+        }
+      ],
+      "primaryTarget": {
+        "key": "semiconductor",
+        "label": "반도체",
+        "scope": "sector"
+      },
+      "headline": "美 반도체지수 4.69% 급락…AI 데이터센터 자금난에 투매 재개 - 뉴스1",
+      "directionEvidence": "반도체지수 4.69% 급락",
+      "summary": "美 반도체지수 4.69% 급락…AI 데이터센터 자금난에 투매 재개&nbsp;&nbsp;뉴스1",
+      "source": "뉴스1",
+      "publishedAt": "Thu, 10 Dec 2026 21:20:45 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5tajlrUmVVMnotc0xnbmwxQ2l2RGFrUXI1SDVSRlM5NUt3Ry1ZVENzbFdYZnhValRaNVpJajN0YlZyQ3lXa1FPY2NjMjNGei1FTEJsaWVpRTI0dFJmc1VaREc3MjRGNkE?oc=5",
+      "score": 21,
+      "corroboration": 3,
+      "directionallyAmbiguous": false,
+      "severity": "high",
+      "evidenceConfidence": "high",
+      "evidenceHeadlines": [
+        "美 반도체지수 4.69% 급락…AI 데이터센터 자금난에 투매 재개 - 뉴스1",
+        "美 반도체 급락…프리마켓서 삼성전자 3%·SK하이닉스 5% 하락 - 파이낸셜뉴스",
+        "중국 HBM 추격전에도…\"의미있는 양산은 2028년 이후 가능\" 관측 - 연합뉴스"
+      ],
+      "confidence": "high",
+      "dominanceMargin": 9,
+      "resolutionReason": "dominant_direct_price",
+      "counterEvidence": [
+        "[KDF 시황] 코스피, 미 반도체주 강세에 1.71% 올라 5351.09 마감… 외국인 5일째 순매도 - 한국면세뉴스",
+        "코스피, 반도체 강세에도 5400선 안착 실패…외인 매도에 상승폭 축소 - 직썰"
+      ]
+    },
+    {
+      "direction": "positive",
+      "direct": true,
+      "targets": [
+        {
+          "key": "rates",
+          "label": "금리·채권",
+          "scope": "factor"
+        }
+      ],
+      "primaryTarget": {
+        "key": "rates",
+        "label": "금리·채권",
+        "scope": "factor"
+      },
+      "headline": "[美특징주]가상자산株, 추가 금리인상 우려·비트코인 급락에 동반 하락 - 이데일리",
+      "directionEvidence": "금리인상 우려·비트코인 급락에 동반 하락",
+      "summary": "[美특징주]가상자산株, 추가 금리인상 우려·비트코인 급락에 동반 하락&nbsp;&nbsp;이데일리",
+      "source": "이데일리",
+      "publishedAt": "Thu, 10 Dec 2026 21:07:34 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNc0tzR01ONm5PUDEwa05jOElxc0k3cDNaTGQ4NlhiTWp4eWtmVmowZmMyY3dTU1pzZF9mckprNnA3YzdadGRjT1VCZkNwRjliODhPQ2dQc1RwNzBSYldUdnBDMVNSZ3BzOWRGajlZN2ZFOVhRQ3Fub0k3ZEVieWMzYQ?oc=5",
+      "score": 16,
       "corroboration": 1,
       "directionallyAmbiguous": false,
       "severity": "high",
       "evidenceConfidence": "high",
       "evidenceHeadlines": [
-        "[마감시황] 3% 급등했던 코스피…외국인 '팔자'에 5351.09 마감 - 뉴스핌"
+        "[美특징주]가상자산株, 추가 금리인상 우려·비트코인 급락에 동반 하락 - 이데일리"
+      ],
+      "confidence": "high",
+      "dominanceMargin": 8,
+      "resolutionReason": "dominant_direct_price",
+      "counterEvidence": [
+        "[美증시 특징주] 엔스케일·금리 우려 데이터센터 테마 강타…네비우스 폭락 - 미디어펜"
+      ]
+    },
+    {
+      "direction": "positive",
+      "direct": true,
+      "targets": [
+        {
+          "key": "domestic_market",
+          "label": "국내 증시",
+          "scope": "market"
+        }
+      ],
+      "primaryTarget": {
+        "key": "domestic_market",
+        "label": "국내 증시",
+        "scope": "market"
+      },
+      "headline": "[증시 브리핑] 코스닥 1%대 반등, 외국인 기관 동반 순매수 - 센머니",
+      "directionEvidence": "코스닥 1%대 반등",
+      "summary": "[증시 브리핑] 코스닥 1%대 반등, 외국인 기관 동반 순매수&nbsp;&nbsp;센머니",
+      "source": "센머니",
+      "publishedAt": "Thu, 10 Dec 2026 06:32:52 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB2T3g0LWtEcDNIYlJCZXJWcXdvMEwxb2tJbFpGOUVWcVdrM0FfVEoxRzJUYjlER1dFdHRwdVhyRVdPZlhMTVVfWnluYTZQQXhFcWM5MkE4dUlnd1gyM0VnNUNyR1lnazFKS0hqWg?oc=5",
+      "score": 16,
+      "corroboration": 2,
+      "directionallyAmbiguous": false,
+      "severity": "high",
+      "evidenceConfidence": "high",
+      "evidenceHeadlines": [
+        "[증시 브리핑] 코스닥 1%대 반등, 외국인 기관 동반 순매수 - 센머니",
+        "[오늘 증시 전망] 코스피 5,350선 회복했지만 뉴욕증시 급락…11일 외국인 수급·반도체주 시험대 - 업코리아"
       ],
       "confidence": "high",
       "dominanceMargin": null,
@@ -826,7 +870,7 @@
       "counterEvidence": []
     },
     {
-      "direction": "positive",
+      "direction": "negative",
       "direct": true,
       "targets": [
         {
@@ -840,19 +884,19 @@
         "label": "개별 종목",
         "scope": "stock"
       },
-      "headline": "[특징주] 이스트소프트, 자회사 'PQC 체크' 공개·보안주 강세에 17%대 급등 - 와이드경제",
+      "headline": "[특징주] 엔스케일 쇼크에 'S7' 급락…삼성전기 5%↓ - 뉴스핌",
       "directionEvidence": null,
-      "summary": "[특징주] 이스트소프트, 자회사 'PQC 체크' 공개·보안주 강세에 17%대 급등&nbsp;&nbsp;와이드경제",
-      "source": "와이드경제",
-      "publishedAt": "Thu, 10 Dec 2026 02:23:25 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5KZXI5OEdoLUZkZjdFLVFZaHc1aW9kTC1jb0VSbDdfb0Zsa0tKcHZOQnNiLTN0WTlhRndMMnVHWnczbGthMUNHU3kzZk05cnVhU3doSnVkODVSQVpJbFI5ZHM4RDE4VzJxRWQ0dA?oc=5",
+      "summary": "[특징주] 엔스케일 쇼크에 'S7' 급락…삼성전기 5%↓&nbsp;&nbsp;뉴스핌",
+      "source": "뉴스핌",
+      "publishedAt": "Thu, 10 Dec 2026 23:19:00 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9nd0dtb0lfUHg2Z3dmdXI2c0lFM3JGMllEbzIzMmJ6MnZRWEg1UTRBZ29oZ0R3YnNjZFJSS2pkUmJwbzRtd2NJWXNpdGJMYk5sRVJfRnFuX3NEbHhU?oc=5",
       "score": 16,
       "corroboration": 1,
       "directionallyAmbiguous": false,
       "severity": "high",
       "evidenceConfidence": "high",
       "evidenceHeadlines": [
-        "[특징주] 이스트소프트, 자회사 'PQC 체크' 공개·보안주 강세에 17%대 급등 - 와이드경제"
+        "[특징주] 엔스케일 쇼크에 'S7' 급락…삼성전기 5%↓ - 뉴스핌"
       ],
       "confidence": "high",
       "resolutionReason": "individual_stock_only",
@@ -873,85 +917,19 @@
         "label": "개별 종목",
         "scope": "stock"
       },
-      "headline": "[특징주] 디앤디파마텍, 화이자와 비만치료제 계약해지 충격… 이틀째 급락 - 비즈트리뷴",
+      "headline": "[특징주] 이노스페이스, 로켓 '세빛' 시험비행 조기 종료에 22%대 급락 - 매일경제 마켓",
       "directionEvidence": null,
-      "summary": "[특징주] 디앤디파마텍, 화이자와 비만치료제 계약해지 충격… 이틀째 급락&nbsp;&nbsp;비즈트리뷴",
-      "source": "비즈트리뷴",
-      "publishedAt": "Thu, 10 Dec 2026 02:31:30 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE92YlhpUGpJZm5jSHlxQWVWMmV0T0FKdGtkbFd3SEtjRDctUWlabl9idVM3OXBXOGpPazQ5M19BZnZOelREZS1hSnlKOWpVeE9FMERLeGlCM2dhQm94M2hzRE1lekpvTFdiVTNxS1hjeVc?oc=5",
-      "score": 14,
+      "summary": "[특징주] 이노스페이스, 로켓 '세빛' 시험비행 조기 종료에 22%대 급락&nbsp;&nbsp;매일경제 마켓",
+      "source": "매일경제 마켓",
+      "publishedAt": "Thu, 10 Dec 2026 16:56:17 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9EbWZ5dUlUYjdxZ1g2ZTFaaGxNUDVuQ3M0a3JEYjNRYTJWOXY2NF9GckVzeHVOTlV6Y2xvVVluSFlONkpYV2dGWDdXUUgwVGlveEE?oc=5",
+      "score": 15,
       "corroboration": 1,
       "directionallyAmbiguous": false,
       "severity": "high",
       "evidenceConfidence": "high",
       "evidenceHeadlines": [
-        "[특징주] 디앤디파마텍, 화이자와 비만치료제 계약해지 충격… 이틀째 급락 - 비즈트리뷴"
-      ],
-      "confidence": "high",
-      "resolutionReason": "individual_stock_only",
-      "counterEvidence": []
-    },
-    {
-      "direction": "negative",
-      "direct": true,
-      "targets": [
-        {
-          "key": "individual_stock",
-          "label": "개별 종목",
-          "scope": "stock"
-        }
-      ],
-      "primaryTarget": {
-        "key": "individual_stock",
-        "label": "개별 종목",
-        "scope": "stock"
-      },
-      "headline": "[특징주] 디앤디파마텍, 비만치료제 기술 이전 해지 소식 영향 -12%대 하락 - 전국매일신문",
-      "directionEvidence": null,
-      "summary": "[특징주] 디앤디파마텍, 비만치료제 기술 이전 해지 소식 영향 -12%대 하락&nbsp;&nbsp;전국매일신문",
-      "source": "전국매일신문",
-      "publishedAt": "Thu, 10 Dec 2026 03:05:21 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE50dEVPWDRfTlFFMlNjRWo0RjFfSUpZNUNaTTdLSVQ1b1FuTzhxYjVuMFpsM0xzRXloNnlFS2F2Yi11MDN0QjUtN3FjRFdvc1VUUjMyVHZvT0k0S0R2QUV6dFljNm84N0c4QlhOajBB?oc=5",
-      "score": 12,
-      "corroboration": 1,
-      "directionallyAmbiguous": false,
-      "severity": "high",
-      "evidenceConfidence": "high",
-      "evidenceHeadlines": [
-        "[특징주] 디앤디파마텍, 비만치료제 기술 이전 해지 소식 영향 -12%대 하락 - 전국매일신문"
-      ],
-      "confidence": "high",
-      "resolutionReason": "individual_stock_only",
-      "counterEvidence": []
-    },
-    {
-      "direction": "mixed",
-      "direct": true,
-      "targets": [
-        {
-          "key": "individual_stock",
-          "label": "개별 종목",
-          "scope": "stock"
-        }
-      ],
-      "primaryTarget": {
-        "key": "individual_stock",
-        "label": "개별 종목",
-        "scope": "stock"
-      },
-      "headline": "[특징주] 아이티센글로벌, 금 기반 디지털자산 기대감·전일 약세 딛고 장중 12.53% 반등 - 와이드경제",
-      "directionEvidence": null,
-      "summary": "[특징주] 아이티센글로벌, 금 기반 디지털자산 기대감·전일 약세 딛고 장중 12.53% 반등&nbsp;&nbsp;와이드경제",
-      "source": "와이드경제",
-      "publishedAt": "Thu, 10 Dec 2026 02:24:40 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5JbENsTlVtM2NITFFSZjZYYVpWdDRsWEhiZzJhVXZpaDBOU2ZEZ1lIX25YZXl4cWFMU0ozM3hIS1ZWRUplMTdvRE1DRllJN3BYcEh5WUZwakxXdVhadmV3VHZSemlwV3hOUkhITg?oc=5",
-      "score": 12,
-      "corroboration": 1,
-      "directionallyAmbiguous": false,
-      "severity": "high",
-      "evidenceConfidence": "high",
-      "evidenceHeadlines": [
-        "[특징주] 아이티센글로벌, 금 기반 디지털자산 기대감·전일 약세 딛고 장중 12.53% 반등 - 와이드경제"
+        "[특징주] 이노스페이스, 로켓 '세빛' 시험비행 조기 종료에 22%대 급락 - 매일경제 마켓"
       ],
       "confidence": "high",
       "resolutionReason": "individual_stock_only",
@@ -965,11 +943,6 @@
           "key": "construction",
           "label": "건설·부동산",
           "scope": "sector"
-        },
-        {
-          "key": "rates",
-          "label": "금리·채권",
-          "scope": "factor"
         }
       ],
       "primaryTarget": {
@@ -977,19 +950,19 @@
         "label": "건설·부동산",
         "scope": "sector"
       },
-      "headline": "[특징주] 美 금리인상에 부동산주 약세 마감…이자부담 우려(종합) - 연합뉴스",
-      "directionEvidence": null,
-      "summary": "[특징주] 美 금리인상에 부동산주 약세 마감…이자부담 우려(종합)&nbsp;&nbsp;연합뉴스",
-      "source": "연합뉴스",
-      "publishedAt": "Thu, 10 Dec 2026 06:51:30 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1rb3ZnNmhUU3dsSks0UVdwakNOSUlhYVVGbEVtNEZnT1FEQjVBX1VfQ1VVaUxabEdpWUdtbjQwbjRHWUxZZlRJWFFLRW94aWxWTDlhaUg5Z1VKSFk?oc=5",
-      "score": 11,
+      "headline": "[美특징주]캐터필러, 엔스케일 데이터센터 건설 작업 중단에 급락 - 이데일리",
+      "directionEvidence": "건설 작업 중단에 급락",
+      "summary": "[美특징주]캐터필러, 엔스케일 데이터센터 건설 작업 중단에 급락&nbsp;&nbsp;이데일리",
+      "source": "이데일리",
+      "publishedAt": "Thu, 10 Dec 2026 15:44:44 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTktZN0JmTUkyY0VsdjNCWG1QZlBPaFhvaU5hY1c3OV92YzRrUG4wQWxJbmJpR1phdGZ1Z0lYRi12ZmFjTlJhLVJULVR4b2lwTGJ5UlduMnZoaDNUNExoOG9OSktfMndHMjhYODFvQ2tqN1kwbnN5NXpHNWlKRFZDNg?oc=5",
+      "score": 14,
       "corroboration": 1,
       "directionallyAmbiguous": false,
       "severity": "high",
       "evidenceConfidence": "high",
       "evidenceHeadlines": [
-        "[특징주] 美 금리인상에 부동산주 약세 마감…이자부담 우려(종합) - 연합뉴스"
+        "[美특징주]캐터필러, 엔스케일 데이터센터 건설 작업 중단에 급락 - 이데일리"
       ],
       "confidence": "high",
       "dominanceMargin": null,
@@ -997,265 +970,324 @@
       "counterEvidence": []
     },
     {
-      "direction": "positive",
-      "direct": true,
+      "direction": "negative",
+      "direct": false,
       "targets": [
         {
-          "key": "individual_stock",
-          "label": "개별 종목",
-          "scope": "stock"
+          "key": "global_market",
+          "label": "해외 증시",
+          "scope": "factor"
         }
       ],
       "primaryTarget": {
-        "key": "individual_stock",
-        "label": "개별 종목",
-        "scope": "stock"
+        "key": "global_market",
+        "label": "해외 증시",
+        "scope": "factor"
       },
-      "headline": "[ET특징주]SK케미칼, 600억 규모 자사주 매입 계획에 상승세 - 전자신문",
-      "directionEvidence": null,
-      "summary": "[ET특징주]SK케미칼, 600억 규모 자사주 매입 계획에 상승세&nbsp;&nbsp;전자신문",
-      "source": "전자신문",
-      "publishedAt": "Thu, 10 Dec 2026 05:32:49 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE40RGVDYklwZXBQRHg3d2VjSW5jNE1WaDUzR2FOakdNNndnRE0zeXoySHN5Sm5abUNGaXFmUWl0U1NpNC1zSDZBM3kxaWtHUQ?oc=5",
+      "headline": "[오늘 증시 전망] 코스피 5,350선 회복했지만 뉴욕증시 급락…11일 외국인 수급·반도체주 시험대 - 업코리아",
+      "directionEvidence": "뉴욕증시 급락",
+      "summary": "[오늘 증시 전망] 코스피 5,350선 회복했지만 뉴욕증시 급락…11일 외국인 수급·반도체주 시험대&nbsp;&nbsp;업코리아",
+      "source": "업코리아",
+      "publishedAt": "Thu, 10 Dec 2026 22:00:05 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE95R2tNb0xZWnIyN1hDSzNtMVRIN0twVDN6MkkxNWdKN1BQSXptMWxKc1F2dUxsbWNMaTFmZVpmSFl3UGhEMklxdG5xQ2w1a0ZyQUQ3U1BoSFlGX2l5RFNWaFNETzJHTTVkVlFiR3pn?oc=5",
       "score": 10,
       "corroboration": 1,
-      "directionallyAmbiguous": false,
+      "directionallyAmbiguous": true,
       "severity": "medium",
       "evidenceConfidence": "medium",
       "evidenceHeadlines": [
-        "[ET특징주]SK케미칼, 600억 규모 자사주 매입 계획에 상승세 - 전자신문"
+        "[오늘 증시 전망] 코스피 5,350선 회복했지만 뉴욕증시 급락…11일 외국인 수급·반도체주 시험대 - 업코리아"
       ],
       "confidence": "medium",
-      "resolutionReason": "individual_stock_only",
+      "dominanceMargin": null,
+      "resolutionReason": "single_direction",
       "counterEvidence": []
     },
     {
-      "direction": "positive",
-      "direct": true,
+      "direction": "negative",
+      "direct": false,
       "targets": [
         {
-          "key": "individual_stock",
-          "label": "개별 종목",
-          "scope": "stock"
+          "key": "finance",
+          "label": "금융",
+          "scope": "sector"
         }
       ],
       "primaryTarget": {
-        "key": "individual_stock",
-        "label": "개별 종목",
-        "scope": "stock"
+        "key": "finance",
+        "label": "금융",
+        "scope": "sector"
       },
-      "headline": "[ET특징주]자이언트스텝, 삼성 AI 안경 출시에 상승세 - 전자신문",
-      "directionEvidence": null,
-      "summary": "[ET특징주]자이언트스텝, 삼성 AI 안경 출시에 상승세&nbsp;&nbsp;전자신문",
-      "source": "전자신문",
-      "publishedAt": "Thu, 10 Dec 2026 05:32:30 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFA1RGhvRGRRRkZoZ0dWSzdYNDRBR3ltSUFLNUxYMGt0THBzbU10RjlGYzV5S3V0Z0FQQk5IMV9WZlBxVkxERVZmM1hKc2lNUQ?oc=5",
-      "score": 10,
+      "headline": "삼성전자 SK하이닉스 메모리 '감산 카드' 약해지나 : 중국발 메모리 공급과잉 대비 수익성 전략 고심 - 허프포스트코리아",
+      "directionEvidence": "카드' 약해지나 : 중국발 메모리 공급과잉 대비 수익성 전략 고심",
+      "summary": "삼성전자 SK하이닉스 메모리 '감산 카드' 약해지나 : 중국발 메모리 공급과잉 대비 수익성 전략 고심&nbsp;&nbsp;허프포스트코리아",
+      "source": "허프포스트코리아",
+      "publishedAt": "Thu, 10 Dec 2026 07:41:00 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE9rQjk4aVNNY3dObF9wOWpHOV9DYzZTNGlnMElrWXdDZExaX3BsZ3hnVUZPQ2FwWXFlOXp3alBDOTFCd3NXVUhaeGFoQ2pHVGtuNHZrdkZoUQ?oc=5",
+      "score": 7,
       "corroboration": 1,
       "directionallyAmbiguous": false,
       "severity": "medium",
       "evidenceConfidence": "medium",
       "evidenceHeadlines": [
-        "[ET특징주]자이언트스텝, 삼성 AI 안경 출시에 상승세 - 전자신문"
+        "삼성전자 SK하이닉스 메모리 '감산 카드' 약해지나 : 중국발 메모리 공급과잉 대비 수익성 전략 고심 - 허프포스트코리아"
       ],
       "confidence": "medium",
-      "resolutionReason": "individual_stock_only",
+      "dominanceMargin": null,
+      "resolutionReason": "single_direction",
       "counterEvidence": []
     },
     {
-      "direction": "positive",
-      "direct": true,
+      "direction": "negative",
+      "direct": false,
       "targets": [
         {
-          "key": "individual_stock",
-          "label": "개별 종목",
-          "scope": "stock"
+          "key": "foreign_flow",
+          "label": "외국인 수급",
+          "scope": "factor"
         }
       ],
       "primaryTarget": {
-        "key": "individual_stock",
-        "label": "개별 종목",
-        "scope": "stock"
+        "key": "foreign_flow",
+        "label": "외국인 수급",
+        "scope": "factor"
       },
-      "headline": "[특징주] 해성에어로보틱스, 고정밀 사이클로이드 감속기 기술력 부각되며 강세 - 와이드경제",
-      "directionEvidence": null,
-      "summary": "[특징주] 해성에어로보틱스, 고정밀 사이클로이드 감속기 기술력 부각되며 강세&nbsp;&nbsp;와이드경제",
-      "source": "와이드경제",
-      "publishedAt": "Thu, 10 Dec 2026 04:28:43 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ZOFBaMlJKakpJZmk1RmdCdmdPZ0ZKN2ZXU0NqWTVOaFZrVFNTVXV0QThvVC1MdXRCcTRiZ245RmZqWWZLLTFJbUNqcjhCSUcyNGw3Wk1lMG9RVVRxWEZnVVBfMlhsOUJ1S3YtZQ?oc=5",
-      "score": 10,
+      "headline": "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려 - 조선일보",
+      "directionEvidence": "외국인·개인 매도 속 수급 공백 우려",
+      "summary": "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려&nbsp;&nbsp;조선일보",
+      "source": "조선일보",
+      "publishedAt": "Wed, 09 Dec 2026 23:39:52 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSV9LSUh3Uk9sRHo5ZDIzeGZRc1FlLUdtR3RmRzJyRmZXS3d0ZEhOSzdTT2F6dWpvbU55QzlqWlE2TW9lYTRpYU5DVFg0MXhWS1YwNmVBX1VMU1lrVGNOX05FZ3JKX0ZEUGU5ZlJvZk5CU2hYU3hNbVRDRXNGcUo4Sg?oc=5",
+      "score": 6,
       "corroboration": 1,
-      "directionallyAmbiguous": false,
-      "severity": "medium",
-      "evidenceConfidence": "medium",
+      "directionallyAmbiguous": true,
+      "severity": "low",
+      "evidenceConfidence": "low",
       "evidenceHeadlines": [
-        "[특징주] 해성에어로보틱스, 고정밀 사이클로이드 감속기 기술력 부각되며 강세 - 와이드경제"
+        "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려 - 조선일보"
       ],
-      "confidence": "medium",
-      "resolutionReason": "individual_stock_only",
+      "confidence": "low",
+      "dominanceMargin": null,
+      "resolutionReason": "single_direction",
       "counterEvidence": []
     }
   ],
   "stockNewsCandidates": [
     {
-      "title": "[특징주] 반도체 강세에 기판주 상승…LG이노텍 8.1%↑(종합) - 연합뉴스",
-      "summary": "[특징주] 반도체 강세에 기판주 상승…LG이노텍 8.1%↑(종합)&nbsp;&nbsp;연합뉴스",
-      "source": "연합뉴스",
-      "publishedAt": "Thu, 10 Dec 2026 06:53:04 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE92emU2T25WeDhFN29BQUc3OXFtVVN6cDVmSFUxaFhRcjZ0TVVXSF9aVFpjSm1ZQ1NPaW5wdF9QRExwRnY1cjZVam5HcVlrS2ZtdUZBRzRBMVV4ZGvSAWBBVV95cUxNSkNPamdxdEV4M3JPQmZZN05pcks0YVk0SXJVWHpaeFRkbmttaWpwQW1Bc3JnbTEtSXY1dXZnaHRicDF0SkhlbVhXd2V4cVZmREFXSjNkUC1JcHFrUUNLdzA?oc=5",
-      "query": "특징주 상승 when:1d"
-    },
-    {
-      "title": "[특징주] 美 금리인상에 부동산주 약세 마감…이자부담 우려(종합) - 연합뉴스",
-      "summary": "[특징주] 美 금리인상에 부동산주 약세 마감…이자부담 우려(종합)&nbsp;&nbsp;연합뉴스",
-      "source": "연합뉴스",
-      "publishedAt": "Thu, 10 Dec 2026 06:51:30 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1rb3ZnNmhUU3dsSks0UVdwakNOSUlhYVVGbEVtNEZnT1FEQjVBX1VfQ1VVaUxabEdpWUdtbjQwbjRHWUxZZlRJWFFLRW94aWxWTDlhaUg5Z1VKSFk?oc=5",
+      "title": "[미국 특징주] 플래닛랩스, 매출 전망 하향에 시간외 17% 급반락 - 뉴스핌",
+      "summary": "[미국 특징주] 플래닛랩스, 매출 전망 하향에 시간외 17% 급반락&nbsp;&nbsp;뉴스핌",
+      "source": "뉴스핌",
+      "publishedAt": "Thu, 10 Dec 2026 23:25:00 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1VMllrTmp3VUVZV0UzdXNLV3gzOEJUR2piRHBjQWRna1RSMGxoUS1vdVppMmI4eWgyUHZYOTFQekk5VkxTTVl2QUtfdGhacnFtLU95bXFJcEtPRENk?oc=5",
       "query": "특징주 하락 when:1d"
     },
     {
-      "title": "[마감시황] 3% 급등했던 코스피…외국인 '팔자'에 5351.09 마감 - 뉴스핌",
-      "summary": "[마감시황] 3% 급등했던 코스피…외국인 '팔자'에 5351.09 마감&nbsp;&nbsp;뉴스핌",
+      "title": "[특징주] 엔스케일 쇼크에 'S7' 급락…삼성전기 5%↓ - 뉴스핌",
+      "summary": "[특징주] 엔스케일 쇼크에 'S7' 급락…삼성전기 5%↓&nbsp;&nbsp;뉴스핌",
       "source": "뉴스핌",
-      "publishedAt": "Thu, 10 Dec 2026 06:46:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5xREo4MjRIOGEteU8yaFBMQjFkR2dZeF9wWEhfVmlIanZSejh3ZUNtczVVcGtyZFpqS2w4OHo1VlIxTWkzTjBqdHpGMUNFOWxPR1lVWGpnRS1jbkpQ?oc=5",
-      "query": "코스피 특징주 상승 when:1d"
+      "publishedAt": "Thu, 10 Dec 2026 23:19:00 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9nd0dtb0lfUHg2Z3dmdXI2c0lFM3JGMllEbzIzMmJ6MnZRWEg1UTRBZ29oZ0R3YnNjZFJSS2pkUmJwbzRtd2NJWXNpdGJMYk5sRVJfRnFuX3NEbHhU?oc=5",
+      "query": "특징주 하락 when:1d"
     },
     {
-      "title": "[인도 특징주] 맥쿼리 \"인도 산업 다양성, AI시대에 가치\"...니프티 29,000P 전망 - 뉴스핌",
-      "summary": "[인도 특징주] 맥쿼리 \"인도 산업 다양성, AI시대에 가치\"...니프티 29,000P 전망&nbsp;&nbsp;뉴스핌",
-      "source": "뉴스핌",
-      "publishedAt": "Thu, 10 Dec 2026 05:50:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5mUXlzR3BiTnowTzJOVTI4N2FUQ1ptaHNWWElJLUw2V1lMcTJSRVJMSlZNaVY4T290VUxxbng1ZnVLc2xnbEVNS0FURDhOcWtXdUdzSzZVdmxRT3Nw?oc=5",
+      "title": "[美특징주]엔스케일, IPO 지연에 데이터센터 부지 매각 검토…엔비디아·앤스로픽, 동반 하락 - 이데일리",
+      "summary": "[美특징주]엔스케일, IPO 지연에 데이터센터 부지 매각 검토…엔비디아·앤스로픽, 동반 하락&nbsp;&nbsp;이데일리",
+      "source": "이데일리",
+      "publishedAt": "Thu, 10 Dec 2026 22:34:13 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPNXl0bTBSWW9zMHpoTkc4c0hFdDBEWk9Sa2JQSUl3UHNVRXd0TWZ1emR5dU1Sak1lcWZFT0RKdmo5NUtUQWRhdDVzWkk5Sk5QNml6TmpONXp6ZGxVdGRVM1FQalhtWWxXX3EzZnFXeWpWb2NXSWxTbDdZbjdFTkROYQ?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "[美특징주]코스트코, 1Q 순이익 예상치 상회·회원 증가…시간외 반등 - 이데일리",
+      "summary": "[美특징주]코스트코, 1Q 순이익 예상치 상회·회원 증가…시간외 반등&nbsp;&nbsp;이데일리",
+      "source": "이데일리",
+      "publishedAt": "Thu, 10 Dec 2026 22:33:04 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPQkdPMm5GNVdzeXJiRS05WGgyUXJYSVExUEo5b0RQVGVPUFpLRExSMUtGbmZNR0pfSS1wQkpQc3N5WjFFS1UwQWtYRXVaTXVpUk1JejdxR29Ldm5CQnc2RnhZV3hJXzRtbkNhaXZYamRHc3ppZHlTQmpob3N5UTJUcQ?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "[미국 특징주] 시에나($CIEN), 10일 11.6% 하락…조정 EPS 하회 - 토큰포스트",
+      "summary": "[미국 특징주] 시에나($CIEN), 10일 11.6% 하락…조정 EPS 하회&nbsp;&nbsp;토큰포스트",
+      "source": "토큰포스트",
+      "publishedAt": "Thu, 10 Dec 2026 22:22:40 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1XLWZTRFhQTXNmLTBJUnZZWXF3QXg0UkJvYXd3S09vX1ZFUFlXV2lkaVR6cThEMkFlWTkxVHpjQngzWlUyaUtlRERIVXFKeTlITFJjLWRn0gFbQVVfeXFMTktMaGsydDBnRFNnT3FXeGpQNkxWSi1SNmE4TFFVOWFaeDhYdE5GVU01Y0QxRW81LVdHOEVfS204UUtFZnRBRVQ1MFp0N21yOFVlUzgtc2w0Y0xGUQ?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "[오후장특징주]엔비디아, 애플, 브로드컴 - 이데일리",
+      "summary": "[오후장특징주]엔비디아, 애플, 브로드컴&nbsp;&nbsp;이데일리",
+      "source": "이데일리",
+      "publishedAt": "Thu, 10 Dec 2026 21:49:59 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPRTR3dEM4WTcwRjJNQWNQY1RUOFNBd3h3WXdxQUYwLTQ1MjA3QjZIQmNCeFFFX2VndjZUdE0tNXBld090dXZ1SmgtRks4RUxWLVdXNUZkWW1jeFB0OFhRYjRaVnBnSV9qTU83TXVjMnZLNUt0T3QxMkttQXZfV1FCaA?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "[美특징주]가상자산株, 추가 금리인상 우려·비트코인 급락에 동반 하락 - 이데일리",
+      "summary": "[美특징주]가상자산株, 추가 금리인상 우려·비트코인 급락에 동반 하락&nbsp;&nbsp;이데일리",
+      "source": "이데일리",
+      "publishedAt": "Thu, 10 Dec 2026 21:07:34 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNc0tzR01ONm5PUDEwa05jOElxc0k3cDNaTGQ4NlhiTWp4eWtmVmowZmMyY3dTU1pzZF9mckprNnA3YzdadGRjT1VCZkNwRjliODhPQ2dQc1RwNzBSYldUdnBDMVNSZ3BzOWRGajlZN2ZFOVhRQ3Fub0k3ZEVieWMzYQ?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "[美증시 특징주] 기술주 급락속 스페이스X 선전…엔스케일 건설중단이 '호재' - 미디어펜",
+      "summary": "[美증시 특징주] 기술주 급락속 스페이스X 선전…엔스케일 건설중단이 '호재'&nbsp;&nbsp;미디어펜",
+      "source": "미디어펜",
+      "publishedAt": "Thu, 10 Dec 2026 20:32:08 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBKR2s5Y0o0c0xSOW5kM2FEOFJPazFtc1VHbVpaNGZfMFVWM05EamEzVVBfSEd6MTB2MFdZd1JLY284S3Etb2tFOG5wN3M5TEVjcFl6TzlOMGnSAVhBVV95cUxQSkdrOWNKNHNMUjluZDNhRDhST2sxbXNVR21aWjRmXzBVVjNORGphM1VQX0hHejEwdjBXWXdSS2NvOEtxLW9rRThucDdzOUxFY3BZek85TjBp?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "[美증시 특징주] 엔스케일·금리 우려 데이터센터 테마 강타…네비우스 폭락 - 미디어펜",
+      "summary": "[美증시 특징주] 엔스케일·금리 우려 데이터센터 테마 강타…네비우스 폭락&nbsp;&nbsp;미디어펜",
+      "source": "미디어펜",
+      "publishedAt": "Thu, 10 Dec 2026 20:10:18 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1UMGFrc0t5RURRMFE5cGx4dGlmSVhCNDdIbUhQZ1gtNEJ0UHFNMWNCSjZ4RG93cE5UOEhkRzhrMTRHOGdzWlMxeDFuSXFNV1h3czJnYjdrR3fSAVhBVV95cUxNVDBha3NLeUVEUTBROXBseHRpZklYQjQ3SG1IUGdYLTRCdFBxTTFjQko2eERvd3BOVDhIZEc4azE0Rzhnc1pTMXgxbklxTVdYd3MyZ2I3a0d3?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "[특징주] 이노스페이스, 로켓 '세빛' 시험비행 조기 종료에 22%대 급락 - 매일경제 마켓",
+      "summary": "[특징주] 이노스페이스, 로켓 '세빛' 시험비행 조기 종료에 22%대 급락&nbsp;&nbsp;매일경제 마켓",
+      "source": "매일경제 마켓",
+      "publishedAt": "Thu, 10 Dec 2026 16:56:17 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9EbWZ5dUlUYjdxZ1g2ZTFaaGxNUDVuQ3M0a3JEYjNRYTJWOXY2NF9GckVzeHVOTlV6Y2xvVVluSFlONkpYV2dGWDdXUUgwVGlveEE?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "[美특징주]아마존, 내년 휴대용 AI 기기 판매 가능성…주가는 하락 - 이데일리",
+      "summary": "[美특징주]아마존, 내년 휴대용 AI 기기 판매 가능성…주가는 하락&nbsp;&nbsp;이데일리",
+      "source": "이데일리",
+      "publishedAt": "Thu, 10 Dec 2026 16:52:51 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPeVZUX1F6akhMVHNwZ0hWNUxlTTJ1SzRfUjRETGdtLU9wblN6NUl0YnE4TnNKV2ZfQVRUTzNKYnJsNW1fMGl1cFg1TEM0ckZHQ2xRczYxLVRzRFRQeVRuWGlzNUZRQmJSWENQZlBwcjBWcElXcTJVZnViWUJXOTltVw?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "[美특징주]앤스로픽, 에버코어·로젠블렛 '매수'…\"한 세대에 한 번 나올 성장 기업&quo... - m.edaily.co.kr",
+      "summary": "[美특징주]앤스로픽, 에버코어·로젠블렛 '매수'…\"한 세대에 한 번 나올 성장 기업&quo...&nbsp;&nbsp;m.edaily.co.kr",
+      "source": "m.edaily.co.kr",
+      "publishedAt": "Thu, 10 Dec 2026 16:45:44 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNOEJqelJsME1YQTlLb19DeHZaR1A5TEM3UkpIREZlekRhVFpBZDNsdWdVYjZnbUs4bkR4YlBWUDJCVGNyb2tnTlh1ZHJoRFpnUE12Qk43Qi1NcXpPcFUtSzlsU3Z0WVc1TVFPZU9XamxNU012S1ByZHhBU0JYb1FFSg?oc=5",
       "query": "특징주 상승 when:1d"
     },
     {
-      "title": "현대약품, 국내 첫 임신중지약 허가…'처방 문턱·비용' 시장 안착 변수 - 뉴스핌",
-      "summary": "현대약품, 국내 첫 임신중지약 허가…'처방 문턱·비용' 시장 안착 변수&nbsp;&nbsp;뉴스핌",
+      "title": "[美특징주]캐터필러, 엔스케일 데이터센터 건설 작업 중단에 급락 - 이데일리",
+      "summary": "[美특징주]캐터필러, 엔스케일 데이터센터 건설 작업 중단에 급락&nbsp;&nbsp;이데일리",
+      "source": "이데일리",
+      "publishedAt": "Thu, 10 Dec 2026 15:44:44 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTktZN0JmTUkyY0VsdjNCWG1QZlBPaFhvaU5hY1c3OV92YzRrUG4wQWxJbmJpR1phdGZ1Z0lYRi12ZmFjTlJhLVJULVR4b2lwTGJ5UlduMnZoaDNUNExoOG9OSktfMndHMjhYODFvQ2tqN1kwbnN5NXpHNWlKRFZDNg?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "[美특징주]XPO·CSX, 도이체방크 '보유' 하향에 동반 약세 - www.edaily.co.kr",
+      "summary": "[美특징주]XPO·CSX, 도이체방크 '보유' 하향에 동반 약세&nbsp;&nbsp;www.edaily.co.kr",
+      "source": "www.edaily.co.kr",
+      "publishedAt": "Thu, 10 Dec 2026 15:38:11 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOOFp4QnNwa3RDRzdiUDJJYjh2V0xhaDIwd1VnbFgxWkVzQk1OLURmZ2h2eFdFcU93NHRYLTJrQk95T0NXbURvV3p3d1pHTEd3cnIyNWVQZ2FlVnNmd3BjSlB2ajBRekF3U05ScGtxUUlVajRSa3lCR3kxZDlFZ3pBZw?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "뉴욕증시 개장 전 특징주...브로드컴↑ VS 어도비·코인베이스·타겟↓ - 뉴스핌",
+      "summary": "뉴욕증시 개장 전 특징주...브로드컴↑ VS 어도비·코인베이스·타겟↓&nbsp;&nbsp;뉴스핌",
       "source": "뉴스핌",
-      "publishedAt": "Thu, 10 Dec 2026 05:37:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQU3dUUUNrdE1EZExjR05rYkRNRDc0Z1h2TnF6YmRyRzhhc3JJVVFSVlVscTVUMlNjd3pzcEVMbExfTHpfN1pWZEpMZ2tEeEQtOWdzeDNzcnY4MWg2?oc=5",
+      "publishedAt": "Thu, 10 Dec 2026 13:27:00 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE45QkplcU1OX2xmOU03SU5LR1dZdWxhTTliZC12T0JJMnNzMmF0V3Q4eTFDMHJYUnJyN0c0YjNOZWFGRjlMZ243Qlpadl9pM3luQXNRZ2VvYUhreGNl?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "뉴욕증시 프리뷰, 주가지수 선물 하락…연준 긴축·AI 데이터센터 자금난 우려 - 뉴스핌",
+      "summary": "뉴욕증시 프리뷰, 주가지수 선물 하락…연준 긴축·AI 데이터센터 자금난 우려&nbsp;&nbsp;뉴스핌",
+      "source": "뉴스핌",
+      "publishedAt": "Thu, 10 Dec 2026 13:21:00 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBoWWJzWXdnQUd6Z1B4SnpBZXpYRDZrVlZsa3ptVUFNUTY3V1ppa1d5SC0xcU5HWnlHR0g4TDlwV3F2bzRsOUtLNGRZT0ZzNEZSbF9xRGk1aWVwY0hO?oc=5",
+      "query": "특징주 하락 when:1d"
+    },
+    {
+      "title": "[미국 특징주] 스페이스X, 500억달러 애리조나 AI 데이터센터 '첫 관문' 넘었다 - 뉴스핌",
+      "summary": "[미국 특징주] 스페이스X, 500억달러 애리조나 AI 데이터센터 '첫 관문' 넘었다&nbsp;&nbsp;뉴스핌",
+      "source": "뉴스핌",
+      "publishedAt": "Thu, 10 Dec 2026 13:15:00 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBfcnhBbGMtWkRqVUN2WWtaZm8wdi1DYjVvZ05xZm9tUVJtUDFyQjB4N2owUGdVMWltVWZTVmNpdHdaMXB5VFFiZG9QVVpkaF9TY1kyQWJIdWx5d3pn?oc=5",
       "query": "특징주 상한가 when:1d"
     },
     {
-      "title": "[ET특징주]SK케미칼, 600억 규모 자사주 매입 계획에 상승세 - 전자신문",
-      "summary": "[ET특징주]SK케미칼, 600억 규모 자사주 매입 계획에 상승세&nbsp;&nbsp;전자신문",
-      "source": "전자신문",
-      "publishedAt": "Thu, 10 Dec 2026 05:32:49 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE40RGVDYklwZXBQRHg3d2VjSW5jNE1WaDUzR2FOakdNNndnRE0zeXoySHN5Sm5abUNGaXFmUWl0U1NpNC1zSDZBM3kxaWtHUQ?oc=5",
-      "query": "특징주 상승 when:1d"
-    },
-    {
-      "title": "[ET특징주]자이언트스텝, 삼성 AI 안경 출시에 상승세 - 전자신문",
-      "summary": "[ET특징주]자이언트스텝, 삼성 AI 안경 출시에 상승세&nbsp;&nbsp;전자신문",
-      "source": "전자신문",
-      "publishedAt": "Thu, 10 Dec 2026 05:32:30 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFA1RGhvRGRRRkZoZ0dWSzdYNDRBR3ltSUFLNUxYMGt0THBzbU10RjlGYzV5S3V0Z0FQQk5IMV9WZlBxVkxERVZmM1hKc2lNUQ?oc=5",
-      "query": "특징주 상승 when:1d"
-    },
-    {
-      "title": "[특징주] 브로드컴 호실적에 반도체 기판株 '강세'…LG이노텍 7%↑ - 뉴스웍스",
-      "summary": "[특징주] 브로드컴 호실적에 반도체 기판株 '강세'…LG이노텍 7%↑&nbsp;&nbsp;뉴스웍스",
-      "source": "뉴스웍스",
-      "publishedAt": "Thu, 10 Dec 2026 04:37:06 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5wcTUzbHd4d0JpME9tZnlBMFJ5eFVlWVAxMElCcTNwSUdESlpHMzNSWkczdHhydWNoaFV5MXFqUmF3TFVuSXA4QlhUX3RYcUsxRWo4R2tLVGUxQWF1LXB0UE9lVWZHX1ZMb1E4X2NjMNIBc0FVX3lxTE1HVmJnaTREb19GTG5ZWjRyanhLSzRMWEFPUFluMnQ4V3o3R2RBalI2QmtnN2dNNnVhVHRHQUdXREpiSjFRLUtRSWlTSE01QjdzbE9nRmZ5VG9WR0FteWg3QnotVUlJQ3pkanVhUnRscnN0bkk?oc=5",
-      "query": "코스피 특징주 상승 when:1d"
-    },
-    {
-      "title": "[특징주] 해성에어로보틱스, 고정밀 사이클로이드 감속기 기술력 부각되며 강세 - 와이드경제",
-      "summary": "[특징주] 해성에어로보틱스, 고정밀 사이클로이드 감속기 기술력 부각되며 강세&nbsp;&nbsp;와이드경제",
-      "source": "와이드경제",
-      "publishedAt": "Thu, 10 Dec 2026 04:28:43 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ZOFBaMlJKakpJZmk1RmdCdmdPZ0ZKN2ZXU0NqWTVOaFZrVFNTVXV0QThvVC1MdXRCcTRiZ245RmZqWWZLLTFJbUNqcjhCSUcyNGw3Wk1lMG9RVVRxWEZnVVBfMlhsOUJ1S3YtZQ?oc=5",
-      "query": "특징주 상승 when:1d"
-    },
-    {
-      "title": "[특징주] 액트로, 자율주행·휴머노이드 자동화 설비 투자 부각되며 매수세 유입 - 와이드경제",
-      "summary": "[특징주] 액트로, 자율주행·휴머노이드 자동화 설비 투자 부각되며 매수세 유입&nbsp;&nbsp;와이드경제",
-      "source": "와이드경제",
-      "publishedAt": "Thu, 10 Dec 2026 04:27:14 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA4Qm9FdmxjQmZYLVlPa0paZlRQN0wwWF9PYjVybzVYYmFhd242LWJ4WXl5WDU0eWxid1V4ZjVVa3BGU3BWOVdUYXVwVEJOc0dTWjFTWEpPZ09XZC1pQVBHVGZ4RjBSWGRhejFDTQ?oc=5",
-      "query": "특징주 상승 when:1d"
-    },
-    {
-      "title": "[특징주] 삼성전기, 美 반도체주 급등에 3%대 강세 - 이투데이",
-      "summary": "[특징주] 삼성전기, 美 반도체주 급등에 3%대 강세&nbsp;&nbsp;이투데이",
-      "source": "이투데이",
-      "publishedAt": "Thu, 10 Dec 2026 03:59:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA3ZUpVWHpVVkdwMXBCWHhiVzNvNnFWc2E4eUlOTkwyaVh5MUZUUDMyTG1aSWY4M3psUVlydzA3Zy1GelcwNXg5SnJFWVV4UGtpRWpxZQ?oc=5",
-      "query": "특징주 상승 when:1d"
-    },
-    {
-      "title": "[특징주] 디앤디파마텍, 비만치료제 기술 이전 해지 소식 영향 -12%대 하락 - 전국매일신문",
-      "summary": "[특징주] 디앤디파마텍, 비만치료제 기술 이전 해지 소식 영향 -12%대 하락&nbsp;&nbsp;전국매일신문",
-      "source": "전국매일신문",
-      "publishedAt": "Thu, 10 Dec 2026 03:05:21 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE50dEVPWDRfTlFFMlNjRWo0RjFfSUpZNUNaTTdLSVQ1b1FuTzhxYjVuMFpsM0xzRXloNnlFS2F2Yi11MDN0QjUtN3FjRFdvc1VUUjMyVHZvT0k0S0R2QUV6dFljNm84N0c4QlhOajBB?oc=5",
+      "title": "[美특징주]스포츠맨스 웨어하우스, 매출 부진 이어져…개장전 ‘뚝’ - 이데일리",
+      "summary": "[美특징주]스포츠맨스 웨어하우스, 매출 부진 이어져…개장전 ‘뚝’&nbsp;&nbsp;이데일리",
+      "source": "이데일리",
+      "publishedAt": "Thu, 10 Dec 2026 12:23:08 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPMnlTQzczSHFtQnMteU95U05wM19uYnRpOEgtWFZJbXNReDBNbFFEcHBhS0RneFBUUDRIQU4zNnRBTzhrdWtPYkQwZGdDZ05uWlh2a0FUZ0J1MExuOE90ZGVlRlFJQVEtVy1PdHZZbXBHa3d2UDJOMnU0Z2tNX0hWNg?oc=5",
       "query": "특징주 하락 when:1d"
-    },
-    {
-      "title": "[특징주] 외국인 '삼성전자·코오롱티슈진·한라캐스트', 기관 '대한광통신·아주IB투자' - 뉴스티앤티",
-      "summary": "[특징주] 외국인 '삼성전자·코오롱티슈진·한라캐스트', 기관 '대한광통신·아주IB투자'&nbsp;&nbsp;뉴스티앤티",
-      "source": "뉴스티앤티",
-      "publishedAt": "Thu, 10 Dec 2026 02:48:25 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE02am5Ic293a2ZzUjRXRlF3M1U0cHJjRE1rSmhNWV9QSkt1dGJldmFJeDVUc0FMWm92Z2Y1S1FnN0pYNGpNWTR4VzVadUl3Skh1ekZNWW1qVmZkUmhwMWJNOGhIUGxBWU1Ub1E?oc=5",
-      "query": "코스피 특징주 상승 when:1d"
-    },
-    {
-      "title": "[특징주] 디앤디파마텍, 화이자와 비만치료제 계약해지 충격… 이틀째 급락 - 비즈트리뷴",
-      "summary": "[특징주] 디앤디파마텍, 화이자와 비만치료제 계약해지 충격… 이틀째 급락&nbsp;&nbsp;비즈트리뷴",
-      "source": "비즈트리뷴",
-      "publishedAt": "Thu, 10 Dec 2026 02:31:30 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE92YlhpUGpJZm5jSHlxQWVWMmV0T0FKdGtkbFd3SEtjRDctUWlabl9idVM3OXBXOGpPazQ5M19BZnZOelREZS1hSnlKOWpVeE9FMERLeGlCM2dhQm94M2hzRE1lekpvTFdiVTNxS1hjeVc?oc=5",
-      "query": "특징주 하락 when:1d"
-    },
-    {
-      "title": "[장중수급포착] 에스투더블유, 외국인/기관 동시 순매수… 주가 +5.84% - 뉴스핌",
-      "summary": "[장중수급포착] 에스투더블유, 외국인/기관 동시 순매수… 주가 +5.84%&nbsp;&nbsp;뉴스핌",
-      "source": "뉴스핌",
-      "publishedAt": "Thu, 10 Dec 2026 02:30:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1QYzFsdkd5c0Z4Sk1IdVBoZ2RpTFlQQkFrNjZ0Uzhxb1hCeG1XdWlfYnN5TXRTSEE0TENtRFRTSDQ2cTF2YTNfeWVDUjl6dURFNmZ0cTFLWU5HSDNI?oc=5",
-      "query": "특징주 상한가 when:1d"
-    },
-    {
-      "title": "[특징주] 아이티센글로벌, 금 기반 디지털자산 기대감·전일 약세 딛고 장중 12.53% 반등 - 와이드경제",
-      "summary": "[특징주] 아이티센글로벌, 금 기반 디지털자산 기대감·전일 약세 딛고 장중 12.53% 반등&nbsp;&nbsp;와이드경제",
-      "source": "와이드경제",
-      "publishedAt": "Thu, 10 Dec 2026 02:24:40 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5JbENsTlVtM2NITFFSZjZYYVpWdDRsWEhiZzJhVXZpaDBOU2ZEZ1lIX25YZXl4cWFMU0ozM3hIS1ZWRUplMTdvRE1DRllJN3BYcEh5WUZwakxXdVhadmV3VHZSemlwV3hOUkhITg?oc=5",
-      "query": "특징주 상승 when:1d"
-    },
-    {
-      "title": "[특징주] 이스트소프트, 자회사 'PQC 체크' 공개·보안주 강세에 17%대 급등 - 와이드경제",
-      "summary": "[특징주] 이스트소프트, 자회사 'PQC 체크' 공개·보안주 강세에 17%대 급등&nbsp;&nbsp;와이드경제",
-      "source": "와이드경제",
-      "publishedAt": "Thu, 10 Dec 2026 02:23:25 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5KZXI5OEdoLUZkZjdFLVFZaHc1aW9kTC1jb0VSbDdfb0Zsa0tKcHZOQnNiLTN0WTlhRndMMnVHWnczbGthMUNHU3kzZk05cnVhU3doSnVkODVSQVpJbFI5ZHM4RDE4VzJxRWQ0dA?oc=5",
-      "query": "특징주 하락 when:1d"
-    },
-    {
-      "title": "[특징주] 지니언스, 시장점유율 49.6% 달성·외국인 수급 부각에 7만3000원대 돌파 - 와이드경제",
-      "summary": "[특징주] 지니언스, 시장점유율 49.6% 달성·외국인 수급 부각에 7만3000원대 돌파&nbsp;&nbsp;와이드경제",
-      "source": "와이드경제",
-      "publishedAt": "Thu, 10 Dec 2026 02:22:35 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5ZUDB0LUVteUVQa3hqQjZKLWpoSlRFUWVsNENFTENMVzBnYXJGR1JXazEyRDVkYncxVGdsOFplN3d6ZHZ5cm4wSjY1T3JNRmNheHVVSThiV3F3TTdYbGhjVjg0Y1FtMjdKc2lqdg?oc=5",
-      "query": "특징주 상승 when:1d"
     }
   ],
   "investorFlowNewsCandidates": [
+    {
+      "title": "이오테크닉스, 10일 기관 순매수…외국인은 순매도 - 비건뉴스",
+      "summary": "이오테크닉스, 10일 기관 순매수…외국인은 순매도&nbsp;&nbsp;비건뉴스",
+      "source": "비건뉴스",
+      "publishedAt": "Thu, 10 Dec 2026 22:19:43 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5UajdqV3VfbVhGUTdPdm9xM0R3MHc1eHZROWtvblhNMkZoSzdTSnQ2TjZWNEYwY2NxU1dxRzJfUFBsbTZMeU9ldjI2ZnVadC1uQkYyZmZld3FDNUNnNnlNR3Z3ZlFVdw?oc=5",
+      "query": "코스닥 외국인 기관 순매수 순매도"
+    },
+    {
+      "title": "알테오젠 외국인 367억 순매수·기관 426억 순매도 - 비건뉴스",
+      "summary": "알테오젠 외국인 367억 순매수·기관 426억 순매도&nbsp;&nbsp;비건뉴스",
+      "source": "비건뉴스",
+      "publishedAt": "Thu, 10 Dec 2026 18:46:28 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBGb0M5enRhZW0wWHVkeE1fX0tRMTZ2dEF6QWdSVmlDYXN3VnBRaUI0VmswV0p5ajJSSGMxOE5HQnNNN0dlMUJYdE43WnQ4aEtENjhReklaZ1FwY3NHSEg2bzVpVGNuZw?oc=5",
+      "query": "코스닥 외국인 기관 순매수 순매도"
+    },
+    {
+      "title": "대한광통신, 기관 순매수·외국인 순매도 코스닥 1위 - 비건뉴스",
+      "summary": "대한광통신, 기관 순매수·외국인 순매도 코스닥 1위&nbsp;&nbsp;비건뉴스",
+      "source": "비건뉴스",
+      "publishedAt": "Thu, 10 Dec 2026 18:23:46 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5NSFJQSEk1OF9nX3BXX0JCcTFLcE9WNTBxSUo1Y0d1YS1BUXk1cE9vOUZ5OWU4VTV4dU9NdmFzb0hlaDZJZ0lsNjNJRWlVN3F4bnRNLXhJUUVhSGJfRFlHeTRpcVdUUQ?oc=5",
+      "query": "코스닥 외국인 기관 순매수 순매도"
+    },
+    {
+      "title": "[KDF 시황] 코스피, 미 반도체주 강세에 1.71% 올라 5351.09 마감… 외국인 5일째 순매도 - 한국면세뉴스",
+      "summary": "[KDF 시황] 코스피, 미 반도체주 강세에 1.71% 올라 5351.09 마감… 외국인 5일째 순매도&nbsp;&nbsp;한국면세뉴스",
+      "source": "한국면세뉴스",
+      "publishedAt": "Thu, 10 Dec 2026 07:47:10 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA3d1FyLWYwZHF5TDA4UkxXT1dfY2tuR3dIZXJpLXJuTGptazdhMzlyT2UzN0lMNEdLZHl6dFljdFRQd0kwT0F3LTQ2c1RoNU5KUDNrQ19SNDNvZTZTS1otY2dJYXU3MFdSQmc?oc=5",
+      "query": "코스피 외국인 기관 순매수 순매도"
+    },
+    {
+      "title": "코스피, 미국 금리 인상 소화하며 5351 마감 - 더리포트",
+      "summary": "코스피, 미국 금리 인상 소화하며 5351 마감&nbsp;&nbsp;더리포트",
+      "source": "더리포트",
+      "publishedAt": "Thu, 10 Dec 2026 07:45:41 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1uMTVHM3pZTmRscHBkTWMtbU9ZU1BxT0pCQmUzaVViX0xjZERkdW9ldWY4TnRBRjlqeGtDSnBkVlg4ZWNNSnZ2ZDdEcnA3Z3R4TmVBRXh5QzI3NzhmT215LV9zZng2RmpsNlVQdDZn?oc=5",
+      "query": "외국인 선물 순매수 프로그램 매매"
+    },
+    {
+      "title": "코스피, 반도체 강세에도 5400선 안착 실패…외인 매도에 상승폭 축소 - 직썰",
+      "summary": "코스피, 반도체 강세에도 5400선 안착 실패…외인 매도에 상승폭 축소&nbsp;&nbsp;직썰",
+      "source": "직썰",
+      "publishedAt": "Thu, 10 Dec 2026 07:05:11 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1tT3h5a1lDSjRJTWxQUVV1QzBqY0pZcmltNzNiNjRReEM2RGJLRW5QcWlDUV9nbDRCbE81aHI5ZDhSUTVKQnV6UlltQV9ZemwyNllBVld1aEpyNFYtUE9UTnRwbW9Sdkpj0gFsQVVfeXFMTnFGQVNiMXNDb09hWHBYTjliRUstNDNOOEl4ZVhYRVBkT2FuLTZfOElqVGR2elkxY19rdzRMM1F4SFBwMEtqcmdyUkFWd3VEdW5GS3UtWkpXVXN2bnlxN1FjSjZseVQ5ek1GbVRB?oc=5",
+      "query": "외국인 선물 순매수 프로그램 매매"
+    },
+    {
+      "title": "[증시 브리핑] 코스닥 1%대 반등, 외국인 기관 동반 순매수 - 센머니",
+      "summary": "[증시 브리핑] 코스닥 1%대 반등, 외국인 기관 동반 순매수&nbsp;&nbsp;센머니",
+      "source": "센머니",
+      "publishedAt": "Thu, 10 Dec 2026 06:32:52 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibEFVX3lxTFB2T3g0LWtEcDNIYlJCZXJWcXdvMEwxb2tJbFpGOUVWcVdrM0FfVEoxRzJUYjlER1dFdHRwdVhyRVdPZlhMTVVfWnluYTZQQXhFcWM5MkE4dUlnd1gyM0VnNUNyR1lnazFKS0hqWg?oc=5",
+      "query": "코스닥 외국인 기관 순매수 순매도"
+    },
     {
       "title": "코스피 수급의 새로운 큰손 ‘기타법인’…내년도 버팀목 될까 - 뉴스투데이",
       "summary": "코스피 수급의 새로운 큰손 ‘기타법인’…내년도 버팀목 될까&nbsp;&nbsp;뉴스투데이",
       "source": "뉴스투데이",
       "publishedAt": "Thu, 10 Dec 2026 02:59:35 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1SNk5JYUQxNkxyanByQ0RWaW9NUmR5NVNkRG84aVVTTlk5OGE1ZmxRZldNUDh5X0xMREkxWDVaTHNNUG5XaWtSbU1KeWxHbGNOOTFGLWVHSC1CcjdybWc?oc=5",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9RckY3UkZSRnp1TXdUZVhLSUxTMGFuZ01RTkV3NVVrWGg0X0FMUmlzUXBLNXYxSUdhblRmZlNIYUMzMVlBQkkxVWh5aER1QmJCSjlscTR4cEo?oc=5",
       "query": "증시 수급 외국인 기관 개인 순매수"
     },
     {
       "title": "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려 - 조선일보",
       "summary": "증시의 ‘버팀목’ SK하이닉스 자사주 매입 85% 끝나…외국인·개인 매도 속 수급 공백 우려&nbsp;&nbsp;조선일보",
       "source": "조선일보",
-      "publishedAt": "Wed, 09 Dec 2026 23:32:00 GMT",
+      "publishedAt": "Wed, 09 Dec 2026 23:39:52 GMT",
       "sourceUrl": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNSV9LSUh3Uk9sRHo5ZDIzeGZRc1FlLUdtR3RmRzJyRmZXS3d0ZEhOSzdTT2F6dWpvbU55QzlqWlE2TW9lYTRpYU5DVFg0MXhWS1YwNmVBX1VMU1lrVGNOX05FZ3JKX0ZEUGU5ZlJvZk5CU2hYU3hNbVRDRXNGcUo4Sg?oc=5",
       "query": "증시 수급 외국인 기관 개인 순매수"
     },
@@ -1282,66 +1314,26 @@
       "publishedAt": "Wed, 09 Dec 2026 07:59:20 GMT",
       "sourceUrl": "https://news.google.com/rss/articles/CBMickFVX3lxTE0wdGpEYWNQZ0w2dnN1Y0VnTkV1cWVWamhoNWUxVnRfb3QtdDJPejdrZUtFNjFZUWlMcURkSHdXd0EySHR1alRtc2xUbDYxZm5kWnNjNkR5bDlsXzd6VmNYUHRjT09wLVczeW9UZjNPS2JlUQ?oc=5",
       "query": "외국인 선물 순매수 프로그램 매매"
-    },
-    {
-      "title": "코스피 1.27% 하락 5260선 마감 - 더리포트",
-      "summary": "코스피 1.27% 하락 5260선 마감&nbsp;&nbsp;더리포트",
-      "source": "더리포트",
-      "publishedAt": "Wed, 09 Dec 2026 07:09:14 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBVcVlyRUpmQWZicEZxejE3M2NyZmxUNFVfNnBsZUxySTlrWTNMWFZWY0RVMjlSOEFpNHVNMjFlLTR3QThNRnJVY2Z6azE1aFZzOEtjMzhIeE9zMzNyTlNxZzRyQjR0ZGRnNXN3dFZR?oc=5",
-      "query": "연기금 투신 금융투자 순매수 증시"
-    },
-    {
-      "title": "[특징주] 외국인 'HMM·이랜시스', 기관 '팬오션·에스투더블유' 러브콜 - 뉴스티앤티",
-      "summary": "[특징주] 외국인 'HMM·이랜시스', 기관 '팬오션·에스투더블유' 러브콜&nbsp;&nbsp;뉴스티앤티",
-      "source": "뉴스티앤티",
-      "publishedAt": "Wed, 09 Dec 2026 02:59:16 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9CTmE4aHpGNUp3RHBpRm9WcTVzaXpWMEtOTkxobkVGbExndzk4d2hUbWZyNEVCUDM3ZzEwMm45TFZQX04tY3hVR2NsaUlWZV9NcUxZaUpmUnZqbFpmaEh3M21Yd25VNmhJWFE?oc=5",
-      "query": "증시 수급 외국인 기관 개인 순매수"
-    },
-    {
-      "title": "개인 매수세에 코스피 낙폭 축소…코스닥은 730선 회복하며 반등 - Dosya Haber",
-      "summary": "개인 매수세에 코스피 낙폭 축소…코스닥은 730선 회복하며 반등&nbsp;&nbsp;Dosya Haber",
-      "source": "Dosya Haber",
-      "publishedAt": "Tue, 08 Dec 2026 09:48:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9iTFgxSkJIQzNBQ21OOWRxb2YtV0ptTVUzQllIeEhoT25kZkkwSTFLMHloR19UZHpxVDc1YjB4Zmg0dzdQSzFiVkxGX194ZTZDSVQ2UW9iN29aQTNqQ0kyM25jcnA?oc=5",
-      "query": "증시 수급 외국인 기관 개인 순매수"
-    },
-    {
-      "title": "[클로징 벨] 외국인 1조 순매도에도 코스피 2% 반등…배터리, 철강 강세 - https://www.standingout.kr/",
-      "summary": "[클로징 벨] 외국인 1조 순매도에도 코스피 2% 반등…배터리, 철강 강세&nbsp;&nbsp;https://www.standingout.kr/",
-      "source": "https://www.standingout.kr/",
-      "publishedAt": "Tue, 08 Dec 2026 08:48:02 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5lTVg3QUJDbjFaVzRBTkVzTHVjLTRpWVp0SFhGUWF0Wm91aEd0NmFzVU9obXV0cVpqWFYyZFBJXzFlSmc3MlZza0dYaDF3SXk2MjBycjU1cEZUYV9jN0R2a2g5TnRSQXc4TS1V?oc=5",
-      "query": "코스피 외국인 기관 순매수 순매도"
-    },
-    {
-      "title": "[KDF 시황] 코스피 낙폭 딛고 2% 반등… 외국인 1조 팔 때 기관·기타법인 받쳤다 - 한국면세뉴스",
-      "summary": "[KDF 시황] 코스피 낙폭 딛고 2% 반등… 외국인 1조 팔 때 기관·기타법인 받쳤다&nbsp;&nbsp;한국면세뉴스",
-      "source": "한국면세뉴스",
-      "publishedAt": "Tue, 08 Dec 2026 07:50:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBzZFExMkFiMWZ2bGtVY0NTMGZfQmkzclFEWVUxbkJPN3dwU1pFbWtkRWRPMVFMX2tEa3cyM0U5RkNiRTE1UWxkd2tFV2dmS1RHWlZvMldKZE5sd1dYejMteUV5Sko1Y1h1SVE?oc=5",
-      "query": "코스피 외국인 기관 순매수 순매도"
-    },
-    {
-      "title": "코스피, 기관·기타법인 순매수에 5,328 마감 - 글로벌경제신문",
-      "summary": "코스피, 기관·기타법인 순매수에 5,328 마감&nbsp;&nbsp;글로벌경제신문",
-      "source": "글로벌경제신문",
-      "publishedAt": "Tue, 08 Dec 2026 07:31:18 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1KRTZ0c3YzUXF3NG5BcEJucHc2cUpSSUJ5YUU3TlgtT0hiRmlEWm1tSDlMM0RGcldDMWtfUjR1NGFFemoyTnZiOXV6MU9YY2R2M2tCTHJEVEhZNENxRmRlbERCUzdJSDZJTW1ONVV4OULSAXBBVV95cUxNSkU2dHN2M1FxdzRuQXBCbnB3NnFKUklCeWFFN05YLU9IYkZpRFptbUg5TDNERnJXQzFrX1I0dTRhRXpqMk52Yjl1ejFPWGNkdjNrQkxyRFRIWTRDcUZkZWxEQlM3SUg2SU1tTjVVeDlC?oc=5",
-      "query": "코스닥 외국인 기관 순매수 순매도"
-    },
-    {
-      "title": "코스피, 하락 출발 딛고 2% 반등···5328 마감, 코스닥 3% 급등 - 더리포트",
-      "summary": "코스피, 하락 출발 딛고 2% 반등···5328 마감, 코스닥 3% 급등&nbsp;&nbsp;더리포트",
-      "source": "더리포트",
-      "publishedAt": "Tue, 08 Dec 2026 07:24:01 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1OdVQyOFZmdTdxQTJLNWp0b3FDTENZeWtuV1NkRmUtRTNDUkQwT0RDSHpuNUhhZ1lfTWdUWTZSQks3N0ZtNS01MG1ac0RnZFBVLTlSZTN5Y19NVTZYYzBDU2hXRk5oQ3pXVEVUblpR?oc=5",
-      "query": "외국인 선물 순매수 프로그램 매매"
     }
   ],
   "disclosureNewsCandidates": [],
   "scheduleNewsCandidates": [
+    {
+      "title": "[아침 경제 브리핑] 12월 11일…미국 물가·금리·가계대출 外 - 재경일보",
+      "summary": "[아침 경제 브리핑] 12월 11일…미국 물가·금리·가계대출 外&nbsp;&nbsp;재경일보",
+      "source": "재경일보",
+      "publishedAt": "Thu, 10 Dec 2026 22:00:00 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE02V29HRmhTRDd1RTk1RG5wQWJHeUQ2TFdZY1FFemJDNVRJQkltQ3Y5WlQ3QU91WEpZd2c3ZlppTW94WXYxUjgwckJKTQ?oc=5",
+      "query": "오늘 경제지표 발표 증시 일정 한국 미국"
+    },
+    {
+      "title": "[오늘 증시 전망] 미국 기준금리 4.00~4.25%로 인상…코스피 5,260선, 외국인 매도 진정될까 - 업코리아",
+      "summary": "[오늘 증시 전망] 미국 기준금리 4.00~4.25%로 인상…코스피 5,260선, 외국인 매도 진정될까&nbsp;&nbsp;업코리아",
+      "source": "업코리아",
+      "publishedAt": "Wed, 09 Dec 2026 23:32:04 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9rVzFmMVZoQXZCdDV2UnJFdUpNMXUyY09NYmFtMU5vZHBQTjZVaW8zNU9ncEVnRmJ0LVJYcHU4XzdfcFR4QzEzeVJOczVvSU1qRVh1ZmFLNWNKZmd4RVk2WjlBeWZzWHBSVmRYa1BR?oc=5",
+      "query": "오늘 경제지표 발표 증시 일정 한국 미국"
+    },
     {
       "title": "[아침 경제 브리핑] 12월 10일…재개발 공공관리·LG엔솔 재가동·FOMC 外 - 재경일보",
       "summary": "[아침 경제 브리핑] 12월 10일…재개발 공공관리·LG엔솔 재가동·FOMC 外&nbsp;&nbsp;재경일보",
@@ -1359,11 +1351,11 @@
       "query": "증시 주요 일정 주주총회 배당 기준일"
     },
     {
-      "title": "배당금 늑장 공시에… 주주제안 유명무실 - 머니투데이",
-      "summary": "배당금 늑장 공시에… 주주제안 유명무실&nbsp;&nbsp;머니투데이",
+      "title": "배당금 모른채 배당 요구?…주주제안 '6주일의 벽' - 머니투데이",
+      "summary": "배당금 모른채 배당 요구?…주주제안 '6주일의 벽'&nbsp;&nbsp;머니투데이",
       "source": "머니투데이",
-      "publishedAt": "Wed, 09 Dec 2026 19:25:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBHRi1sREQzVEtQQmZKVklnZjdBVDE3MWFwMVVwcXVhVDltQzFlSVhpa2R6RU5JUzF4RVZrWUc2VkJTS3RWal8ySHVCQmRLeFZtZG9LX0o0WlZJM3E5TmlfQUVHOTNtNVZt0gFuQVVfeXFMT1NLSXRyZm10dTRnZnlNdlFNcFZBUzFldVJMUTVJUTVERHhSM3JUM1Rkak8tNnhxTDdLNks2alA5UVhGWkF0V0xkdnQyM1JDZjBxTFRDSWZyU216aENZN0tEQjgxV21IVEw4dExiWlE?oc=5",
+      "publishedAt": "Wed, 09 Dec 2026 07:14:30 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBTSGhpSW9BN3BMZm81dlZEcFVtek0wMTVOd1l1dV9RZXdzcjBMUmV0TGFVVTh1ZzN3YlJqeDBKWm0zdV9MdlVzc3VfamppVFltWTdJd3BZMHU2THFxUHdDeFdTcFhWdTVN0gFuQVVfeXFMT1FYOXRnQjVxR1N1YThzNFBqYWR2aHRMUGxyeXd0WS1BTjBsdV9VaGtwdXJoNURBNWxpeUFubFNwVzZNNTl6QWhXSTc5WUl4LUVXTUF1QW1oYlMxVm5fX3V4ZGZVU1J6VVNqVkFSMmc?oc=5",
       "query": "증시 주요 일정 주주총회 배당 기준일"
     },
     {
@@ -1391,22 +1383,6 @@
       "query": "오늘 경제지표 발표 증시 일정 한국 미국"
     },
     {
-      "title": "[오늘 증시 전망] 코스피 5,300선 회복했지만 외국인 1조원 매도…오늘 밤 미국 금리 결정 주목 - 업코리아",
-      "summary": "[오늘 증시 전망] 코스피 5,300선 회복했지만 외국인 1조원 매도…오늘 밤 미국 금리 결정 주목&nbsp;&nbsp;업코리아",
-      "source": "업코리아",
-      "publishedAt": "Tue, 08 Dec 2026 22:17:41 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9FMmpfZVYtTEducFhER1dyZXNIUnVBdEwzaVotX3U5bXo1S040NHhOdHVEaFJxQmlVX0ZWQ0hvNjNJR09kVXQtZ0Vlcm5BZkJEcGhia2EycFBMSEthSnJqcHZrYlNMcjJoU2RLd0dB?oc=5",
-      "query": "오늘 경제지표 발표 증시 일정 한국 미국"
-    },
-    {
-      "title": "[아침 경제 브리핑] 12월 9일…금융권 해킹 확산·K자형 경기 심화·국고채 219조 外 - 재경일보",
-      "summary": "[아침 경제 브리핑] 12월 9일…금융권 해킹 확산·K자형 경기 심화·국고채 219조 外&nbsp;&nbsp;재경일보",
-      "source": "재경일보",
-      "publishedAt": "Tue, 08 Dec 2026 22:00:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFAwSlRYbkZmWHY4cUNsOXN5eUgxYVUyb0VNZlQ5WjRnckpCRnFsZENWcVRXYTMwdl8xa05fX2hOLWpvTVBCazdSUGpQNA?oc=5",
-      "query": "오늘 경제지표 발표 증시 일정 한국 미국"
-    },
-    {
       "title": "[안중열 직썰] 12월 배당락 공포 끝, 봄 기다리는 증시 - 직썰",
       "summary": "[안중열 직썰] 12월 배당락 공포 끝, 봄 기다리는 증시&nbsp;&nbsp;직썰",
       "source": "직썰",
@@ -1415,31 +1391,31 @@
       "query": "증시 주요 일정 주주총회 배당 기준일"
     },
     {
-      "title": "[아침 경제 브리핑] 12월 8일…LG엔솔 생산 중단·美 관세안·연준 금리 外 : 경제 - 재경일보",
-      "summary": "[아침 경제 브리핑] 12월 8일…LG엔솔 생산 중단·美 관세안·연준 금리 外 : 경제&nbsp;&nbsp;재경일보",
-      "source": "재경일보",
-      "publishedAt": "Mon, 07 Dec 2026 22:00:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE51YTNyWW5rdEFYcE04R0s1RG9mNGhlRVl4V3dqM3FNVjJCZnlVMFJnS1ZkUFFSc3loZXZKcEtRdXMxWnd4SWQ2UTBUbw?oc=5",
-      "query": "오늘 경제지표 발표 증시 일정 한국 미국"
-    },
-    {
       "title": "델 63센트·에스에이티 50원…잇따른 배당 결정 - 재경일보",
       "summary": "델 63센트·에스에이티 50원…잇따른 배당 결정&nbsp;&nbsp;재경일보",
       "source": "재경일보",
       "publishedAt": "Mon, 07 Dec 2026 15:01:00 GMT",
       "sourceUrl": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5Kb25ZbjFoVVZOanhEUy0wZTFLVG5CZzNzQWxxT2ZwbUNlcjc4VnZuM2xqYzdyV09sT0JwR1JEUWpfbGJOUkMxRzdkZw?oc=5",
       "query": "증시 주요 일정 주주총회 배당 기준일"
-    },
-    {
-      "title": "’감자 고비’ 넘긴 부광유니파마…이제 법원의 시간 By EBN - Investing.com 한국어",
-      "summary": "’감자 고비’ 넘긴 부광유니파마…이제 법원의 시간 By EBN&nbsp;&nbsp;Investing.com 한국어",
-      "source": "Investing.com 한국어",
-      "publishedAt": "Mon, 07 Dec 2026 00:24:00 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9IZ1hXZDVGQ2dMeDFwRjF2cUxEMlViWUtLeHc3WlhNSG9yZllqc2Y0elRYeDRfR21rcE8wTUFSODlXTW9LWURmSUJWYVdsNllHTFBKRGdMZDhwa2JfZDRfMVR4UHJxNDNyYVJRa2ZnQXM?oc=5",
-      "query": "오늘 상장폐지 거래정지 변경상장 일정"
     }
   ],
   "sectorThemeNewsCandidates": [
+    {
+      "title": "[마감시황] 코스피, 90.21포인트(+1.71%) 오른 5351.09 마감 - 라이센스뉴스",
+      "summary": "[마감시황] 코스피, 90.21포인트(+1.71%) 오른 5351.09 마감&nbsp;&nbsp;라이센스뉴스",
+      "source": "라이센스뉴스",
+      "publishedAt": "Thu, 10 Dec 2026 07:00:59 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBpSjMwdTFXV1JMTnh1Y193d0NNZFhvUVFOaTgycWRkQmFvaVJ6cER3a3dibGVBb3dFRHVJLTAyVEZYQVR4aGRyUTl4ZDVUODhaeVp6OFJkYWVjMXhfMThtZGJ0NGFfUl9FUTRN?oc=5",
+      "query": "코스피 코스닥 업종별 흐름 마감"
+    },
+    {
+      "title": "“오늘은 5400선 넘나 했는데, 역시나”…외국인 매도에 밀린 코스피 - 매일경제",
+      "summary": "“오늘은 5400선 넘나 했는데, 역시나”…외국인 매도에 밀린 코스피&nbsp;&nbsp;매일경제",
+      "source": "매일경제",
+      "publishedAt": "Thu, 10 Dec 2026 06:58:37 GMT",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE96bVlHeTBBWU5UM1ZMSUV0MmZWeDVQV3o4VmZqVjY0b1pScjRzb256NzU4LUM1by1HMkJtR1JjQzgxOFgybFVnY2NfSUpOZFhUcXc?oc=5",
+      "query": "오늘 강세 업종 약세 업종 코스피 코스닥"
+    },
     {
       "title": "코스피 5,300선 하루 만에 붕괴…외국인 매도와 FOMC의 경고 - 강릉뉴스",
       "summary": "코스피 5,300선 하루 만에 붕괴…외국인 매도와 FOMC의 경고&nbsp;&nbsp;강릉뉴스",
@@ -1535,43 +1511,18 @@
       "publishedAt": "Mon, 07 Dec 2026 11:03:57 GMT",
       "sourceUrl": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQY0JYYzVRWFVmdVVTRm1IZXBnOElMVVI4b3kxaTRJRUgtSV9KNkd4T2J6emxtWU9Ra2N5dmpydGVRV1VZdVIzXzVoR003R3BDNnRxLXVDUWE1TGFkRjhoZ2tYVjNBOFljX2NPekpvQzhkTFl0ZWl6RFFHem1yWlZxMFd3NVhHdDhEMkR0clNfSGJqbUlFM1g0V25R?oc=5",
       "query": "오늘 테마주 강세 약세 시장 마감"
-    },
-    {
-      "title": "[이브닝컷] 출발은 좋았는데···반도체는 주춤, 보안주는 급등 - 여성경제신문",
-      "summary": "[이브닝컷] 출발은 좋았는데···반도체는 주춤, 보안주는 급등&nbsp;&nbsp;여성경제신문",
-      "source": "여성경제신문",
-      "publishedAt": "Mon, 07 Dec 2026 09:27:16 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5GWE1yMW5Nbk5qUHRyN0RnaEFja21EczFVTkRZRUhjSG0tSW1PZmNYc05wR3VsMjE0ZVB2dVI4SDVvZFZmSXY5cmphdlQ1dnVjTnlvam1qWmtrci01SGE0M0FRZV9OTE9TSTNEZDZlejk5OGwwXzRF0gF3QVVfeXFMTkZYTXIxbk1uTmpQdHI3RGdoQWNrbURzMVVORFlFSGNIbS1JbU9mY1hzTnBHdWwyMTRlUHZ1UjhINW9kVmZJdjlyamF2VDV2dWNOeW9qbWpaa2tyLTVIYTQzQVFlX05MT1NJM0RkNmV6OTk4bDBfNEU?oc=5",
-      "query": "오늘 강세 업종 약세 업종 코스피 코스닥"
-    },
-    {
-      "title": "[12.7(월) 한국장 마감] LGES 해킹·반도체 규제 우려에 대형주 이틀째 약세 - 주달",
-      "summary": "[12.7(월) 한국장 마감] LGES 해킹·반도체 규제 우려에 대형주 이틀째 약세&nbsp;&nbsp;주달",
-      "source": "주달",
-      "publishedAt": "Mon, 07 Dec 2026 07:00:48 GMT",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE42aUhnM1Zwczc0ZFViSEgyOE8xTEtfVTRWTEh6dVFJZjQyUzdBaEQ4UHZTT3Y1UnVnQTd1SEhHRWFGRVNxMGFpWmJYbVVnQURkS3hlQ0FENA?oc=5",
-      "query": "오늘 테마주 강세 약세 시장 마감"
     }
   ],
   "investorFlows": {
     "status": "unavailable",
-    "generatedAt": "2026-12-10T16:00:47.641224+09:00",
+    "generatedAt": "2026-12-11T08:30:42.596708+09:00",
     "source": "pykrx/KRX + NAVER Finance/KRX",
     "sourceUrls": [],
-    "collectionWindow": {
-      "lookbackDays": 14,
-      "end": "2026-12-10"
-    },
-    "markets": [],
-    "errors": {
-      "KOSPI": "pykrx:missing_krx_credentials; naver:HTTP Error 410: 410",
-      "KOSDAQ": "pykrx:missing_krx_credentials; naver:HTTP Error 410: 410"
-    },
-    "reason": "KOSPI:pykrx:missing_krx_credentials; naver:HTTP Error 410: 410; KOSDAQ:pykrx:missing_krx_credentials; naver:HTTP Error 410: 410"
+    "reason": "KOSPI:pykrx:missing_krx_credentials; naver:HTTP Error 410: 410; KOSDAQ:pykrx:missing_krx_credentials; naver:HTTP Error 410: 410",
+    "markets": []
   },
   "sourceStatus": {
     "yahoo:kospi": "ok",
-    "npay:kospi": "not_needed",
     "yahoo:kosdaq": "ok",
     "yahoo:usdkrw": "ok",
     "yahoo:nasdaq": "ok",
