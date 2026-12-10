@@ -1,16 +1,83 @@
 {
-  "generated_at": "2026-12-10T01:00:21.114Z",
+  "generated_at": "2026-12-10T02:00:22.931Z",
   "generated_date": "2026-12-10",
-  "slot_hour": 10,
-  "cycle_label": "KST_1000",
-  "slot_label": "10:00",
+  "slot_hour": 11,
+  "cycle_label": "KST_1100",
+  "slot_label": "11:00",
   "state": "loaded",
   "summary": {
-    "title": "KST 10:00 실시간 급등",
-    "subtitle": "공개 텔레그램 채널 기반 급등 후보 14건",
+    "title": "KST 11:00 실시간 급등",
+    "subtitle": "공개 텔레그램 채널 기반 급등 후보 16건",
     "basedOn": "public telegram channel mentions with market news backfill"
   },
   "signals": [
+    {
+      "stockName": "대한제당",
+      "stockCode": "001790",
+      "summary": "[장중수급포착] 대한제당우, 외국인 6일 연속 순매수행진... 주가 +1.16% 뉴스핌",
+      "headline": "[장중수급포착] 대한제당우, 외국인 6일 연속 순매수행진... 주가 +1.16%",
+      "evidencePoints": [
+        "출처 뉴스핌 기반 기사 1건",
+        "[장중수급포착] 대한제당우, 외국인 6일 연속 순매수행진... 주가 +1.16%"
+      ],
+      "mentionScore": 87.2,
+      "sentimentLabel": "neutral",
+      "channelCount": 2,
+      "updatedAt": "2026-12-10T02:00:22.931Z",
+      "cycleLabel": "KST_1100",
+      "direction": "neutral",
+      "changeRate": null,
+      "latestHeadline": "[장중수급포착] 대한제당우, 외국인 6일 연속 순매수행진... 주가 +1.16%",
+      "source": "뉴스핌",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBWR1VQd3ZwcEt6aG03Ykg4YThVdmtiVEVEYWJwMFVJU1Q4blFWVWZGLV9CYzhCV2l6bWRSNmZEd0hFTHhtZk91aF81SzJEYUpPMmg0VzdXSlpZTjl1?oc=5",
+      "publishedAt": "Thu, 10 Dec 2026 01:15:00 GMT",
+      "relatedPosts": [
+        {
+          "label": "관련기사1",
+          "title": "[장중수급포착] 대한제당우, 외국인 6일 연속 순매수행진... 주가 +1.16%",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBWR1VQd3ZwcEt6aG03Ykg4YThVdmtiVEVEYWJwMFVJU1Q4blFWVWZGLV9CYzhCV2l6bWRSNmZEd0hFTHhtZk91aF81SzJEYUpPMmg0VzdXSlpZTjl1?oc=5"
+        }
+      ],
+      "hasTelegram": true,
+      "hasNews": true,
+      "polishedHeadline": "외국인 6일 연속 순매수 행진",
+      "polishedBody": "해당 종목은 외국인 투자자가 6거래일 연속 순매수 중입니다. 주가는 1.16% 상승하며 긍정적인 흐름을 보이고 있습니다. 이러한 외국인 매수세는 중립적인 신호로 해석됩니다. 향후 외국인 매수 지속 여부와 추가 상승 동력을 주목해야 합니다."
+    },
+    {
+      "stockName": "LG에너지솔루션",
+      "stockCode": "373220",
+      "summary": "[특징주] LG에너지솔루션 장중 2%대 상승 34만원선 기록 재경일보",
+      "headline": "[특징주] LG에너지솔루션 장중 2%대 상승 34만원선 기록",
+      "evidencePoints": [
+        "출처 재경일보 기반 기사 1건",
+        "제목 기준 변동률 단서 +2.0%",
+        "[특징주] LG에너지솔루션 장중 2%대 상승 34만원선 기록"
+      ],
+      "mentionScore": 63.7,
+      "sentimentLabel": "positive",
+      "channelCount": 1,
+      "updatedAt": "2026-12-10T02:00:22.931Z",
+      "cycleLabel": "KST_1100",
+      "direction": "up",
+      "changeRate": 2,
+      "latestHeadline": "[특징주] LG에너지솔루션 장중 2%대 상승 34만원선 기록",
+      "source": "재경일보",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9Db2JKLVpRWWU3SFpPVjhyMGx4Szh5ZE5xNXNRNEEyZk5Edk5ueF9nd3N3RWVqSU9mRjBVOEZWVGZjOHkzdlI2U1RIbw?oc=5",
+      "publishedAt": "Thu, 10 Dec 2026 01:20:55 GMT",
+      "relatedPosts": [
+        {
+          "label": "관련기사1",
+          "title": "[특징주] LG에너지솔루션 장중 2%대 상승 34만원선 기록",
+          "source": "재경일보",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9Db2JKLVpRWWU3SFpPVjhyMGx4Szh5ZE5xNXNRNEEyZk5Edk5ueF9nd3N3RWVqSU9mRjBVOEZWVGZjOHkzdlI2U1RIbw?oc=5"
+        }
+      ],
+      "hasTelegram": false,
+      "hasNews": true,
+      "polishedHeadline": "장중 2%대 상승, 34만원선 회복",
+      "polishedBody": "LG에너지솔루션은 장중 2%대 상승 34만원선 기록 재경일보 재료가 부각되며 단기 모멘텀을 형성했습니다. 장중 34만원선 기록 재경일보 기대가 실제 거래대금 증가와 수급 개선으로 이어지는지가 핵심입니다. 강세 지속 여부는 추격 매수보다 장중 거래대금의 질로 확인해야 합니다. 장중에는 고점 유지, 거래대금 확대, 외국인 또는 기관 매수 전환을 함께 봐야 합니다."
+    },
     {
       "stockName": "코오롱티슈진",
       "stockCode": "950160",
@@ -537,6 +604,53 @@
   ],
   "items": [
     {
+      "timestamp": "Thu, 10 Dec 2026 01:15:00 GMT",
+      "symbol": "001790",
+      "name": "대한제당",
+      "changeRate": null,
+      "price": null,
+      "summary": "[장중수급포착] 대한제당우, 외국인 6일 연속 순매수행진... 주가 +1.16% 뉴스핌",
+      "source": "뉴스핌",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBWR1VQd3ZwcEt6aG03Ykg4YThVdmtiVEVEYWJwMFVJU1Q4blFWVWZGLV9CYzhCV2l6bWRSNmZEd0hFTHhtZk91aF81SzJEYUpPMmg0VzdXSlpZTjl1?oc=5",
+      "mentionScore": 87.2,
+      "evidencePoints": [
+        "출처 뉴스핌 기반 기사 1건",
+        "[장중수급포착] 대한제당우, 외국인 6일 연속 순매수행진... 주가 +1.16%"
+      ],
+      "relatedPosts": [
+        {
+          "label": "관련기사1",
+          "title": "[장중수급포착] 대한제당우, 외국인 6일 연속 순매수행진... 주가 +1.16%",
+          "source": "뉴스핌",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBWR1VQd3ZwcEt6aG03Ykg4YThVdmtiVEVEYWJwMFVJU1Q4blFWVWZGLV9CYzhCV2l6bWRSNmZEd0hFTHhtZk91aF81SzJEYUpPMmg0VzdXSlpZTjl1?oc=5"
+        }
+      ]
+    },
+    {
+      "timestamp": "Thu, 10 Dec 2026 01:20:55 GMT",
+      "symbol": "373220",
+      "name": "LG에너지솔루션",
+      "changeRate": 2,
+      "price": null,
+      "summary": "[특징주] LG에너지솔루션 장중 2%대 상승 34만원선 기록 재경일보",
+      "source": "재경일보",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9Db2JKLVpRWWU3SFpPVjhyMGx4Szh5ZE5xNXNRNEEyZk5Edk5ueF9nd3N3RWVqSU9mRjBVOEZWVGZjOHkzdlI2U1RIbw?oc=5",
+      "mentionScore": 63.7,
+      "evidencePoints": [
+        "출처 재경일보 기반 기사 1건",
+        "제목 기준 변동률 단서 +2.0%",
+        "[특징주] LG에너지솔루션 장중 2%대 상승 34만원선 기록"
+      ],
+      "relatedPosts": [
+        {
+          "label": "관련기사1",
+          "title": "[특징주] LG에너지솔루션 장중 2%대 상승 34만원선 기록",
+          "source": "재경일보",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9Db2JKLVpRWWU3SFpPVjhyMGx4Szh5ZE5xNXNRNEEyZk5Edk5ueF9nd3N3RWVqSU9mRjBVOEZWVGZjOHkzdlI2U1RIbw?oc=5"
+        }
+      ]
+    },
+    {
       "timestamp": "Thu, 10 Dec 2026 00:53:00 GMT",
       "symbol": "950160",
       "name": "코오롱티슈진",
@@ -925,8 +1039,8 @@
     "model": "rule-based-scraper-v1"
   },
   "polishWriter": {
-    "provider": "mixed",
-    "model": "signal-polish-v1, deepseek/deepseek-v4-flash",
-    "fallbackReason": "partial_primary_failed"
+    "provider": "openrouter",
+    "model": "deepseek/deepseek-v4-flash",
+    "fallbackReason": null
   }
 }
