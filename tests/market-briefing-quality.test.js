@@ -2509,17 +2509,22 @@ test('news collection retries once after a circuit cooldown when a 503 burst cle
   }
 });
 
-test('news collection gives up after a single cooled-down pass when the provider stays down', async () => {
+test('news collection gives up after a cooled-down pass and one fallback pass when every provider stays down', async () => {
   const tradingDate = currentTradingDate();
   const module = await importBriefingModule('pre_market', null, tradingDate);
   const sleeps = [];
   let newsRequests = 0;
+  let fallbackRequests = 0;
   const originalWarn = console.warn;
   console.warn = () => {};
   try {
     const { result: research } = await withFetchStub(async (url) => {
       if (url.hostname === 'news.google.com') {
         newsRequests += 1;
+        return { ok: false, status: 503, headers: { get: () => '0' }, text: async () => '' };
+      }
+      if (url.hostname === 'www.bing.com') {
+        fallbackRequests += 1;
         return { ok: false, status: 503, headers: { get: () => '0' }, text: async () => '' };
       }
       return errorResponse(503);
@@ -2530,8 +2535,80 @@ test('news collection gives up after a single cooled-down pass when the provider
     }));
     assert.deepEqual(sleeps, [1234]);
     assert.equal(newsRequests, 12);
+    // The fallback provider gets one bounded pass with the same two-strike circuit.
+    assert.equal(fallbackRequests, 6);
     assert.equal(research.sourceStatus.googleNews, 'unavailable:google_news_circuit_open');
   } finally {
     console.warn = originalWarn;
   }
+});
+
+function bingRss(items) {
+  return `<?xml version="1.0" encoding="utf-8"?><rss xmlns:News="https://www.bing.com/news/search" version="2.0"><channel><title>q</title>${items.map((item) => `<item><title>${item.title}</title><link>http://www.bing.com/news/apiclick.aspx?ref=FexRss&amp;aid=&amp;tid=abc&amp;url=${encodeURIComponent(item.url)}&amp;c=1&amp;mkt=ko-kr</link><description>${item.summary ?? ''}</description><pubDate>${item.publishedAt}</pubDate><News:Source>${item.source}</News:Source><News:Image>http://www.bing.com/th?id=x</News:Image></item>`).join('')}</channel></rss>`;
+}
+
+test('fallback news RSS resolves publisher links, keeps the headline-publisher title shape and drops unusable rows', async () => {
+  const module = await importBriefingModule('pre_market');
+  const items = module.__testParseBingNewsRss(bingRss([
+    { title: '코스피 반등 출발', url: 'https://news.example.co.kr/a/1?x=1&y=2', publishedAt: 'Wed, 16 Dec 2026 10:04:00 GMT', source: '테스트경제', summary: '요약' },
+    { title: '추적 링크만 있는 기사', url: 'https://www.bing.com/news/other', publishedAt: 'Wed, 16 Dec 2026 10:04:00 GMT', source: '테스트경제' },
+    { title: '스크립트 링크', url: 'javascript:alert(1)', publishedAt: 'Wed, 16 Dec 2026 10:04:00 GMT', source: '테스트경제' }
+  ]));
+  assert.deepEqual(items, [{
+    title: '코스피 반등 출발 - 테스트경제',
+    summary: '요약',
+    source: '테스트경제',
+    publishedAt: 'Wed, 16 Dec 2026 10:04:00 GMT',
+    sourceUrl: 'https://news.example.co.kr/a/1?x=1&y=2'
+  }]);
+  const url = new URL(module.__testBingNewsSearchUrl('코스피 증시 when:1d after:2026-12-15 before:2026-12-17'));
+  assert.equal(url.hostname, 'www.bing.com');
+  assert.equal(url.searchParams.get('q'), '코스피 증시');
+  assert.equal(url.searchParams.get('format'), 'rss');
+});
+
+test('news collection uses the fallback provider only after Google News stays down through the cooldown', async () => {
+  const tradingDate = currentTradingDate();
+  const module = await importBriefingModule('pre_market', null, tradingDate);
+  const published = new Date(Date.parse(`${tradingDate}T08:00:00+09:00`)).toUTCString();
+  const sleeps = [];
+  let fallbackRequests = 0;
+  const originalWarn = console.warn;
+  console.warn = () => {};
+  try {
+    const { result: research } = await withFetchStub(async (url) => {
+      if (url.hostname === 'news.google.com') return { ok: false, status: 503, headers: { get: () => '0' }, text: async () => '' };
+      if (url.hostname === 'www.bing.com') {
+        fallbackRequests += 1;
+        assert.equal(sleeps.length, 1, 'fallback must start only after the cooldown pass');
+        const query = url.searchParams.get('q') ?? '';
+        assert.doesNotMatch(query, /when:/u);
+        return { ok: true, status: 200, headers: { get: () => null }, text: async () => bingRss([{ title: `증시 코스피 대체 수집 ${query}`, url: `https://news.example.co.kr/${encodeURIComponent(query)}`, publishedAt: published, source: '테스트경제' }]) };
+      }
+      return errorResponse(503);
+    }, async () => module.__testCollectPublicMarketResearch({
+      fetchInvestorFlowsImpl: async () => ({ status: 'unavailable', reason: 'HTTP Error 503', markets: [] }),
+      newsCircuitCooldownMs: 1234,
+      sleepFn: async (ms) => { sleeps.push(ms); }
+    }));
+    assert.ok(fallbackRequests > 0);
+    assert.equal(research.sourceStatus.newsProvider, 'bing-news-rss-fallback');
+    assert.ok(research.marketNews.some((item) => item.status !== 'unavailable' && item.sourceUrl.startsWith('https://news.example.co.kr/')));
+    assert.ok(research.sectorThemeNewsCandidates.some((item) => item.status !== 'unavailable'));
+    assert.equal(Object.values(research.sourceStatus).includes('unavailable:google_news_circuit_open'), false);
+  } finally {
+    console.warn = originalWarn;
+  }
+});
+
+test('only missing-source failures are marked for in-run regeneration', async () => {
+  const module = await importBriefingModule('pre_market');
+  const retryable = module.__testIsRetryableSourceFailure;
+  assert.equal(retryable(new Error('briefing_quality_gate_failed:investor_flow_source_unavailable,sector_theme_source_unavailable')), true);
+  assert.equal(retryable(new Error('market_source_unavailable:kospi:yahoo=fetch_failed_503;npay=fetch_failed_503')), true);
+  assert.equal(retryable(new Error('briefing_quality_gate_failed:sector_theme_source_unavailable,placeholder_copy')), false);
+  assert.equal(retryable(new Error('briefing_quality_gate_failed:')), false);
+  assert.equal(retryable(new Error('briefing_writer_quality_failed:placeholder_copy')), false);
+  assert.equal(retryable(new Error('openrouter_failed_401')), false);
+  assert.equal(retryable(new Error('missing_openrouter_api_key')), false);
 });
