@@ -3,6 +3,9 @@ import { appendFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+// One-time, individually approved delayed pre-market publications (same-day, before 16:00 KST).
+export const APPROVED_DELAYED_PRE_MARKET_DATES = new Set(['2026-10-30', '2026-12-17']);
+
 export function seoulParts(now = new Date()) {
   const iso = new Date(+now + 9 * 3600000).toISOString();
   return { date: iso.slice(0, 10), hour: Number(iso.slice(11, 13)) };
@@ -18,7 +21,7 @@ export function resolveSlot({ phase = 'pre_market', tradingDate = '', asOf = '',
     if (phase !== 'post_market' || asOf !== `${date}T16:00:00+09:00` || !Number.isFinite(ms) || ms > +now || +now - ms > 48 * 3600000) throw new Error('invalid_backfill_cutoff');
   } else {
     if (date !== current.date || originalDate !== current.date) throw new Error('delayed_slot_date_mismatch');
-    const approvedDelay = delayedDate === '2026-10-30' && date === delayedDate && phase === 'pre_market' && current.hour >= 9 && current.hour < 16;
+    const approvedDelay = APPROVED_DELAYED_PRE_MARKET_DATES.has(delayedDate) && date === delayedDate && phase === 'pre_market' && current.hour >= 9 && current.hour < 16;
     if (!approvedDelay && (phase === 'pre_market' ? current.hour < 8 || current.hour >= 9 : current.hour < 16)) throw new Error('outside_phase_publication_window');
   }
   return { phase, date, key: `briefing:${date}:${phase}` };
@@ -57,7 +60,7 @@ export async function runBriefingSlotCli({ env = process.env, now, stdout = proc
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) await runBriefingSlotCli();
 
 export function delayedPublicationNotice({ phase, date, approvedDate, publishedAt }) {
-  if (phase !== 'pre_market' || date !== '2026-10-30' || approvedDate !== date) return '';
+  if (phase !== 'pre_market' || !APPROVED_DELAYED_PRE_MARKET_DATES.has(date) || approvedDate !== date) return '';
   const local = new Date(Date.parse(publishedAt) + 9 * 3600000).toISOString().slice(0, 19).replace('T', ' ');
   return `<p class="delayed-publication">지연 발행 · 정보 기준: ${date} 08:30 KST · 실제 발행 시각: ${local} KST. 장 시작 전 자료를 복구한 리포트이며 현재 장중 상황을 반영하지 않습니다.</p>`;
 }
