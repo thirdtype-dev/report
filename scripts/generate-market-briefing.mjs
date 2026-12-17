@@ -1,4 +1,5 @@
 import { yahooCloseEvidence } from './briefing-index-close.mjs';
+import { krxCashCloseEpoch } from './krx-cash-session.mjs';
 import { finalizeEvidenceCopy, finalCopyIssues } from './briefing-evidence-boundary.mjs';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
@@ -94,6 +95,12 @@ const INVESTOR_FLOW_NEWS_QUERIES = [
   '증시 수급 외국인 기관 개인 순매수',
   '외국인 선물 순매수 프로그램 매매',
   '연기금 투신 금융투자 순매수 증시'
+];
+// Post-market only: closing wrap-ups published after the cash close carry the
+// day's investor direction when structured flows (KRX/NAVER) are unavailable.
+const POST_MARKET_INVESTOR_FLOW_NEWS_QUERIES = [
+  '코스피 마감 외국인 기관 when:1d',
+  '코스닥 마감 외국인 기관 when:1d'
 ];
 const DISCLOSURE_NEWS_QUERIES = [
   '장 마감 후 주요 공시 실적 유상증자 무상증자',
@@ -903,6 +910,78 @@ function hasCurrentPostMarketInvestorFlows(investorFlows) {
   });
 }
 
+// News-based closing investor direction. Used only when same-day structured flows
+// are unavailable. Evidence is limited to articles published after the exchange
+// cash close of the trading date and before the collection cutoff; amounts are
+// never copied and the copy is generated here, not taken from the writer.
+const FLOW_ACTORS = [
+  ['foreign', '외국인', /외국인|외인/u],
+  ['institution', '기관', /기관/u],
+  ['retail', '개인', /개인|개미/u]
+];
+const FLOW_TOKEN_RE = /(외국인|외인|기관|개인|개미)|(순매수|매수\s*우위|매수세|사자|매수)|(순매도|매도\s*우위|매도세|팔자|투매|매도)/gu;
+// Intraday wrap-ups are skipped whole; an intraday or stopped-trend clause is skipped alone.
+const FLOW_TITLE_SKIP_RE = /이\s*시각|오전장|개장|출발/u;
+const FLOW_CLAUSE_SKIP_RE = /장중|멈|중단|전환\s*실패|축소|둔화|줄여|줄었/u;
+const FLOW_ACTOR_DIRECTION_MAX_GAP = 25;
+
+function flowDirectionsFromText(text) {
+  const found = { foreign: new Set(), institution: new Set(), retail: new Set() };
+  if (FLOW_TITLE_SKIP_RE.test(String(text ?? ''))) return found;
+  for (const clause of String(text ?? '').split(/[,;|\[\]()…]|(?<!\d)\.(?!\d)|\s-\s|\svs\.?\s/u)) {
+    if (FLOW_CLAUSE_SKIP_RE.test(clause)) continue;
+    let pending = [];
+    let lastActorEnd = -1;
+    for (const match of clause.matchAll(FLOW_TOKEN_RE)) {
+      if (match[1]) {
+        const actor = FLOW_ACTORS.find(([, , pattern]) => pattern.test(match[1]))?.[0];
+        if (actor) pending.push(actor);
+        lastActorEnd = match.index + match[0].length;
+      } else if (pending.length > 0) {
+        if (match.index - lastActorEnd <= FLOW_ACTOR_DIRECTION_MAX_GAP) {
+          for (const actor of pending) found[actor].add(match[2] ? 'buy' : 'sell');
+        }
+        pending = [];
+      }
+    }
+  }
+  return found;
+}
+
+function postMarketInvestorFlowNewsEvidence(marketResearch, tradingDate = dateKey()) {
+  if (PHASE !== 'post_market') return [];
+  const closeEpoch = krxCashCloseEpoch(tradingDate, 'kospi');
+  const cutoffMs = Date.parse(BRIEFING_AS_OF || marketResearch?.collectedAt || '');
+  if (closeEpoch === null || !Number.isFinite(cutoffMs)) return [];
+  const seen = new Set();
+  return ['investorFlowNewsCandidates', 'marketNews', 'marketEventNewsCandidates', 'stockNewsCandidates', 'sectorThemeNewsCandidates']
+    .flatMap((group) => (Array.isArray(marketResearch?.[group]) ? marketResearch[group] : []))
+    .filter((item) => {
+      const publishedAtMs = newsPublishedAtMs(item);
+      const key = item?.sourceUrl || item?.title;
+      if (candidateLooksUnavailable(item) || publishedAtMs == null || !key || seen.has(key)) return false;
+      if (publishedAtMs < closeEpoch * 1000 || publishedAtMs > cutoffMs || dateKey(new Date(publishedAtMs)) !== tradingDate) return false;
+      seen.add(key);
+      return true;
+    });
+}
+
+function newsBasedPostMarketInvestorFlows(marketResearch, tradingDate = dateKey()) {
+  const supported = { foreign: new Set(), institution: new Set(), retail: new Set() };
+  for (const item of postMarketInvestorFlowNewsEvidence(marketResearch, tradingDate)) {
+    const directions = flowDirectionsFromText(item.title);
+    for (const [actor] of FLOW_ACTORS) for (const direction of directions[actor]) supported[actor].add(direction);
+  }
+  // The section is about foreign/institution direction; retail alone does not open it.
+  if (supported.foreign.size === 0 && supported.institution.size === 0) return null;
+  return Object.fromEntries(FLOW_ACTORS.map(([actor, label]) => {
+    const directions = supported[actor];
+    if (directions.size === 0) return [actor, `마감 보도에서 ${label} 수급 방향은 따로 다뤄지지 않았습니다.`];
+    if (directions.size === 2) return [actor, `${label}은 시장별로 순매수와 순매도가 엇갈린 것으로 전해졌습니다.`];
+    return [actor, `${label}은 ${directions.has('buy') ? '순매수' : '순매도'} 우위로 마감한 것으로 전해졌습니다.`];
+  }));
+}
+
 function briefingQualityIssues(marketResearch, report) {
   const issues = [];
 
@@ -924,7 +1003,8 @@ function briefingQualityIssues(marketResearch, report) {
 
   if (PHASE === 'post_market') {
     const currentStructuredFlows = hasCurrentPostMarketInvestorFlows(marketResearch?.investorFlows);
-    if (!currentStructuredFlows && report?.investorFlows != null) {
+    if (!currentStructuredFlows && report?.investorFlows != null
+        && JSON.stringify(report.investorFlows) !== JSON.stringify(newsBasedPostMarketInvestorFlows(marketResearch))) {
       issues.push('unverified_investor_flow_copy');
     }
     if (currentStructuredFlows && report?.investorFlows == null) {
@@ -1973,7 +2053,7 @@ function prepareReportBeforeEvidenceBoundary(marketResearch, report) {
   if (PHASE === 'post_market' && !hasCurrentPostMarketInvestorFlows(marketResearch?.investorFlows)) {
     return {
       ...riskGuarded,
-      investorFlows: null
+      investorFlows: newsBasedPostMarketInvestorFlows(marketResearch)
     };
   }
   return riskGuarded;
@@ -3093,7 +3173,15 @@ async function collectPublicMarketResearch({
       newsOptions
     );
     const stockNewsCandidates = await fetchNewsCandidateGroup(NOTABLE_STOCK_QUERIES, 18, 'stockNewsCandidates', sourceStatus, newsOptions);
-    const investorFlowNewsCandidates = await fetchNewsCandidateGroup(INVESTOR_FLOW_NEWS_QUERIES, 12, 'investorFlowNewsCandidates', sourceStatus, newsOptions);
+    const investorFlowNewsCandidates = await fetchNewsCandidateGroup(
+      PHASE === 'post_market' && !BRIEFING_AS_OF
+        ? [...POST_MARKET_INVESTOR_FLOW_NEWS_QUERIES, ...INVESTOR_FLOW_NEWS_QUERIES]
+        : INVESTOR_FLOW_NEWS_QUERIES,
+      12,
+      'investorFlowNewsCandidates',
+      sourceStatus,
+      newsOptions
+    );
     const disclosureNewsCandidates = await fetchNewsCandidateGroup(DISCLOSURE_NEWS_QUERIES, 12, 'disclosureNewsCandidates', sourceStatus, newsOptions);
     const scheduleNewsCandidates = await fetchNewsCandidateGroup(MARKET_SCHEDULE_QUERIES, 12, 'scheduleNewsCandidates', sourceStatus, newsOptions);
     const sectorThemeNewsCandidates = await fetchNewsCandidateGroupWithFallback(
@@ -3919,6 +4007,8 @@ export const __testSanitizeBriefingCopy = sanitizeBriefingCopy;
 export const __testValidateReportShape = validateReportShape;
 export const __testRepairPreMarketWriterReport = repairPreMarketWriterReport;
 export const __testPrepareReportForPublish = prepareReportForPublish;
+export const __testFlowDirectionsFromText = flowDirectionsFromText;
+export const __testNewsBasedPostMarketInvestorFlows = newsBasedPostMarketInvestorFlows;
 export const __testPrepareAndValidateWriterReport = prepareAndValidateWriterReport;
 export const __testRenderPostMarketReport = renderPostMarketReport;
 export const __testRenderPreMarketReport = renderPreMarketReport;
