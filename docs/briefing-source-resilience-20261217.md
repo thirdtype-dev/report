@@ -72,3 +72,31 @@ generated from closing news instead of being dropped:
   queries yields a section on 2 of 10 days; the effect of the new queries is not yet measured.
 
 Full suite after this change: 242 passed.
+
+## Post-market summary, sector line and notable stocks — 2026-12-17
+
+The first post-market run after the changes above (run 49996745368) published, but three
+copy problems remained. Causes and fixes:
+
+- **Summary/outlook/sector text was all `관련 보도와 수급 변화`.** The event guard writes
+  these fields from the top event headlines and replaced any headline containing `%` with
+  that sentence. Closing wrap-up headlines almost always carry a rate, so every entry was
+  replaced. The rate figure is now removed (`stripUnverifiedRates`) and the rest of the
+  headline is kept; the neutral sentence remains only for fragments and tariff-stage claims.
+- **`외국인 수급` was listed as a strong sector.** Sector lines used every non-market target
+  of the positive signals, including factors (수급, 해외 증시, 유가, 환율). Post-market sector
+  lines now list sector-scope targets only; a factor-only signal leaves the writer's sector
+  text unchanged. The factor label is now `외국인·기관 수급`, since its pattern also matches
+  기관/연기금. Pre-market sector weather still mixes factors and was not changed.
+- **Wrong topics.** Topic detection read the publisher suffix (`- 네이버 프리미엄콘텐츠` became
+  인터넷·플랫폼) and treated any `수주` as 조선. The publisher is now stripped before topic
+  detection and the shipbuilding pattern no longer matches a bare `수주`.
+- **Falling stocks were a single neutral sentence** although a candidate existed. A
+  notable-stock line with an unverified rate was replaced whole. Notable-stock lines now
+  lose only the rate figure; a line with nothing left is still neutralized. Other fields
+  keep the stricter whole-sentence rule. The writer's raw output is not stored, so the
+  cause for that run is inferred, not observed.
+
+Replaying the 2026-12-17 post-market research through the new code yields no neutral
+sentence in the summary, `반도체` alone on the strong-sector line, and passes the publish
+plan. Full suite after this change: 246 passed.
