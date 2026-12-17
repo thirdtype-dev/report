@@ -152,7 +152,9 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           KRX_ID: ${{ secrets.KRX_ID }}
           KRX_PW: ${{ secrets.KRX_PW }}
-        run: node scripts/generate-market-briefing.mjs
+        # Regenerates up to 3 times, 3 minutes apart, only for source outages and
+        # only while the frozen slot's publication window is still open.
+        run: node scripts/run-briefing-generation.mjs
 
       - name: Publish generated HTML
         if: steps.trading_day.outputs.is_trading_day == 'true' && steps.committed.outputs.should_recover == 'true' && steps.attempt.outputs.should_publish == 'true'
