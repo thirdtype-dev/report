@@ -2391,8 +2391,10 @@ test('post-market general event guard reflects semiconductor downside without st
   const prepared = module.__testPrepareReportForPublish(marketResearch, report);
 
   assert.equal(prepared.investorFlows, null);
-  assert.match(prepared.marketSummary.summary, /반도체.*관련 보도와 수급 변화/);
-  assert.match(prepared.sectorThemes.weak, /반도체.*관련 보도와 수급 변화/);
+  // The unverified stock rates are removed; the sector and its reason are kept.
+  assert.match(prepared.marketSummary.summary, /반도체: 중국발 반도체 우려에 삼성전자·SK하이닉스 급락/);
+  assert.match(prepared.sectorThemes.weak, /^반도체 - 반도체: 중국발 반도체 우려에 삼성전자·SK하이닉스 급락/);
+  assert.doesNotMatch(JSON.stringify(prepared), /%|13|14|관련 보도와 수급 변화/);
   assert.equal(prepared.sectorThemes.strong.includes('반도체'), false);
   assert.deepEqual(prepared.notableStocks.plunging, ['대한전선 하락', '이수페타시스 하락']);
   assert.match(module.__testRenderPostMarketReport(prepared), /급락 종목/);
