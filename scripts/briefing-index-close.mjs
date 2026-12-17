@@ -45,9 +45,13 @@ export function verifiedIndexClose(index, key, cutoff) {
   const price = Number(String(index.currentPrice).replaceAll(',',''));
   const percent = 100*(e.close-e.previousClose)/e.previousClose;
   const normalizedPercent = Number(String(index.changePercent).replace('%',''));
-  if (!Number.isFinite(price) || !Number.isFinite(normalizedPercent) || Math.abs(price-e.close)>0.005
-      || Math.abs(normalizedPercent-Number(percent.toFixed(2)))>0.001) return null;
+  // The vendor's quote percentage and the daily-bar percentage round on opposite
+  // sides of a half-unit boundary on some days (e.g. bar 0.8649 vs quote 0.87).
+  // One display unit (0.01pp) with an identical sign is the same close; anything
+  // larger (a missing prior bar, another session) is still rejected.
   const rounded = Number(percent.toFixed(2));
+  if (!Number.isFinite(price) || !Number.isFinite(normalizedPercent) || Math.abs(price-e.close)>0.005
+      || Math.abs(normalizedPercent-rounded)>0.0101 || Math.sign(normalizedPercent)!==Math.sign(rounded)) return null;
   return `${e.close.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})} (${rounded<0?'▼':rounded>0?'▲':'→'} ${Math.abs(rounded).toFixed(2)}%)`;
 }
 export function indexCloseRows(research, cutoff, tradingDate = seoulTradingDate(cutoff)) {
