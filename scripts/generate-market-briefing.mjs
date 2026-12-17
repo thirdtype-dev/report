@@ -1,6 +1,6 @@
 import { yahooCloseEvidence } from './briefing-index-close.mjs';
 import { krxCashCloseEpoch } from './krx-cash-session.mjs';
-import { finalizeEvidenceCopy, finalCopyIssues } from './briefing-evidence-boundary.mjs';
+import { finalizeEvidenceCopy, finalCopyIssues, stripUnverifiedRates } from './briefing-evidence-boundary.mjs';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { resolve } from 'node:path';
@@ -1076,7 +1076,8 @@ const MARKET_EVENT_TOPICS = [
   { key: 'secondary_battery', label: '2차전지', scope: 'sector', pattern: /(2차전지|이차전지|배터리|리튬|양극재|음극재|전기차)/iu },
   { key: 'bio', label: '바이오·제약', scope: 'sector', pattern: /(바이오|제약|신약|임상|헬스케어)/iu },
   { key: 'automobile', label: '자동차', scope: 'sector', pattern: /(자동차|완성차|현대차|기아|전기차)/iu },
-  { key: 'shipbuilding', label: '조선', scope: 'sector', pattern: /(조선|선박|수주|LNG선)/iu },
+  // A bare '수주' (orders) is not shipbuilding: '로봇 부품 추가 수주' was classified as 조선.
+  { key: 'shipbuilding', label: '조선', scope: 'sector', pattern: /(조선|선박|LNG선)/iu },
   { key: 'finance', label: '금융', scope: 'sector', pattern: /(금융|은행|증권|보험|카드)/iu },
   { key: 'construction', label: '건설·부동산', scope: 'sector', pattern: /(건설|부동산|PF|주택|시멘트)/iu },
   { key: 'energy', label: '에너지', scope: 'sector', pattern: /(정유|에너지|석유|가스)/iu },
@@ -1089,7 +1090,7 @@ const MARKET_EVENT_TOPICS = [
   { key: 'rates', label: '금리·채권', scope: 'factor', pattern: /(금리|국채|채권|연준|FOMC|기준금리)/iu },
   { key: 'trade', label: '관세·무역', scope: 'factor', pattern: /(관세|무역|수출규제|수입규제|보복관세|무역분쟁)/iu },
   { key: 'geopolitics', label: '지정학', scope: 'factor', pattern: /(전쟁|공습|분쟁|충돌|휴전|제재|지정학)/iu },
-  { key: 'foreign_flow', label: '외국인 수급', scope: 'factor', pattern: /(외국인|기관|연기금|프로그램\s*매매|선물\s*수급)/iu },
+  { key: 'foreign_flow', label: '외국인·기관 수급', scope: 'factor', pattern: /(외국인|기관|연기금|프로그램\s*매매|선물\s*수급)/iu },
   { key: 'global_market', label: '해외 증시', scope: 'factor', pattern: /(미국\s*증시|뉴욕증시|나스닥|S&P\s*500|다우\s*지수|필라델피아\s*반도체)/iu },
   { key: 'domestic_market', label: '국내 증시', scope: 'market', pattern: /(코스피|코스닥|KOSPI|KOSDAQ|국내\s*(?:증시|주식시장)|한국\s*(?:증시|주식시장))/iu }
 ];
@@ -1113,6 +1114,18 @@ const MARKET_STRUCTURAL_EVENT_MAX_AGE_MS = 24 * 60 * 60 * 1000;
 
 function candidateText(item) {
   return `${item?.title ?? ''} ${item?.summary ?? ''}`.trim();
+}
+
+// Topic detection must not read the publisher: '… - 네이버 프리미엄콘텐츠' was
+// classified as 인터넷·플랫폼 and '… - 조선비즈' would read as 조선.
+function candidateTopicText(item) {
+  const source = String(item?.source ?? '').trim();
+  const strip = (value) => {
+    const text = String(value ?? '').replace(/&nbsp;/giu, ' ').trim();
+    if (!source || !text.endsWith(source)) return text;
+    return text.slice(0, -source.length).replace(/[\s\-–—|]+$/u, '');
+  };
+  return `${strip(item?.title)} ${strip(item?.summary)}`.trim();
 }
 
 function freshNewsCandidates(items, referenceTimeMs) {
@@ -1292,7 +1305,7 @@ function buildMarketEventSignals(marketResearch) {
       const text = candidateText(item);
       const title = String(item?.title ?? '');
       const baseDirection = marketEventDirection(text, title);
-      const targets = marketEventTargets(text);
+      const targets = marketEventTargets(candidateTopicText(item));
       if (ageMs < -NEWS_FUTURE_TOLERANCE_MS) return [];
 
       const targetSignals = PHASE === 'pre_market'
@@ -1586,13 +1599,28 @@ function cleanMarketEventHeadline(value) {
     .trim();
 }
 
-function marketEventSummary(signals) {
+function marketEventSummary(signals, { sectorLabels = false } = {}) {
   return signals.map(signal => {
-    const label = signal.primaryTarget?.label ?? '시장';
-    const headline = cleanMarketEventHeadline(signal.directionEvidence ?? signal.headline);
-    const unsafe = /%|퍼센트|(?:급락|급등|하락|상승)에(?:도)?$|관세.*(?:발표|시행|부과|인상안)/u.test(headline);
+    const sectorTarget = sectorLabels ? (signal.targets ?? []).find((target) => target?.scope === 'sector') : null;
+    const label = sectorTarget?.label ?? signal.primaryTarget?.label ?? '시장';
+    // Closing headlines almost always carry a rate; drop the figure, keep the reason.
+    const headline = stripUnverifiedRates(cleanMarketEventHeadline(signal.directionEvidence ?? signal.headline));
+    const unsafe = headline.length < 6 || /%|퍼센트|(?:급락|급등|하락|상승|상승세|하락세|약세|강세)에(?:도)?$|관세.*(?:발표|시행|부과|인상안)/u.test(headline);
     return `${label}: ${unsafe ? '관련 보도와 수급 변화' : headline}`;
   }).join(' / ');
+}
+
+// Sector lines list sectors only: 외국인·기관 수급, 환율, 유가 and other factors are not sectors.
+function signalsWithSectorTarget(signals) {
+  return signals.filter((signal) => (signal.targets ?? []).some((target) => target?.scope === 'sector'));
+}
+
+function marketSectorLabels(signals) {
+  const labels = signals.flatMap((signal) => (signal.targets ?? [])
+    .filter((target) => target?.scope === 'sector')
+    .map((target) => target.label)
+    .filter(Boolean));
+  return [...new Set(labels)].slice(0, 4);
 }
 
 function signalTargetsText(signal, text) {
@@ -1706,14 +1734,17 @@ function applyPostMarketEventGuard(report, state) {
       outlook: `${summaries.join(' / ')}의 지속 여부가 다음 거래일의 핵심 변수입니다.`
     }
   };
-  if (negative.length > 0) {
-    next.sectorThemes.weak = `${marketSignalLabels(negative).join('·')} - ${marketEventSummary(negative)}`;
+  const negativeSectors = signalsWithSectorTarget(negative);
+  const positiveSectors = signalsWithSectorTarget(positive);
+  const mixedSectors = signalsWithSectorTarget(mixed);
+  if (negativeSectors.length > 0) {
+    next.sectorThemes.weak = `${marketSectorLabels(negativeSectors).join('·')} - ${marketEventSummary(negativeSectors, { sectorLabels: true })}`;
   }
-  if (positive.length > 0) {
-    next.sectorThemes.strong = `${marketSignalLabels(positive).join('·')} - ${marketEventSummary(positive)}`;
+  if (positiveSectors.length > 0) {
+    next.sectorThemes.strong = `${marketSectorLabels(positiveSectors).join('·')} - ${marketEventSummary(positiveSectors, { sectorLabels: true })}`;
   }
-  if (mixed.length > 0 && isNonEmptyString(next.sectorThemes.weak)) {
-    const mixedSuffix = ` / 혼조: ${marketSignalLabels(mixed).join('·')} - ${marketEventSummary(mixed)}`;
+  if (mixedSectors.length > 0 && isNonEmptyString(next.sectorThemes.weak)) {
+    const mixedSuffix = ` / 혼조: ${marketSectorLabels(mixedSectors).join('·')} - ${marketEventSummary(mixedSectors, { sectorLabels: true })}`;
     if (!next.sectorThemes.weak.endsWith(mixedSuffix)) {
       next.sectorThemes.weak = `${next.sectorThemes.weak}${mixedSuffix}`;
     }
@@ -1823,7 +1854,7 @@ function candidateEvidenceEntries(marketResearch) {
   return candidates
     .map((item) => {
       const text = candidateEvidenceText(item);
-      const targets = marketEventTargets(candidateText(item));
+      const targets = marketEventTargets(candidateTopicText(item));
       if (!text || targets.every((target) => target.scope === 'stock')) return null;
       return {
         direction: PHASE === 'pre_market' ? 'neutral' : marketEventDirection(candidateText(item), item.title),
@@ -4007,6 +4038,8 @@ export const __testSanitizeBriefingCopy = sanitizeBriefingCopy;
 export const __testValidateReportShape = validateReportShape;
 export const __testRepairPreMarketWriterReport = repairPreMarketWriterReport;
 export const __testPrepareReportForPublish = prepareReportForPublish;
+export const __testCandidateTopicText = candidateTopicText;
+export const __testMarketEventSummary = marketEventSummary;
 export const __testFlowDirectionsFromText = flowDirectionsFromText;
 export const __testNewsBasedPostMarketInvestorFlows = newsBasedPostMarketInvestorFlows;
 export const __testPrepareAndValidateWriterReport = prepareAndValidateWriterReport;
