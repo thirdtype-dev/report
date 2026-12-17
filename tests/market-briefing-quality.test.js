@@ -2474,3 +2474,64 @@ test('final preparation rejects editorial leakage after repeated guards, using t
   assert.doesNotMatch(JSON.stringify(twice),/급락에가|지배 방향|발표 여부/);
   assert.deepEqual(prepared,twice);
 });
+
+test('news collection retries once after a circuit cooldown when a 503 burst clears', async () => {
+  const tradingDate = currentTradingDate();
+  const module = await importBriefingModule('pre_market', null, tradingDate);
+  const published = new Date(Date.parse(`${tradingDate}T08:00:00+09:00`)).toUTCString();
+  const sleeps = [];
+  let recovered = false;
+  let newsRequests = 0;
+  const originalWarn = console.warn;
+  console.warn = () => {};
+  try {
+    const { result: research } = await withFetchStub(async (url) => {
+      if (url.hostname === 'news.google.com') {
+        newsRequests += 1;
+        if (!recovered) return { ok: false, status: 503, headers: { get: () => '0' }, text: async () => '' };
+        const query = url.searchParams.get('q') ?? '';
+        return rssResponse([{ title: `증시 코스피 회복 ${query}`, source: 'Test News', sourceUrl: `https://example.com/${encodeURIComponent(query)}`, publishedAt: published }]);
+      }
+      return errorResponse(503);
+    }, async () => module.__testCollectPublicMarketResearch({
+      fetchInvestorFlowsImpl: async () => ({ status: 'unavailable', reason: 'HTTP Error 503', markets: [] }),
+      newsCircuitCooldownMs: 1234,
+      sleepFn: async (ms) => { sleeps.push(ms); recovered = true; }
+    }));
+    // First pass: two exhausted queries (3 attempts each) open the circuit.
+    assert.deepEqual(sleeps, [1234]);
+    assert.ok(newsRequests > 6);
+    assert.ok(research.marketNews.some((item) => item.status !== 'unavailable'));
+    assert.ok(research.sectorThemeNewsCandidates.some((item) => item.status !== 'unavailable'));
+    assert.equal(Object.values(research.sourceStatus).includes('unavailable:google_news_circuit_open'), false);
+  } finally {
+    console.warn = originalWarn;
+  }
+});
+
+test('news collection gives up after a single cooled-down pass when the provider stays down', async () => {
+  const tradingDate = currentTradingDate();
+  const module = await importBriefingModule('pre_market', null, tradingDate);
+  const sleeps = [];
+  let newsRequests = 0;
+  const originalWarn = console.warn;
+  console.warn = () => {};
+  try {
+    const { result: research } = await withFetchStub(async (url) => {
+      if (url.hostname === 'news.google.com') {
+        newsRequests += 1;
+        return { ok: false, status: 503, headers: { get: () => '0' }, text: async () => '' };
+      }
+      return errorResponse(503);
+    }, async () => module.__testCollectPublicMarketResearch({
+      fetchInvestorFlowsImpl: async () => ({ status: 'unavailable', reason: 'HTTP Error 503', markets: [] }),
+      newsCircuitCooldownMs: 1234,
+      sleepFn: async (ms) => { sleeps.push(ms); }
+    }));
+    assert.deepEqual(sleeps, [1234]);
+    assert.equal(newsRequests, 12);
+    assert.equal(research.sourceStatus.googleNews, 'unavailable:google_news_circuit_open');
+  } finally {
+    console.warn = originalWarn;
+  }
+});
