@@ -106,3 +106,26 @@ test('the supported normalizer does not manufacture session proof from plain del
   const raw=chart();mutate(raw);assert.equal(yahooCloseEvidence('kospi',raw),null);
  }
 });
+
+test('close binding accepts a one-display-unit rounding boundary and still rejects larger or signed conflicts',async()=>{
+ const {verifiedIndexClose}=await import('../scripts/briefing-index-close.mjs');
+ // Captured 2026-12-15 KOSDAQ production row: bar percentage 0.8649, quote percentage +0.87%.
+ const captured={key:'kosdaq',currentPrice:'740.52',changePercent:'+0.87%',status:'delayed',updatedAt:'2026-12-15T06:32:50.000Z',sourceDate:'2026-12-15',sourceUrl:'https://finance.yahoo.com/quote/%5EKQ11',closeEvidence:{kind:'yahoo_completed_daily_bar',symbol:'^KQ11',timeZone:'Asia/Seoul',sessionStart:1797292800,sessionEnd:1797314400,quoteTime:1797316370,quotePrice:740.52,barTime:1797292800,close:740.52001953125,previousBarTime:1797206400,previousClose:734.1699829101562}};
+ const at='2026-12-15T07:00:40.905Z';
+ assert.equal(verifiedIndexClose(captured,'kosdaq',at),'740.52 (▲ 0.86%)');
+ for(const percent of ['+0.88%','+0.84%','-0.86%','+3.26%']) assert.equal(verifiedIndexClose({...captured,changePercent:percent},'kosdaq',at),null);
+ // Captured 2026-12-16 KOSPI row: the prior daily bar was missing, so the bar percentage is from another session.
+ const missingPriorBar={key:'kospi',currentPrice:'5,039.69',changePercent:'+0.59%',status:'delayed',sourceDate:'2026-12-16',sourceUrl:'https://finance.yahoo.com/quote/%5EKS11',closeEvidence:{kind:'yahoo_completed_daily_bar',symbol:'^KS11',timeZone:'Asia/Seoul',sessionStart:1797379200,sessionEnd:1797400800,quoteTime:1797402640,quotePrice:5039.69,barTime:1797379200,close:5039.68994140625,previousBarTime:1797206400,previousClose:5131.240234375}};
+ assert.equal(verifiedIndexClose(missingPriorBar,'kospi','2026-12-16T07:00:52.851Z'),null);
+});
+test('unverified stock-rate lines collapse to the verified entries or a single neutral line',async()=>{
+ const {finalizeEvidenceCopy}=await import('../scripts/briefing-evidence-boundary.mjs');
+ const neutral='종목별 공시와 수급 변화, 업종별 흐름을 점검합니다.';
+ const report={marketSummary:{kospi:'x',kosdaq:'y',summary:'요약입니다.'},notableStocks:{surging:['A 17.85% 상승','B 5.42% 상승','C 10.07% 상승'],plunging:['스페코, 시총 미달 관리종목 지정에 하락세','D 7% 하락']},tomorrowStrategy:{outlook:'전망입니다.',checklist:['환율을 봅니다.','수급을 봅니다.','지수를 봅니다.']}};
+ const options={phase:'post_market',informationAsOf:cutoff};
+ const result=finalizeEvidenceCopy(report,{majorIndices:[]},options);
+ assert.deepEqual(result.notableStocks.surging,[neutral]);
+ assert.deepEqual(result.notableStocks.plunging,['스페코, 시총 미달 관리종목 지정에 하락세']);
+ assert.deepEqual(result.tomorrowStrategy.checklist,report.tomorrowStrategy.checklist);
+ assert.deepEqual(finalizeEvidenceCopy(result,{majorIndices:[]},options),result);
+});
