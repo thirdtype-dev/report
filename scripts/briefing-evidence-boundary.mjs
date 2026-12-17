@@ -71,6 +71,26 @@ export function hasStockCloseEvidence(text, research, cutoff) {
   });
 }
 const NEUTRAL_STOCK = '종목별 공시와 수급 변화, 업종별 흐름을 점검합니다.';
+// Removes rate figures that have no official close evidence while keeping the
+// subject and the reason. '펄어비스, 14.7% 하락(종합)' -> '펄어비스, 하락(종합)'.
+const RATE_FIGURE = /[+\-−–▲▼↑↓]?\s*(?:\d+(?:[.,]\d+)?\s*[~∼]\s*)?\d+(?:[.,]\d+)?\s*(?:%|퍼센트)\s*(?:대|포인트|p(?![a-z]))?\s*[↑↓▲▼]?/giu;
+export function stripUnverifiedRates(value) {
+  return String(value ?? '')
+    .replace(RATE_FIGURE, ' ')
+    .replace(/\(\s*\)/gu, ' ')
+    .replace(/\(\s+/gu, '(')
+    .replace(/\s+\)/gu, ')')
+    .replace(/\s+([,.…·:!?])/gu, '$1')
+    .replace(/\s{2,}/gu, ' ')
+    .replace(/^[\s,·:\-—–]+|[\s,·:\-—–]+$/gu, '')
+    .replace(/[\s,…·]*주가$/u, '');
+}
+function stockLineWithoutRates(value) {
+  const stripped = stripUnverifiedRates(value);
+  return /[가-힣A-Za-z]{2,}/u.test(stripped) && stripped.replace(/[^가-힣A-Za-z]/gu, '').length >= 4 && !/%|퍼센트/u.test(stripped)
+    ? stripped
+    : NEUTRAL_STOCK;
+}
 export function finalizeEvidenceCopy(report, research, { phase, informationAsOf, tradingDate } = {}) {
   const event = policyEvidence(research, informationAsOf);
   const walk = value => {
@@ -102,7 +122,8 @@ export function finalizeEvidenceCopy(report, research, { phase, informationAsOf,
         if (/(수집되지 않았습니다|뉴스 수집 실패|fetch_failed_\d+|재분류해야 합니다|확인되지 않았습니다|확인 불가|확인\s*필요)/u.test(value)) return value;
         if (path === 'marketSummary.kospi' || path === 'marketSummary.kosdaq') return rows[path.split('.')[1]];
         if (/%|퍼센트/u.test(value) && ((tradingDate && seoulTradingDate(informationAsOf)!==tradingDate) || !hasStockCloseEvidence(value, research, informationAsOf))) {
-          return NEUTRAL_STOCK;
+          // Notable-stock lines keep the stock and its reason; only the rate is removed.
+          return /^notableStocks\.(?:surging|plunging)\.\d+$/u.test(path) ? stockLineWithoutRates(value) : NEUTRAL_STOCK;
         }
         return value;
       }
