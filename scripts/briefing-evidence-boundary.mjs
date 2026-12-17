@@ -70,6 +70,7 @@ export function hasStockCloseEvidence(text, research, cutoff) {
     } catch { return false; }
   });
 }
+const NEUTRAL_STOCK = '종목별 공시와 수급 변화, 업종별 흐름을 점검합니다.';
 export function finalizeEvidenceCopy(report, research, { phase, informationAsOf, tradingDate } = {}) {
   const event = policyEvidence(research, informationAsOf);
   const walk = value => {
@@ -101,11 +102,17 @@ export function finalizeEvidenceCopy(report, research, { phase, informationAsOf,
         if (/(수집되지 않았습니다|뉴스 수집 실패|fetch_failed_\d+|재분류해야 합니다|확인되지 않았습니다|확인 불가|확인\s*필요)/u.test(value)) return value;
         if (path === 'marketSummary.kospi' || path === 'marketSummary.kosdaq') return rows[path.split('.')[1]];
         if (/%|퍼센트/u.test(value) && ((tradingDate && seoulTradingDate(informationAsOf)!==tradingDate) || !hasStockCloseEvidence(value, research, informationAsOf))) {
-          return '종목별 공시와 수급 변화, 업종별 흐름을 점검합니다.';
+          return NEUTRAL_STOCK;
         }
         return value;
       }
-      if (Array.isArray(value)) return value.map((entry,i)=>closingWalk(entry, `${path}.${i}`));
+      if (Array.isArray(value)) {
+        const mapped = value.map((entry,i)=>closingWalk(entry, `${path}.${i}`));
+        // Never repeat the neutral sentence: keep the verified entries, or one neutral line.
+        if (!mapped.includes(NEUTRAL_STOCK) || !mapped.every(entry=>typeof entry === 'string')) return mapped;
+        const kept = mapped.filter(entry=>entry !== NEUTRAL_STOCK);
+        return kept.length ? kept : [NEUTRAL_STOCK];
+      }
       if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k,v])=>[k,closingWalk(v,path ? `${path}.${k}` : k)]));
       return value;
     };
