@@ -30,3 +30,12 @@ test('final publisher check forwards only the approved dated exception', async (
   assert.throws(() => validatePublicationSlot({ ...env, BRIEFING_DELAYED_PRE_MARKET_DATE: '' }, new Date('2026-10-30T11:00:00+09:00')), /outside_phase/);
   assert.throws(() => validatePublicationSlot(env, new Date('2026-10-30T16:00:00+09:00')), /outside_phase/);
 });
+
+test('December 17 approved delay follows the same one-day, pre-close limits', () => {
+  const args = { phase: 'pre_market', tradingDate: '2026-12-17', delayedDate: '2026-12-17', now: new Date('2026-12-17T10:00:00+09:00') };
+  assert.equal(resolveSlot(args).key, 'briefing:2026-12-17:pre_market');
+  assert.throws(() => resolveSlot({ ...args, delayedDate: '' }), /outside_phase/);
+  assert.throws(() => resolveSlot({ ...args, now: new Date('2026-12-17T16:00:00+09:00') }), /outside_phase/);
+  assert.throws(() => resolveSlot({ ...args, tradingDate: '2026-12-18', now: new Date('2026-12-18T10:00:00+09:00') }), /outside_phase/);
+  assert.match(delayedPublicationNotice({ phase: 'pre_market', date: '2026-12-17', approvedDate: '2026-12-17', publishedAt: '2026-12-17T01:00:00Z' }), /정보 기준: 2026-12-17 08:30 KST/);
+});
