@@ -51,3 +51,24 @@ exception (`delayed_pre_market_20261217`), with the delayed-publication notice.
 - Full suite `node --test --test-concurrency=1 tests/*.test.js`: 239 passed.
 - Fallback provider parsing was checked against a live Bing News RSS response shape on
   2026-12-17; it has not yet run from a GitHub-hosted runner.
+
+## Post-market investor direction from closing news — 2026-12-17
+
+Structured same-day flows have been unavailable on every recent run, so the post-market
+investor section was always omitted. When structured flows are missing, the section is now
+generated from closing news instead of being dropped:
+
+- Evidence is limited to candidate titles published on the trading date, at or after the
+  exchange cash close (`krxCashCloseEpoch`) and at or before the collection cutoff.
+- A direction counts only when an investor (외국인/기관/개인) is followed by its own
+  direction word in the same clause. Intraday wrap-ups, intraday clauses and stopped-trend
+  clauses are skipped. Retail alone does not open the section.
+- The copy is generated in code (direction only). Amounts, quantities and streaks are never
+  copied, and the writer's own flow text is still rejected as `unverified_investor_flow_copy`.
+- Opposite directions across articles are stated as mixed. Without closing evidence the
+  section is omitted exactly as before, so this change cannot fail a run.
+- Two post-market-only queries (`코스피/코스닥 마감 외국인 기관 when:1d`) are added to the
+  investor-flow news group. Replaying the last ten post-market research files with the old
+  queries yields a section on 2 of 10 days; the effect of the new queries is not yet measured.
+
+Full suite after this change: 242 passed.
