@@ -2036,8 +2036,8 @@ function reportSchema() {
         weak: null
       },
       notableStocks: {
-        surging: ['첫 번째 종목명, 근거에 있는 등락률과 상승 사유', '두 번째 종목명, 근거에 있는 등락률과 상승 사유'],
-        plunging: ['첫 번째 종목명, 근거에 있는 등락률과 하락 사유', '두 번째 종목명, 근거에 있는 등락률과 하락 사유']
+        surging: ['첫 번째 종목명 — 근거에 있는 상승 사유', '두 번째 종목명 — 근거에 있는 상승 사유'],
+        plunging: ['첫 번째 종목명 — 근거에 있는 하락 사유', '두 번째 종목명 — 근거에 있는 하락 사유']
       },
       tomorrowStrategy: {
         outlook: 'string',
@@ -2110,7 +2110,7 @@ function buildPrompt(marketResearch) {
     '너는 한국 증시 일일 브리핑을 작성하는 애널리스트다.',
     `브리핑 단계는 ${config.sessionLabel}이다.`,
     '아래 JSON에 포함된 수치와 문장만 근거로 사용한다.',
-    '입력 JSON은 공개 데이터 소스(Yahoo Finance chart, Google News RSS, pykrx/KRX 투자자별 거래대금)를 정규화한 것이다.',
+    '입력 JSON은 공개 데이터 소스(Yahoo Finance chart, Google News RSS 또는 장애 시 대체 뉴스 RSS, pykrx/KRX 투자자별 거래대금)를 정규화한 것이다.',
     'status가 unavailable인 항목은 근거에서 제외한다. 수치나 사실을 추정해 채우지 말고, 해당 섹션의 다른 확인된 근거만 사용한다.',
     '각 문장의 근거는 sources, marketNews, marketEventNewsCandidates, marketEventSignals, marketEventConclusions, investorFlows, investorFlowNewsCandidates, disclosureNewsCandidates, scheduleNewsCandidates, sectorThemeNewsCandidates, stockNewsCandidates 범위 안에서만 사용한다.',
     'marketEventSignals는 모든 최신 뉴스에서 대상, 방향, 범위, 강도, 복수 출처 확인 수를 계산한 우선순위 사건 목록이다.',
@@ -2128,7 +2128,7 @@ function buildPrompt(marketResearch) {
     '장시작/장마감의 수급, 공시, 일정, 업종/테마 섹션에서 "확인 필요", "없음", "데이터 부족", "수집 실패" 같은 회피 문구는 금지한다.',
     '장마감 주요 특징주는 stockNewsCandidates에서 뉴스 제목/요약에 직접 언급된 종목만 사용한다.',
     '장마감 notableStocks.surging과 notableStocks.plunging은 각각 최소 2개 이상 작성한다. 상승과 하락의 방향을 확인된 기사 근거에 맞게 분리한다.',
-    '등락률은 뉴스 제목/요약에 수치가 있을 때만 쓰고, 없으면 등락률 없이 상승/하락 사유만 쓴다.',
+    '개별 종목의 등락률(%) 수치는 어떤 필드에도 쓰지 않는다. 공식 종가 근거가 없는 종목 등락률 문장은 발행 전에 통째로 제거된다. 주요 특징주는 "종목명 — 상승/하락 사유" 형태로 종목명과 재료만 쓴다.',
     '주요 특징주 섹션에서 "확인 필요", "없음", "데이터 부족" 같은 회피 문구는 금지한다.',
     '투자 권유, 매수/매도 지시, 확정적 수익 표현은 금지한다.',
     '사용자에게 노출되는 문장은 한국어 존댓말로 작성한다.',
@@ -2687,6 +2687,40 @@ async function fetchYahooIndex({ key, title, symbol }) {
   return index;
 }
 
+// Fallback provider, used only after Google News stayed unavailable through the
+// cooled-down second pass. Items go through the same cutoff/freshness/anchor filters.
+function bingNewsSearchUrl(query) {
+  const plainQuery = String(query).replace(/\b(?:when|after|before):\S+/gu, ' ').replace(/\s+/gu, ' ').trim();
+  return `https://www.bing.com/news/search?q=${encodeURIComponent(plainQuery)}&format=rss&setlang=ko&cc=KR`;
+}
+
+function publisherUrlFromBingLink(link) {
+  try {
+    const url = new URL(link);
+    const target = /(^|\.)bing\.com$/u.test(url.hostname) ? url.searchParams.get('url') : link;
+    const publisher = new URL(target ?? '');
+    return ['https:', 'http:'].includes(publisher.protocol) && !/(^|\.)bing\.com$/u.test(publisher.hostname)
+      ? publisher.toString()
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function parseBingNewsRss(xml) {
+  return [...String(xml).matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => {
+    const item = match[1];
+    const headline = stripHtml(item.match(/<title>([\s\S]*?)<\/title>/)?.[1]);
+    const source = stripHtml(item.match(/<News:Source>([\s\S]*?)<\/News:Source>/i)?.[1]);
+    const sourceUrl = publisherUrlFromBingLink(decodeXml(item.match(/<link>([\s\S]*?)<\/link>/)?.[1] ?? ''));
+    const publishedAt = stripHtml(item.match(/<pubDate>([\s\S]*?)<\/pubDate>/)?.[1]);
+    const summary = stripHtml(item.match(/<description>([\s\S]*?)<\/description>/)?.[1]);
+    // Match the Google News "headline - publisher" title convention used downstream.
+    const title = headline && source && !headline.endsWith(` - ${source}`) ? `${headline} - ${source}` : headline;
+    return { title, summary, source, publishedAt, sourceUrl };
+  }).filter((item) => item.title && item.sourceUrl && item.source);
+}
+
 function parseGoogleNewsRss(xml) {
   return [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((match) => {
     const item = match[1];
@@ -2728,17 +2762,21 @@ function rankFreshNewsCandidates(items, limit = 10, referenceTimeMs = Date.now()
   ].slice(0, limit);
 }
 
-async function fetchGoogleNews(queries = NEWS_QUERIES, limit = 10, { candidateFilter, circuit = { failures: 0 } } = {}) {
+async function fetchGoogleNews(queries = NEWS_QUERIES, limit = 10, { candidateFilter, circuit = { failures: 0 }, provider = 'google' } = {}) {
+  // Date-bounded backfills depend on Google search operators; never switch provider there.
+  const useBing = provider === 'bing' && !BRIEFING_AS_OF;
   const collected = [];
   for (const query of queries) {
     if (circuit.failures >= 2) break;
     const searchQuery = BRIEFING_AS_OF
       ? `${query.replace(/when:\S+/g, '')} after:${dateKey(new Date(Date.parse(BRIEFING_AS_OF) - 86400000))} before:${dateKey(new Date(Date.parse(BRIEFING_AS_OF) + 86400000))}`
       : query;
-    const url = `https://news.google.com/rss/search?q=${encodeURIComponent(searchQuery)}&hl=ko&gl=KR&ceid=KR:ko`;
+    const url = useBing
+      ? bingNewsSearchUrl(searchQuery)
+      : `https://news.google.com/rss/search?q=${encodeURIComponent(searchQuery)}&hl=ko&gl=KR&ceid=KR:ko`;
     try {
-      const items = parseGoogleNewsRss(await withMarketSourceRetry(
-        'google-news', () => fetchText(url), { baseDelayMs: GOOGLE_NEWS_RETRY_BASE_DELAY_MS }
+      const items = (useBing ? parseBingNewsRss : parseGoogleNewsRss)(await withMarketSourceRetry(
+        useBing ? 'bing-news' : 'google-news', () => fetchText(url), { baseDelayMs: GOOGLE_NEWS_RETRY_BASE_DELAY_MS }
       )).map((item) => ({ ...item, query }));
       circuit.failures = 0;
       collected.push(...items);
@@ -2747,7 +2785,7 @@ async function fetchGoogleNews(queries = NEWS_QUERIES, limit = 10, { candidateFi
       collected.push({
         title: `${query} 뉴스 수집 실패`,
         summary: error.message,
-        source: 'Google News RSS',
+        source: useBing ? 'Bing News RSS' : 'Google News RSS',
         publishedAt: null,
         sourceUrl: url,
         status: 'unavailable'
@@ -3080,6 +3118,17 @@ async function collectPublicMarketResearch({
     await sleepFn(newsCircuitCooldownMs);
     newsOptions.circuit.failures = 0;
     newsGroups = await collectNewsGroups();
+  }
+  // Google News still down after the cooldown: one pass through the fallback provider.
+  if (!BRIEFING_AS_OF
+      && newsOptions.circuit.failures >= 2
+      && !hasUsableCandidates(newsGroups.marketNews)
+      && !hasUsableCandidates(newsGroups.sectorThemeNewsCandidates)) {
+    console.warn('[market-briefing] google-news unavailable after cooldown; collecting news from the fallback provider');
+    newsOptions.circuit.failures = 0;
+    newsOptions.provider = 'bing';
+    newsGroups = await collectNewsGroups();
+    sourceStatus.newsProvider = 'bing-news-rss-fallback';
   }
   const { marketNews, marketEventNewsCandidates, stockNewsCandidates, investorFlowNewsCandidates, disclosureNewsCandidates, scheduleNewsCandidates, sectorThemeNewsCandidates } = newsGroups;
 
@@ -3846,10 +3895,23 @@ async function main() {
   });
 }
 
+// EX_TEMPFAIL (75): required public source evidence was unavailable. Only this
+// failure class is regenerated by scripts/run-briefing-generation.mjs.
+function isRetryableSourceFailure(error) {
+  const message = String(error?.message ?? '');
+  if (message.startsWith('market_source_unavailable:')) return true;
+  if (!message.startsWith('briefing_quality_gate_failed:')) return false;
+  const issues = message.slice('briefing_quality_gate_failed:'.length).split(',').filter(Boolean);
+  return issues.length > 0 && issues.every((issue) => issue.endsWith('_source_unavailable'));
+}
+
 export const __testMainCompleted = main().catch((error) => {
   console.error('[market-briefing] failed', error);
-  process.exit(1);
+  process.exit(isRetryableSourceFailure(error) ? 75 : 1);
 });
+export const __testIsRetryableSourceFailure = isRetryableSourceFailure;
+export const __testParseBingNewsRss = parseBingNewsRss;
+export const __testBingNewsSearchUrl = bingNewsSearchUrl;
 
 export const __testResolveBriefingPublishPlan = resolveBriefingPublishPlan;
 export const __testHasContradictoryPreMarketWeather = hasContradictoryPreMarketWeather;
