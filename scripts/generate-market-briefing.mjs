@@ -39,6 +39,16 @@ const MARKET_SOURCE_MAX_ATTEMPTS = 3;
 const MARKET_SOURCE_RETRY_BASE_DELAY_MS = 250;
 const MARKET_SOURCE_RETRY_MAX_DELAY_MS = 5000;
 const MARKET_SOURCE_RETRY_JITTER_RATIO = 0.2;
+// Google News RSS answers short 503 bursts; sub-second retries exhausted both
+// circuit strikes within ~2s on 2026-12-17. Back off longer and allow one
+// cooled-down second pass before the source gate fails the slot.
+const GOOGLE_NEWS_RETRY_BASE_DELAY_MS = nonNegativeEnvMs(process.env.GOOGLE_NEWS_RETRY_BASE_DELAY_MS, 2000);
+const GOOGLE_NEWS_CIRCUIT_COOLDOWN_MS = nonNegativeEnvMs(process.env.GOOGLE_NEWS_CIRCUIT_COOLDOWN_MS, 20000);
+
+function nonNegativeEnvMs(value, fallback) {
+  const parsed = value === undefined || value === '' ? Number.NaN : Number(value);
+  return Number.isFinite(parsed) && parsed >= 0 ? parsed : fallback;
+}
 const INDEX_PERCENT_TOLERANCE_PP = 0.05;
 const INDEX_ROUNDED_ZERO_PERCENT_LIMIT_PP = 0.005;
 const NEWS_MAX_AGE_MS = 96 * 60 * 60 * 1000;
@@ -528,7 +538,8 @@ function retryAfterFromError(error, now = Date.now()) {
 
 function marketSourceRetryDelayMs(error, attempt, {
   random = Math.random,
-  now = Date.now
+  now = Date.now,
+  baseDelayMs = MARKET_SOURCE_RETRY_BASE_DELAY_MS
 } = {}) {
   const retryAfterMs = retryAfterFromError(error, now());
   if (Number.isFinite(retryAfterMs)) {
@@ -537,7 +548,7 @@ function marketSourceRetryDelayMs(error, attempt, {
 
   const exponentialMs = Math.min(
     MARKET_SOURCE_RETRY_MAX_DELAY_MS,
-    MARKET_SOURCE_RETRY_BASE_DELAY_MS * (2 ** Math.max(0, attempt - 1))
+    baseDelayMs * (2 ** Math.max(0, attempt - 1))
   );
   const randomValue = Number(random());
   const jitter = exponentialMs * MARKET_SOURCE_RETRY_JITTER_RATIO * (
@@ -554,6 +565,9 @@ async function withMarketSourceRetry(label, operation, options = {}) {
   const sleepFn = options.sleepFn ?? options.sleep ?? sleep;
   const random = options.random ?? Math.random;
   const now = options.now ?? Date.now;
+  const baseDelayMs = Number.isFinite(options.baseDelayMs) && options.baseDelayMs >= 0
+    ? options.baseDelayMs
+    : MARKET_SOURCE_RETRY_BASE_DELAY_MS;
   let lastError;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
@@ -565,7 +579,7 @@ async function withMarketSourceRetry(label, operation, options = {}) {
         throw error;
       }
 
-      const delayMs = marketSourceRetryDelayMs(error, attempt, { random, now });
+      const delayMs = marketSourceRetryDelayMs(error, attempt, { random, now, baseDelayMs });
       console.warn(`[market-briefing] ${label} transient failure; retrying`, {
         attempt,
         nextAttempt: attempt + 1,
@@ -2724,7 +2738,7 @@ async function fetchGoogleNews(queries = NEWS_QUERIES, limit = 10, { candidateFi
     const url = `https://news.google.com/rss/search?q=${encodeURIComponent(searchQuery)}&hl=ko&gl=KR&ceid=KR:ko`;
     try {
       const items = parseGoogleNewsRss(await withMarketSourceRetry(
-        'google-news', () => fetchText(url)
+        'google-news', () => fetchText(url), { baseDelayMs: GOOGLE_NEWS_RETRY_BASE_DELAY_MS }
       )).map((item) => ({ ...item, query }));
       circuit.failures = 0;
       collected.push(...items);
@@ -2938,7 +2952,11 @@ function filterPreMarketInvestorFlows(investorFlows, targetDate = PRE_MARKET_TRA
   };
 }
 
-async function collectPublicMarketResearch({ fetchInvestorFlowsImpl = fetchInvestorFlows } = {}) {
+async function collectPublicMarketResearch({
+  fetchInvestorFlowsImpl = fetchInvestorFlows,
+  newsCircuitCooldownMs = GOOGLE_NEWS_CIRCUIT_COOLDOWN_MS,
+  sleepFn = sleep
+} = {}) {
   const indices = [];
   const sourceStatus = {};
   // Shared only within this collection; two exhausted transient queries stop the provider.
@@ -3020,33 +3038,50 @@ async function collectPublicMarketResearch({ fetchInvestorFlowsImpl = fetchInves
     }
   }
 
-  const marketNews = await fetchNewsCandidateGroupWithFallback(
-    NEWS_QUERIES,
-    MARKET_NEWS_FALLBACK_QUERIES,
-    10,
-    'googleNews',
-    sourceStatus,
-    newsOptions
-  );
-  const marketEventNewsCandidates = await fetchNewsCandidateGroup(
-    MARKET_EVENT_NEWS_QUERIES,
-    20,
-    'marketEventNewsCandidates',
-    sourceStatus,
-    newsOptions
-  );
-  const stockNewsCandidates = await fetchNewsCandidateGroup(NOTABLE_STOCK_QUERIES, 18, 'stockNewsCandidates', sourceStatus, newsOptions);
-  const investorFlowNewsCandidates = await fetchNewsCandidateGroup(INVESTOR_FLOW_NEWS_QUERIES, 12, 'investorFlowNewsCandidates', sourceStatus, newsOptions);
-  const disclosureNewsCandidates = await fetchNewsCandidateGroup(DISCLOSURE_NEWS_QUERIES, 12, 'disclosureNewsCandidates', sourceStatus, newsOptions);
-  const scheduleNewsCandidates = await fetchNewsCandidateGroup(MARKET_SCHEDULE_QUERIES, 12, 'scheduleNewsCandidates', sourceStatus, newsOptions);
-  const sectorThemeNewsCandidates = await fetchNewsCandidateGroupWithFallback(
-    SECTOR_THEME_QUERIES,
-    SECTOR_THEME_FALLBACK_QUERIES,
-    14,
-    'sectorThemeNewsCandidates',
-    sourceStatus,
-    newsOptions
-  );
+  const collectNewsGroups = async () => {
+    const marketNews = await fetchNewsCandidateGroupWithFallback(
+      NEWS_QUERIES,
+      MARKET_NEWS_FALLBACK_QUERIES,
+      10,
+      'googleNews',
+      sourceStatus,
+      newsOptions
+    );
+    const marketEventNewsCandidates = await fetchNewsCandidateGroup(
+      MARKET_EVENT_NEWS_QUERIES,
+      20,
+      'marketEventNewsCandidates',
+      sourceStatus,
+      newsOptions
+    );
+    const stockNewsCandidates = await fetchNewsCandidateGroup(NOTABLE_STOCK_QUERIES, 18, 'stockNewsCandidates', sourceStatus, newsOptions);
+    const investorFlowNewsCandidates = await fetchNewsCandidateGroup(INVESTOR_FLOW_NEWS_QUERIES, 12, 'investorFlowNewsCandidates', sourceStatus, newsOptions);
+    const disclosureNewsCandidates = await fetchNewsCandidateGroup(DISCLOSURE_NEWS_QUERIES, 12, 'disclosureNewsCandidates', sourceStatus, newsOptions);
+    const scheduleNewsCandidates = await fetchNewsCandidateGroup(MARKET_SCHEDULE_QUERIES, 12, 'scheduleNewsCandidates', sourceStatus, newsOptions);
+    const sectorThemeNewsCandidates = await fetchNewsCandidateGroupWithFallback(
+      SECTOR_THEME_QUERIES,
+      SECTOR_THEME_FALLBACK_QUERIES,
+      14,
+      'sectorThemeNewsCandidates',
+      sourceStatus,
+      newsOptions
+    );
+    return { marketNews, marketEventNewsCandidates, stockNewsCandidates, investorFlowNewsCandidates, disclosureNewsCandidates, scheduleNewsCandidates, sectorThemeNewsCandidates };
+  };
+  let newsGroups = await collectNewsGroups();
+  // One cooled-down second pass when the provider circuit opened and the
+  // evidence the source gate requires is still missing.
+  if (newsOptions.circuit.failures >= 2
+      && !hasUsableCandidates(newsGroups.marketNews)
+      && !hasUsableCandidates(newsGroups.sectorThemeNewsCandidates)) {
+    console.warn('[market-briefing] google-news circuit open; retrying news collection once after cooldown', {
+      cooldownMs: newsCircuitCooldownMs
+    });
+    await sleepFn(newsCircuitCooldownMs);
+    newsOptions.circuit.failures = 0;
+    newsGroups = await collectNewsGroups();
+  }
+  const { marketNews, marketEventNewsCandidates, stockNewsCandidates, investorFlowNewsCandidates, disclosureNewsCandidates, scheduleNewsCandidates, sectorThemeNewsCandidates } = newsGroups;
 
   const investorFlows = filterPreMarketInvestorFlows(await fetchInvestorFlowsImpl());
   sourceStatus.investorFlows = isInvestorFlowsAvailable(investorFlows)
