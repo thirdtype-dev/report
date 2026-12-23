@@ -1,16 +1,57 @@
 {
-  "generated_at": "2026-12-23T03:00:26.319Z",
+  "generated_at": "2026-12-23T04:00:25.103Z",
   "generated_date": "2026-12-23",
-  "slot_hour": 12,
-  "cycle_label": "KST_1200",
-  "slot_label": "12:00",
+  "slot_hour": 13,
+  "cycle_label": "KST_1300",
+  "slot_label": "13:00",
   "state": "loaded",
   "summary": {
-    "title": "KST 12:00 실시간 급등",
+    "title": "KST 13:00 실시간 급등",
     "subtitle": "공개 텔레그램 채널 기반 급등 후보 7건",
     "basedOn": "public telegram channel mentions with market news backfill"
   },
   "signals": [
+    {
+      "stockName": "삼성에스디에스",
+      "stockCode": "018260",
+      "summary": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국",
+      "headline": "[특징주] 삼성에스디에스 장중 소폭 하락 29만2000원 기록",
+      "evidencePoints": [
+        "출처 재경일보, 한국경제 기반 기사 2건",
+        "하락/약세 키워드 우세",
+        "[특징주] 삼성에스디에스 장중 소폭 하락 29만2000원 기록",
+        "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국"
+      ],
+      "mentionScore": 99.9,
+      "sentimentLabel": "negative",
+      "channelCount": 3,
+      "updatedAt": "2026-12-23T04:00:25.103Z",
+      "cycleLabel": "KST_1300",
+      "direction": "down",
+      "changeRate": null,
+      "latestHeadline": "[특징주] 삼성에스디에스 장중 소폭 하락 29만2000원 기록",
+      "source": "재경일보",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5kT1RWWXBIWG9zdW9QdmVtekhYclAtV2FyWWdrMFhRcDltWHVhMk9qVm5Ea2Z3UndiWFRDMDB2Smp6LVZ4MlJGcmtXOA?oc=5",
+      "publishedAt": "Wed, 23 Dec 2026 03:18:05 GMT",
+      "relatedPosts": [
+        {
+          "label": "관련기사1",
+          "title": "[특징주] 삼성에스디에스 장중 소폭 하락 29만2000원 기록",
+          "source": "재경일보",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5kT1RWWXBIWG9zdW9QdmVtekhYclAtV2FyWWdrMFhRcDltWHVhMk9qVm5Ea2Z3UndiWFRDMDB2Smp6LVZ4MlJGcmtXOA?oc=5"
+        },
+        {
+          "label": "관련기사2",
+          "title": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국",
+          "source": "한국경제",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5nYWhMOTM5RXctV2JqeFl5X05hUVdqbXUyYXN2anRLbkk3dm9nVnNRRGkxd3dWTmRhdVNQdEQtTDN4Vi1pZXBEV3JkNGlUbVhVZGctTzliSVBPdw?oc=5"
+        }
+      ],
+      "hasTelegram": true,
+      "hasNews": true,
+      "polishedHeadline": "삼성에스디에스 장중 소폭 하락 29만2000원 기록",
+      "polishedBody": "삼성에스디에스는 \", DC 성장 병목을 이슈로 단기 변동성이 확대됐습니다. \", DC 성장 병목을 부담이 완화되려면 매물 소화와 수급 안정 신호가 필요합니다. 보조 단서로는 장중 소폭 하락 29만2000원 기록 내용이 더해져 해석 범위를 넓혔습니다. 장중에는 하락 폭 축소, 지지선 회복, 반대매매성 물량 출회 여부를 확인해야 합니다."
+    },
     {
       "stockName": "현대모비스",
       "stockCode": "012330",
@@ -91,39 +132,6 @@
       "hasNews": true,
       "polishedHeadline": "RFHIC, 기대감 팽창 국면…높은 PBR 전망",
       "polishedBody": "RFHIC는 하나증권이 기대감 팽창 국면이라며 높은 PBR 형성을 전망했습니다. 스페이스X와 버라이즌 공급 기대가 주가에 반영되고 있으나 아직 실적이 뒷받침되지 않았습니다. 이는 중립적인 신호로 추가적인 계약 확정 여부가 중요합니다. 향후 수주 소식과 실적 개선 속도를 지켜봐야 합니다."
-    },
-    {
-      "stockName": "삼성에스디에스",
-      "stockCode": "018260",
-      "summary": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국 한국경제",
-      "headline": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국",
-      "evidencePoints": [
-        "출처 한국경제 기반 기사 1건",
-        "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국"
-      ],
-      "mentionScore": 86.2,
-      "sentimentLabel": "neutral",
-      "channelCount": 2,
-      "updatedAt": "2026-12-23T01:00:27.175Z",
-      "cycleLabel": "KST_1000",
-      "direction": "neutral",
-      "changeRate": null,
-      "latestHeadline": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국",
-      "source": "한국경제",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5nYWhMOTM5RXctV2JqeFl5X05hUVdqbXUyYXN2anRLbkk3dm9nVnNRRGkxd3dWTmRhdVNQdEQtTDN4Vi1pZXBEV3JkNGlUbVhVZGctTzliSVBPdw?oc=5",
-      "publishedAt": "Tue, 22 Dec 2026 22:57:26 GMT",
-      "relatedPosts": [
-        {
-          "label": "관련기사1",
-          "title": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국",
-          "source": "한국경제",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5nYWhMOTM5RXctV2JqeFl5X05hUVdqbXUyYXN2anRLbkk3dm9nVnNRRGkxd3dWTmRhdVNQdEQtTDN4Vi1pZXBEV3JkNGlUbVhVZGctTzliSVBPdw?oc=5"
-        }
-      ],
-      "hasTelegram": true,
-      "hasNews": true,
-      "polishedHeadline": "삼성에스디에스, DC 성장 병목을 보안이 보완",
-      "polishedBody": "삼성에스디에스는 데이터센터 성장 병목을 보안 사업이 보완할 것이라는 분석이 나왔습니다. 목표주가 상향 조정이 이루어지며 시장의 기대를 모으고 있습니다. 이는 중립적이지만 긍정적인 평가로 보안 부문의 성장성이 부각되고 있습니다. 향후 클라우드와 보안 사업의 실적 추이가 핵심입니다."
     },
     {
       "stockName": "삼성전자",
@@ -278,6 +286,37 @@
   ],
   "items": [
     {
+      "timestamp": "Wed, 23 Dec 2026 03:18:05 GMT",
+      "symbol": "018260",
+      "name": "삼성에스디에스",
+      "changeRate": null,
+      "price": null,
+      "summary": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국",
+      "source": "재경일보",
+      "sourceUrl": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5kT1RWWXBIWG9zdW9QdmVtekhYclAtV2FyWWdrMFhRcDltWHVhMk9qVm5Ea2Z3UndiWFRDMDB2Smp6LVZ4MlJGcmtXOA?oc=5",
+      "mentionScore": 99.9,
+      "evidencePoints": [
+        "출처 재경일보, 한국경제 기반 기사 2건",
+        "하락/약세 키워드 우세",
+        "[특징주] 삼성에스디에스 장중 소폭 하락 29만2000원 기록",
+        "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국"
+      ],
+      "relatedPosts": [
+        {
+          "label": "관련기사1",
+          "title": "[특징주] 삼성에스디에스 장중 소폭 하락 29만2000원 기록",
+          "source": "재경일보",
+          "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5kT1RWWXBIWG9zdW9QdmVtekhYclAtV2FyWWdrMFhRcDltWHVhMk9qVm5Ea2Z3UndiWFRDMDB2Smp6LVZ4MlJGcmtXOA?oc=5"
+        },
+        {
+          "label": "관련기사2",
+          "title": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국",
+          "source": "한국경제",
+          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5nYWhMOTM5RXctV2JqeFl5X05hUVdqbXUyYXN2anRLbkk3dm9nVnNRRGkxd3dWTmRhdVNQdEQtTDN4Vi1pZXBEV3JkNGlUbVhVZGctTzliSVBPdw?oc=5"
+        }
+      ]
+    },
+    {
       "timestamp": "Wed, 23 Dec 2026 00:54:59 GMT",
       "symbol": "012330",
       "name": "현대모비스",
@@ -335,29 +374,6 @@
           "title": "하나증권 \"RFHIC, 스페이스X·버라이즌 공급 기대…PBR 30배도 가능\"",
           "source": "팝콘뉴스",
           "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE04LWhuei1nTVRpMzdVZ2k4MVpXMW1NWDlfV2xVV1lTTmpVd3lUeTZzNHpmdXR2SWpYT1hrZnlCbjNqZWFRSkVOMG5LMjI3VjA5cHZkNmhtMFNnR1ZtSmx3VmlTYkdSU1E5OFBiY05lSQ?oc=5"
-        }
-      ]
-    },
-    {
-      "timestamp": "Tue, 22 Dec 2026 22:57:26 GMT",
-      "symbol": "018260",
-      "name": "삼성에스디에스",
-      "changeRate": null,
-      "price": null,
-      "summary": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국 한국경제",
-      "source": "한국경제",
-      "sourceUrl": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5nYWhMOTM5RXctV2JqeFl5X05hUVdqbXUyYXN2anRLbkk3dm9nVnNRRGkxd3dWTmRhdVNQdEQtTDN4Vi1pZXBEV3JkNGlUbVhVZGctTzliSVBPdw?oc=5",
-      "mentionScore": 86.2,
-      "evidencePoints": [
-        "출처 한국경제 기반 기사 1건",
-        "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국"
-      ],
-      "relatedPosts": [
-        {
-          "label": "관련기사1",
-          "title": "\"삼성에스디에스, DC 성장 병목을 보안이 보완…목표가↑\"-한국",
-          "source": "한국경제",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5nYWhMOTM5RXctV2JqeFl5X05hUVdqbXUyYXN2anRLbkk3dm9nVnNRRGkxd3dWTmRhdVNQdEQtTDN4Vi1pZXBEV3JkNGlUbVhVZGctTzliSVBPdw?oc=5"
         }
       ]
     },
@@ -477,8 +493,8 @@
     "model": "rule-based-scraper-v1"
   },
   "polishWriter": {
-    "provider": "openrouter",
-    "model": "deepseek/deepseek-v4-flash",
-    "fallbackReason": null
+    "provider": "rule-based",
+    "model": "signal-polish-v1",
+    "fallbackReason": "primary_failed"
   }
 }
